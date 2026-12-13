@@ -55,6 +55,41 @@
   .chip-verde{font-size:13px;font-weight:700;color:var(--verde)}
   .cargando{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:center;justify-content:center;z-index:50;color:#fff;font-weight:700;font-size:17px}
   .cargando.activa{display:flex}
+  .tarjeta{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(17,24,39,.08)}
+  .tit{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin:0}
+  .fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .chip.rojo{color:#991B1B;background:var(--rojo-bg)}
+  .chip.verde{color:var(--verde);background:var(--verde-bg)}
+  .gris-txt{font-size:14px;color:#4B5563}
+  .grande-btn{border-radius:20px;padding:24px;display:flex;align-items:center;gap:16px;border:none;width:100%;text-align:left;min-height:130px}
+  .grande-btn .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .grande-btn b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px}
+  .grande-btn span{font-size:15px}
+  .opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .op{height:48px;border-radius:12px;border:1.5px solid #D1D5DB;background:#fff;color:var(--gris);font-size:14px;font-weight:600}
+  .op.sel{border:none;background:var(--oro);color:#1F1F1F}
+  .sugerencias{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(17,24,39,.12);overflow:hidden;display:none;max-height:260px;overflow-y:auto}
+  .sugerencias .grupo{font-size:12px;font-weight:700;color:#6B7280;padding:10px 14px 4px;letter-spacing:.5px}
+  .sugerencias button{display:block;width:100%;text-align:left;border:none;border-top:1px solid #F3F4F6;background:#fff;padding:13px 14px;font-size:15px;color:var(--gris)}
+  .entrega{display:flex;align-items:center;gap:8px}
+  .entrega .campo{flex:1}
+  .quitar{width:44px;height:44px;border:none;background:#fff;border-radius:10px;color:#6B7280;font-size:20px}
+  .btn-agregar{min-height:48px;border-radius:12px;border:1.5px dashed var(--oro-borde);background:#fff;color:var(--oro-txt);font-size:15px;font-weight:600;width:100%}
+  .monto{display:flex;align-items:center;gap:4px;border:2px solid var(--oro-borde);border-radius:10px;padding:0 10px;height:44px;width:110px;background:var(--oro-claro)}
+  .monto input{border:none;outline:none;background:transparent;width:100%;font-size:16px;font-weight:600;color:var(--gris)}
+  .barra{height:8px;border-radius:999px;background:var(--rojo-bg);overflow:hidden}
+  .barra div{height:100%;background:var(--rojo)}
+  .barra.ok div{background:var(--verde)}
+  .barra.ok{background:var(--verde-bg)}
+  .fotos2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fotos2 .foto{height:110px;font-size:14px}
+  .pendientes{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+  .viaje-item{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border:none;text-align:left;width:100%}
+  .nav-sem{display:flex;align-items:center;justify-content:space-between}
+  .nav-sem button{width:44px;height:44px;border:none;border-radius:12px;background:var(--gris2);color:#fff;font-size:20px}
+  .ok-msg{background:var(--verde-bg);color:var(--verde);border-radius:12px;padding:12px;font-weight:600;font-size:14px;display:none}
+  .btn-comb{min-height:64px;border:none;border-radius:14px;background:var(--oro);color:#1F1F1F;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 </style>
 </head>
 <body>
@@ -122,11 +157,143 @@
   </div>
 </section>
 
-<!-- INICIOS (se completan en el Paquete 2 y 3) -->
+<!-- 2. INICIO DEL CHOFER -->
 <section class="pantalla" id="p-inicio-chofer">
-  <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI</span><h1 style="font-size:26px" id="saludo">Hola</h1></div></div>
-  <div class="cuerpo"><p>Ingreso correcto. Las pantallas de viajes llegan en el Paquete 2.</p><button class="btn-borde claro" onclick="salir()">Salir</button><span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span></div>
+  <div class="cab" style="flex-direction:column;align-items:flex-start;gap:4px;padding-left:24px">
+    <div class="fila" style="width:100%">
+      <span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI</span>
+      <button class="volver" aria-label="Salir" onclick="salir()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    </div>
+    <h1 style="font-size:28px" id="saludo">Hola</h1>
+  </div>
+  <div class="cuerpo">
+    <div class="pendientes" id="ini-pend" style="display:none"></div>
+    <button class="viaje-item" id="ini-actual" style="display:none" onclick="abrirViaje(estado.viajeActual)"></button>
+    <button class="grande-btn" style="background:var(--oro);color:#1F1F1F" onclick="nuevoViaje()">
+      <span class="ic" style="background:rgba(255,255,255,.35)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+      <span><b>Nuevo viaje</b><span style="color:#3B2F12">Registra la carga y la guía</span></span>
+    </button>
+    <button class="grande-btn" style="background:#fff;border:2px solid #E5E7EB" onclick="misViajes(0)">
+      <span class="ic" style="background:var(--oro-claro);color:var(--oro-borde)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span>
+      <span><b>Mis viajes</b><span style="color:#4B5563">Viajes de la semana y lo ganado</span></span>
+    </button>
+    <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
 </section>
+
+<!-- 3. NUEVO VIAJE -->
+<section class="pantalla" id="p-nuevo">
+  <div class="cab">
+    <button class="volver" aria-label="Volver" onclick="irInicio()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><h1 style="font-size:24px">Nuevo viaje</h1><span style="font-size:14px;color:#D1D5DB">Datos del viaje</span></div>
+  </div>
+  <div class="cuerpo">
+    <div>
+      <span class="et" style="display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:8px">Foto de la guía de carga (si te la dan)</span>
+      <button class="foto" id="btn-guia" onclick="document.getElementById('in-guia').click()">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Tomar foto de la guía de carga</span>
+      </button>
+      <input type="file" id="in-guia" accept="image/*" capture="environment" hidden>
+    </div>
+    <div><label class="et" for="nv-fecha">Fecha</label><input class="campo" id="nv-fecha" type="date"></div>
+    <div>
+      <span class="et" style="display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:8px">Empresa</span>
+      <div class="opciones" id="op-empresa"><button class="op" data-v="ACESCO">ACESCO</button><button class="op" data-v="FERREMUNDO" style="font-size:13px">FERREMUNDO</button><button class="op" data-v="OTROS">Otros</button></div>
+      <input class="campo" id="nv-empresa-otra" placeholder="Nombre de la empresa" style="display:none;margin-top:8px">
+    </div>
+    <div>
+      <span class="et" style="display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:8px">Tipo de carga</span>
+      <div class="opciones" id="op-producto"><button class="op" data-v="ACERO">Acero</button><button class="op" data-v="GYPSUM">Gypsum</button><button class="op" data-v="OTRO">Otro</button></div>
+      <input class="campo" id="nv-producto-otro" placeholder="¿Qué carga?" style="display:none;margin-top:8px">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:14px;font-weight:600;color:#374151">Lugar de entrega</span>
+      <div id="entregas"></div>
+      <div class="sugerencias" id="sug"></div>
+      <button class="btn-agregar" id="btn-agregar" onclick="agregarEntrega()">+ Agregar otra entrega <span style="color:#6B7280;font-weight:500">(hasta 3)</span></button>
+    </div>
+    <div class="msg-error" id="err-nuevo"></div>
+    <button class="btn" onclick="guardarViaje()">Guardar viaje</button>
+  </div>
+</section>
+
+<!-- 4. VIAJE EN CURSO -->
+<section class="pantalla" id="p-viaje">
+  <div class="cab" style="flex-direction:column;align-items:stretch;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="volver" aria-label="Volver" onclick="irInicio()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div><h1 style="font-size:24px">Viaje en curso</h1><span style="font-size:14px;color:#D1D5DB" id="vj-sub"></span></div>
+    </div>
+  </div>
+  <div class="cuerpo" id="vj-cuerpo">
+    <div class="ok-msg" id="vj-ok"></div>
+    <div class="msg-error" id="err-viaje"></div>
+    <!-- Viáticos -->
+    <div class="tarjeta">
+      <div class="fila"><p class="tit">1. Viáticos</p><span class="chip" id="vt-chip"></span></div>
+      <div class="fila"><label for="vt-peajes">Peajes</label><div class="monto"><span>$</span><input id="vt-peajes" inputmode="decimal"></div></div>
+      <div class="fila"><label for="vt-comida">Comida</label><div class="monto"><span>$</span><input id="vt-comida" inputmode="decimal"></div></div>
+      <div class="fila"><label for="vt-estib">Estibadores</label><div class="monto"><span>$</span><input id="vt-estib" inputmode="decimal"></div></div>
+      <div class="fila" style="border-top:1px solid #E5E7EB;padding-top:12px"><b>Total viáticos</b><b style="font-family:'Space Grotesk',sans-serif;font-size:22px" id="vt-total">$0</b></div>
+      <span class="gris-txt" id="vt-transf"></span>
+      <button class="btn" id="vt-btn" onclick="pedirViaticos()">Pedir viáticos</button>
+    </div>
+    <!-- Combustible -->
+    <div class="tarjeta">
+      <div class="fila"><p class="tit">2. Combustible</p><span class="chip" id="cb-chip"></span></div>
+      <button class="btn-comb" id="cb-btn" onclick="avisarCombustible()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M2 22h14"/><path d="M6 6h6v5H6z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>
+        Avisar que necesito combustible
+      </button>
+      <span style="font-size:14px;font-weight:600;color:var(--verde);display:none" id="cb-aviso"></span>
+      <div><label class="et" for="cb-com">Comentario (opcional)</label><input class="campo" id="cb-com" placeholder="Ej.: desvío por deslave en la vía"></div>
+      <div class="fila" style="border-top:1px solid #E5E7EB;padding-top:12px"><b>Transferido por el administrador</b><b style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--verde)" id="cb-transf">$0</b></div>
+      <span class="gris-txt" id="cb-detalle"></span>
+    </div>
+    <!-- Comprobantes -->
+    <div class="tarjeta">
+      <div class="fila"><p class="tit">3. Comprobantes</p><span class="chip" id="cp-chip"></span></div>
+      <span class="gris-txt">Cada vez que cargues combustible, toma estas dos fotos.</span>
+      <div class="fotos2">
+        <button class="foto" id="btn-fac" onclick="document.getElementById('in-fac').click()"><span>Factura</span></button>
+        <button class="foto" id="btn-tab" onclick="document.getElementById('in-tab').click()"><span>Tablero</span></button>
+      </div>
+      <input type="file" id="in-fac" accept="image/*" capture="environment" hidden>
+      <input type="file" id="in-tab" accept="image/*" capture="environment" hidden>
+      <span class="gris-txt" id="cp-cuenta"></span>
+      <button class="btn" onclick="subirComprobante()">Enviar comprobante</button>
+    </div>
+    <!-- Entrega -->
+    <div class="tarjeta">
+      <div class="fila"><p class="tit">4. Entrega</p><span class="chip" id="en-chip"></span></div>
+      <span class="gris-txt">Si al entregar te dan la guía firmada, tómale foto. El viaje necesita al menos una guía: la de carga o la firmada.</span>
+      <button class="foto" id="btn-firmada" onclick="document.getElementById('in-firmada').click()"><span>Tomar foto de la guía firmada</span></button>
+      <input type="file" id="in-firmada" accept="image/*" capture="environment" hidden>
+      <button class="foto" id="btn-guia2" style="display:none;height:70px" onclick="document.getElementById('in-guia2').click()"><span>Agregar guía de carga</span></button>
+      <input type="file" id="in-guia2" accept="image/*" capture="environment" hidden>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MIS VIAJES -->
+<section class="pantalla" id="p-mis">
+  <div class="cab" style="flex-direction:column;align-items:stretch;gap:14px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="volver" aria-label="Volver" onclick="irInicio()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h1 style="font-size:24px">Mis viajes</h1>
+    </div>
+    <div class="nav-sem"><button aria-label="Semana anterior" onclick="misViajes(estado.semana-1)">‹</button><b id="mis-sem"></b><button aria-label="Semana siguiente" onclick="misViajes(estado.semana+1)">›</button></div>
+  </div>
+  <div class="cuerpo">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div class="tarjeta" style="gap:2px"><span class="gris-txt">Viajes</span><b style="font-family:'Space Grotesk',sans-serif;font-size:30px" id="mis-n">0</b></div>
+      <div class="tarjeta" style="gap:2px;background:var(--oro)"><span style="font-size:14px;color:#3B2F12">Ganado esta semana</span><b style="font-family:'Space Grotesk',sans-serif;font-size:28px" id="mis-ganado">$0</b></div>
+    </div>
+    <div id="mis-lista" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</section>
+
 <section class="pantalla" id="p-inicio-dueno">
   <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:26px">Pendientes</h1></div></div>
   <div class="cuerpo"><p>Ingreso correcto. Tus pantallas llegan en el Paquete 3.</p><button class="btn-borde claro" onclick="salir()">Salir</button><span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span></div>
@@ -137,7 +304,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v1.6 · Paquete 1';
+const VERSION = 'v2.0 · Paquete 2';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -189,7 +356,7 @@ async function entrarChofer(){
   if(document.getElementById('recordar').checked)localStorage.setItem('truckti_sesion',JSON.stringify(sesion));
   abrirChofer(sesion);
 }
-function abrirChofer(s){document.getElementById('saludo').textContent='Hola, '+s.nombre.split(' ')[0].charAt(0)+s.nombre.split(' ')[0].slice(1).toLowerCase();ir('p-inicio-chofer')}
+function abrirChofer(s){estado.sesion=s;const n=(s.nombre||'').split(' ')[0];$('saludo').textContent='Hola, '+n.charAt(0)+n.slice(1).toLowerCase();irInicio()}
 
 async function entrarDueno(){
   mostrarError('err-dueno','');
@@ -226,6 +393,153 @@ async function crearPin(){
 }
 
 document.querySelectorAll('.version').forEach(e=>e.textContent='TRUCKTI '+VERSION);
+
+// =====================================================================
+// PAQUETE 2 · PANTALLAS DEL CHOFER
+// =====================================================================
+const ECUADOR=['AZUAY','BOLÍVAR','CAÑAR','CARCHI','CHIMBORAZO','COTOPAXI','EL ORO','ESMERALDAS','GALÁPAGOS','GUAYAS','IMBABURA','LOJA','LOS RÍOS','MANABÍ','MORONA SANTIAGO','NAPO','ORELLANA','PASTAZA','PICHINCHA','SANTA ELENA','SANTO DOMINGO','SUCUMBÍOS','TUNGURAHUA','ZAMORA CHINCHIPE',
+'AMBATO','AZOGUES','BABAHOYO','BALZAR','CAYAMBE','CHONE','CUENCA','DAULE','DURÁN','EL CARMEN','EL EMPALME','EL TRIUNFO','ESMERALDAS','GUALACEO','GUARANDA','GUAYAQUIL','HUAQUILLAS','IBARRA','JIPIJAPA','LA CONCORDIA','LA LIBERTAD','LA MANÁ','LA TRONCAL','LATACUNGA','LOJA','MACAS','MACHALA','MANTA','MILAGRO','NARANJAL','NUEVA LOJA','OTAVALO','PASAJE','PEDRO CARBO','PORTOVIEJO','PUYO','QUEVEDO','QUININDÉ','QUITO','RIOBAMBA','SALINAS','SAMBORONDÓN','SANTA ROSA','SANTO DOMINGO','TENA','TULCÁN','VENTANAS','VINCES','ZAMORA','ZARUMA'];
+const estado={sesion:null,viajeActual:null,viaje:null,semana:0,frecuentes:[],empresa:'',producto:'',guiaFoto:'',fac:'',tab:''};
+const sin=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const $=id=>document.getElementById(id);
+const dinero=n=>'$'+(Math.round((Number(n)||0)*100)/100).toLocaleString('es-EC',{minimumFractionDigits:0,maximumFractionDigits:2});
+function aviso(id,t){const e=$(id);e.textContent=t;e.style.display=t?'block':'none';if(t)setTimeout(()=>{e.style.display='none'},4000)}
+function chip(id,txt,ok){const c=$(id);c.textContent=txt;c.className='chip '+(ok?'verde':'rojo')}
+
+async function irInicio(){
+  ir('p-inicio-chofer');
+  const r=await api('inicioChofer',{pin:estado.sesion.pin});
+  if(!r.ok){if(/PIN|desactivado/.test(r.error)){alert(r.error);salir()}return}
+  const p=$('ini-pend');
+  if(r.pendientes.length){p.style.display='flex';p.innerHTML='<b style="color:#B91C1C;font-size:14px">TE FALTA ENVIAR ('+r.pendientes.length+')</b>'+r.pendientes.map(x=>'<span style="font-size:15px">'+x+'</span>').join('')}else p.style.display='none';
+  const a=$('ini-actual');estado.viajeActual=r.viajeActual?r.viajeActual.id:null;
+  if(r.viajeActual){a.style.display='flex';a.innerHTML='<span style="font-size:13px;font-weight:700;color:#7A5C12">VIAJE EN CURSO</span><b style="font-size:16px">'+r.viajeActual.recorrido+' · '+r.viajeActual.empresa+'</b><span class="gris-txt">'+r.viajeActual.fecha+' · '+r.viajeActual.producto+'</span>'}else a.style.display='none';
+}
+
+// ---- Nuevo viaje ----
+async function nuevoViaje(){
+  estado.empresa='';estado.producto='';estado.guiaFoto='';
+  document.querySelectorAll('#p-nuevo .op').forEach(b=>b.classList.remove('sel'));
+  $('nv-empresa-otra').style.display='none';$('nv-producto-otro').style.display='none';
+  $('nv-empresa-otra').value='';$('nv-producto-otro').value='';
+  const g=$('btn-guia');g.classList.remove('lista');g.querySelectorAll('img').forEach(i=>i.remove());
+  const hoy=new Date();$('nv-fecha').value=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  $('entregas').innerHTML='';agregarEntrega();mostrarError('err-nuevo','');
+  ir('p-nuevo');
+  const r=await api('destinos',{pin:estado.sesion.pin},1);if(r.ok)estado.frecuentes=r.frecuentes;
+}
+function elegir(grupo,campo,otro){
+  document.querySelectorAll('#'+grupo+' .op').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#'+grupo+' .op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    estado[campo]=b.dataset.v;$(otro).style.display=(b.dataset.v==='OTROS'||b.dataset.v==='OTRO')?'block':'none';
+  });
+}
+elegir('op-empresa','empresa','nv-empresa-otra');elegir('op-producto','producto','nv-producto-otro');
+function agregarEntrega(){
+  const n=$('entregas').children.length;if(n>=3)return;
+  const d=document.createElement('div');d.className='entrega';d.style.marginBottom='8px';
+  d.innerHTML='<input class="campo" placeholder="Entrega '+(n+1)+': escribe el lugar…" autocomplete="off">'+(n?'<button class="quitar" aria-label="Quitar">✕</button>':'');
+  const inp=d.querySelector('input');
+  inp.addEventListener('input',()=>sugerir(inp));inp.addEventListener('focus',()=>sugerir(inp));
+  inp.addEventListener('blur',()=>setTimeout(()=>{$('sug').style.display='none'},200));
+  const q=d.querySelector('.quitar');if(q)q.onclick=()=>{d.remove();$('btn-agregar').style.display='block'};
+  $('entregas').appendChild(d);$('btn-agregar').style.display=$('entregas').children.length>=3?'none':'block';
+}
+function sugerir(inp){
+  const t=sin(inp.value.trim()),s=$('sug');
+  if(!t){s.style.display='none';return}
+  const f=estado.frecuentes.filter(x=>sin(x).includes(t)).slice(0,6);
+  const e=[...new Set(ECUADOR)].filter(x=>sin(x).startsWith(t)&&!f.some(y=>sin(y)===sin(x))).slice(0,8);
+  if(!f.length&&!e.length){s.style.display='none';return}
+  s.innerHTML=(f.length?'<div class="grupo">FRECUENTES</div>'+f.map(x=>'<button>'+x+'</button>').join(''):'')+(e.length?'<div class="grupo">ECUADOR</div>'+e.map(x=>'<button>'+x+'</button>').join(''):'');
+  s.querySelectorAll('button').forEach(b=>b.onmousedown=ev=>{ev.preventDefault();inp.value=b.textContent;s.style.display='none'});
+  inp.parentNode.after(s);s.style.display='block';
+}
+$('in-guia').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.guiaFoto=await comprimir(f);verFoto('btn-guia',estado.guiaFoto)});
+function verFoto(id,src){const b=$(id);b.classList.add('lista');b.querySelectorAll('img').forEach(i=>i.remove());const i=document.createElement('img');i.src=src;b.appendChild(i)}
+async function guardarViaje(){
+  mostrarError('err-nuevo','');
+  const empresa=estado.empresa==='OTROS'?$('nv-empresa-otra').value.trim():estado.empresa;
+  const producto=estado.producto==='OTRO'?$('nv-producto-otro').value.trim():estado.producto;
+  const entregas=[...$('entregas').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);
+  if(!empresa)return mostrarError('err-nuevo','Elige la empresa.');
+  if(!producto)return mostrarError('err-nuevo','Elige el tipo de carga.');
+  if(!entregas.length)return mostrarError('err-nuevo','Escribe el lugar de entrega.');
+  const r=await api('nuevoViaje',{pin:estado.sesion.pin,empresa,producto,entregas,fecha:$('nv-fecha').value,guiaCargaFoto:estado.guiaFoto});
+  if(!r.ok)return mostrarError('err-nuevo',r.error);
+  abrirViaje(r.id);
+}
+
+// ---- Viaje en curso ----
+async function abrirViaje(id){
+  if(!id)return;
+  ir('p-viaje');estado.fac='';estado.tab='';
+  ['btn-fac','btn-tab','btn-firmada'].forEach(b=>{const x=$(b);x.classList.remove('lista');x.querySelectorAll('img').forEach(i=>i.remove())});
+  const r=await api('verViaje',{pin:estado.sesion.pin,id});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  const v=estado.viaje=r.viaje;
+  $('vj-sub').textContent=v.recorrido+' · '+v.empresa+' · '+v.fecha;
+  // Viáticos
+  $('vt-peajes').value=v.peajes===''?'':v.peajes;$('vt-comida').value=v.comida===''?'':v.comida;$('vt-estib').value=v.estibadores===''?'':v.estibadores;sumar();
+  if(v.viaticosTransferido>0){chip('vt-chip','LISTO',true);$('vt-transf').textContent='Transferido: '+dinero(v.viaticosTransferido)}
+  else if(v.viaticosEstado==='PEDIDO'){chip('vt-chip','PENDIENTE',false);$('vt-transf').textContent='Pedido enviado. Esperando la transferencia.'}
+  else{chip('vt-chip','FALTA',false);$('vt-transf').textContent=''}
+  $('vt-btn').textContent=v.viaticosEstado?'Actualizar viáticos':'Pedir viáticos';
+  // Combustible
+  const comb=v.transferencias.filter(t=>t.tipo==='COMBUSTIBLE');
+  chip('cb-chip',comb.length?'LISTO':(v.combustibleAviso?'PENDIENTE':'FALTA'),comb.length>0);
+  $('cb-aviso').style.display=v.combustibleAviso?'block':'none';$('cb-aviso').textContent='✓ Aviso enviado '+v.combustibleAviso;
+  $('cb-com').value=v.combustibleComentario||'';
+  $('cb-transf').textContent=dinero(v.combustibleTransferido);
+  $('cb-detalle').textContent=comb.map(t=>dinero(t.monto)+' ('+t.fecha+')').join(' + ');
+  // Comprobantes
+  chip('cp-chip',v.comprobantes?'LISTO':'FALTA',v.comprobantes>0);
+  $('cp-cuenta').textContent=v.comprobantes?('Comprobantes enviados: '+v.comprobantes):'';
+  // Entrega
+  chip('en-chip',(v.guiaFirmada||v.guiaCarga)?'LISTO':'FALTA',v.guiaFirmada||v.guiaCarga);
+  if(v.guiaFirmada){$('btn-firmada').classList.add('lista');$('btn-firmada').querySelector('span').textContent='✓ Guía firmada enviada'}else $('btn-firmada').querySelector('span').textContent='Tomar foto de la guía firmada';
+  $('btn-guia2').style.display=v.guiaCarga?'none':'flex';
+}
+function sumar(){const n=x=>Number(String($(x).value||0).replace(',','.'))||0;$('vt-total').textContent=dinero(n('vt-peajes')+n('vt-comida')+n('vt-estib'))}
+['vt-peajes','vt-comida','vt-estib'].forEach(x=>$(x).addEventListener('input',sumar));
+async function pedirViaticos(){
+  const r=await api('pedirViaticos',{pin:estado.sesion.pin,id:estado.viaje.id,peajes:$('vt-peajes').value,comida:$('vt-comida').value,estibadores:$('vt-estib').value});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  aviso('vj-ok','Viáticos enviados al administrador.');abrirViaje(estado.viaje.id);
+}
+async function avisarCombustible(){
+  const r=await api('avisarCombustible',{pin:estado.sesion.pin,id:estado.viaje.id,comentario:$('cb-com').value});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  aviso('vj-ok','Aviso de combustible enviado.');abrirViaje(estado.viaje.id);
+}
+$('in-fac').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.fac=await comprimir(f);verFoto('btn-fac',estado.fac)});
+$('in-tab').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.tab=await comprimir(f);verFoto('btn-tab',estado.tab)});
+async function subirComprobante(){
+  if(!estado.fac||!estado.tab)return mostrarError('err-viaje','Toma las dos fotos: factura y tablero.');
+  const r=await api('subirComprobante',{pin:estado.sesion.pin,id:estado.viaje.id,facturaFoto:estado.fac,tableroFoto:estado.tab});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  aviso('vj-ok','Comprobante enviado.');abrirViaje(estado.viaje.id);
+}
+async function subirGuiaViaje(input,tipo){
+  const f=input.files[0];if(!f)return;const foto=await comprimir(f);
+  const r=await api('subirGuia',{pin:estado.sesion.pin,id:estado.viaje.id,tipo,foto});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  aviso('vj-ok','Guía enviada.');abrirViaje(estado.viaje.id);
+}
+$('in-firmada').addEventListener('change',e=>subirGuiaViaje(e.target,'firmada'));
+$('in-guia2').addEventListener('change',e=>subirGuiaViaje(e.target,'carga'));
+
+// ---- Mis viajes ----
+async function misViajes(sem){
+  estado.semana=sem;ir('p-mis');
+  const r=await api('misViajes',{pin:estado.sesion.pin,semana:sem});
+  if(!r.ok)return;
+  $('mis-sem').textContent=r.etiqueta;$('mis-n').textContent=r.viajes.length;
+  $('mis-ganado').textContent=dinero(r.ganado)+(r.sinAsignar?' *':'');
+  const L=$('mis-lista');
+  L.innerHTML=r.viajes.length?r.viajes.map(v=>'<button class="viaje-item" data-id="'+v.id+'"><div class="fila"><span class="gris-txt" style="font-size:13px">'+v.fecha+' · '+v.empresa+'</span><span class="chip '+(v.estado==='COMPLETO'?'verde':'rojo')+'">'+(v.estado==='COMPLETO'?'COMPLETO':'REVISIÓN')+'</span></div><b style="font-size:16px">'+v.recorrido+'</b><span class="gris-txt" style="font-size:13px">'+v.producto+' · Pago: '+(v.pagoChofer===null?'por asignar':dinero(v.pagoChofer))+'</span></button>').join('')+(r.sinAsignar?'<span class="gris-txt" style="font-size:12px;text-align:center">* Hay viajes con pago por asignar.</span>':''):'<span class="gris-txt" style="text-align:center">No hay viajes en esta semana.</span>';
+  L.querySelectorAll('.viaje-item').forEach(b=>b.onclick=()=>abrirViaje(b.dataset.id));
+}
 
 // ---- Sesión recordada ----
 (function(){try{const s=JSON.parse(localStorage.getItem('truckti_sesion')||'null');
