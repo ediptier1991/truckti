@@ -304,7 +304,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v2.0 · Paquete 2';
+const VERSION = 'v2.1 · Paquete 2';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -546,7 +546,11 @@ async function misViajes(sem){
   if(s&&s.rol==='chofer')abrirChofer(s);else if(s&&s.rol==='dueno')ir('p-inicio-dueno');}catch(e){}})();
 
 // ---- App instalable ----
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()));
+  let recargado=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!recargado){recargado=true;location.reload()}});
+}
 </script>
 </body>
 </html>
