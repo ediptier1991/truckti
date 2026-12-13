@@ -1,5 +1,5 @@
 // TRUCKTI · service worker (permite instalar la app y abrirla rápido)
-const CACHE = 'truckti-p1b';
+const CACHE = 'truckti-v1.4';
 const ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 // Si falta un archivo, igual se instala (no se cae todo)
 self.addEventListener('install', e => {
