@@ -16,20 +16,21 @@
 <style>
   :root{--gris:#2B2D31;--gris2:#3A3D43;--fondo:#F3F4F6;--oro:linear-gradient(135deg,#EBD38C 0%,#C9A24A 50%,#A8822E 100%);--oro-borde:#A8822E;--oro-txt:#7A5C12;--oro-claro:#F7F1E1;--verde:#166534;--verde-bg:#DCFCE7;--rojo:#B91C1C;--rojo-bg:#FEE2E2}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:Inter,sans-serif;background:var(--fondo);color:var(--gris);min-height:100vh}
+  html,body{overscroll-behavior-y:none}
+  body{margin:0;font-family:Inter,sans-serif;background:var(--fondo);color:var(--gris);min-height:100vh;min-height:100dvh}
   button,input{font-family:inherit}
-  .pantalla{display:none;min-height:100vh;flex-direction:column}
+  .pantalla{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}
   .pantalla.activa{display:flex}
-  .oscura{background:var(--gris);color:#fff;padding:calc(48px + env(safe-area-inset-top)) 28px 32px;gap:26px}
+  .oscura{background:var(--gris);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));gap:clamp(12px,2.2vh,24px)}
   .logo{display:flex;align-items:center;gap:10px;color:#D4AF37}
   .logo span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:1px;color:#fff}
-  h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px}
+  h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.6vh,30px)}
   .sub{margin:4px 0 0;color:#D1D5DB;font-size:16px}
   .puntos{display:flex;justify-content:center;gap:20px}
   .punto{width:18px;height:18px;border-radius:50%;border:2px solid #6B7280}
   .punto.lleno{background:#D4AF37;border-color:#D4AF37}
   .teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .tecla{height:62px;border:none;border-radius:14px;background:var(--gris2);color:#fff;font-size:24px;font-weight:600}
+  .tecla{height:clamp(48px,7.2vh,62px);border:none;border-radius:14px;background:var(--gris2);color:#fff;font-size:24px;font-weight:600}
   .tecla:active{background:#4B5058}
   .tecla.vacia{background:transparent}
   .btn{height:56px;border:none;border-radius:14px;background:var(--oro);color:#1F1F1F;font-size:18px;font-weight:700;width:100%}
@@ -64,7 +65,7 @@
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
     <span>TRUCKTI</span>
   </div>
-  <div><h1>Hola, chofer</h1><p class="sub">Ingresa tu PIN de 4 dígitos</p></div>
+  <div><h1>Hola</h1><p class="sub">Ingresa tu PIN de 4 dígitos</p></div>
   <div class="puntos" id="puntos" aria-label="PIN"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="punto"></span></div>
   <div class="error" id="err-ingreso"></div>
   <div class="teclado" id="teclado"></div>
@@ -72,7 +73,7 @@
   <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
     <button class="btn-borde" onclick="ir('p-crear')">Crear PIN</button>
     <button class="btn" id="btn-entrar" onclick="entrarChofer()">Entrar</button>
-    <button class="enlace" onclick="ir('p-dueno')">Soy el dueño</button>
+    <button class="enlace" onclick="ir('p-dueno')">Soy el administrador</button>
   </div>
 </section>
 
@@ -111,7 +112,7 @@
 <section class="pantalla" id="p-dueno">
   <div class="cab">
     <button class="volver" aria-label="Volver" onclick="ir('p-ingreso')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div><h1 style="font-size:24px">Acceso del dueño</h1><span style="font-size:14px;color:#D1D5DB">Usuario y clave</span></div>
+    <div><h1 style="font-size:24px">Acceso del administrador</h1><span style="font-size:14px;color:#D1D5DB">Usuario y clave</span></div>
   </div>
   <div class="cuerpo">
     <div><label class="et" for="usuario">Usuario</label><input class="campo" id="usuario" autocapitalize="none"></div>
@@ -127,7 +128,7 @@
   <div class="cuerpo"><p>Ingreso correcto. Las pantallas de viajes llegan en el Paquete 2.</p><button class="btn-borde claro" onclick="salir()">Salir</button></div>
 </section>
 <section class="pantalla" id="p-inicio-dueno">
-  <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI · DUEÑO</span><h1 style="font-size:26px">Pendientes</h1></div></div>
+  <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:26px">Pendientes</h1></div></div>
   <div class="cuerpo"><p>Ingreso correcto. Tus pantallas llegan en el Paquete 3.</p><button class="btn-borde claro" onclick="salir()">Salir</button></div>
 </section>
 
@@ -135,9 +136,11 @@
 
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
-const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
+const API_URL = 'PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
 // =======================================================================
 
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
