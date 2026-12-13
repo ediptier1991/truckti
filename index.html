@@ -74,6 +74,7 @@
     <button class="btn-borde" onclick="ir('p-crear')">Crear PIN</button>
     <button class="btn" id="btn-entrar" onclick="entrarChofer()">Entrar</button>
     <button class="enlace" onclick="ir('p-dueno')">Soy el administrador</button>
+    <span class="version" style="text-align:center;font-size:12px;color:#9CA3AF"></span>
   </div>
 </section>
 
@@ -125,11 +126,11 @@
 <!-- INICIOS (se completan en el Paquete 2 y 3) -->
 <section class="pantalla" id="p-inicio-chofer">
   <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI</span><h1 style="font-size:26px" id="saludo">Hola</h1></div></div>
-  <div class="cuerpo"><p>Ingreso correcto. Las pantallas de viajes llegan en el Paquete 2.</p><button class="btn-borde claro" onclick="salir()">Salir</button></div>
+  <div class="cuerpo"><p>Ingreso correcto. Las pantallas de viajes llegan en el Paquete 2.</p><button class="btn-borde claro" onclick="salir()">Salir</button><span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span></div>
 </section>
 <section class="pantalla" id="p-inicio-dueno">
   <div class="cab"><div><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:26px">Pendientes</h1></div></div>
-  <div class="cuerpo"><p>Ingreso correcto. Tus pantallas llegan en el Paquete 3.</p><button class="btn-borde claro" onclick="salir()">Salir</button></div>
+  <div class="cuerpo"><p>Ingreso correcto. Tus pantallas llegan en el Paquete 3.</p><button class="btn-borde claro" onclick="salir()">Salir</button><span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span></div>
 </section>
 
 <div class="cargando" id="cargando">Enviando…</div>
@@ -137,6 +138,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
+const VERSION = 'v1.4 · Paquete 1';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -148,13 +150,21 @@ function ir(id){document.querySelectorAll('.pantalla').forEach(p=>p.classList.re
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-async function api(accion,datos){
+async function api(accion,datos,intentos=2){
   cargando(true);
   try{
-    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion,datos})});
-    return await r.json();
-  }catch(e){return{ok:false,error:'Sin conexión. Revisa tu internet e intenta de nuevo.'}}
-  finally{cargando(false)}
+    for(let i=1;i<=intentos;i++){
+      const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),60000);
+      try{
+        const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion,datos}),signal:ctrl.signal,redirect:'follow'});
+        const txt=await r.text();
+        try{return JSON.parse(txt)}catch(e){return{ok:false,error:'Respuesta rara del servidor (HTTP '+r.status+'): '+txt.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,160)}}
+      }catch(e){
+        if(i===intentos)return{ok:false,error:(e.name==='AbortError'?'Tardó demasiado. ':'No se pudo enviar. ')+'Detalle: '+(e.message||e.name)+' · Tamaño: '+Math.round(JSON.stringify(datos).length/1024)+' KB'};
+        await new Promise(ok=>setTimeout(ok,1500));
+      }finally{clearTimeout(t)}
+    }
+  }finally{cargando(false)}
 }
 
 // ---- Teclado PIN ----
@@ -192,7 +202,7 @@ async function entrarDueno(){
 function salir(){localStorage.removeItem('truckti_sesion');pin='';pintarPuntos();ir('p-ingreso')}
 
 // ---- Foto (solo cámara) comprimida ----
-function comprimir(file,max=1280,calidad=0.7){
+function comprimir(file,max=1024,calidad=0.6){
   return new Promise((ok,mal)=>{const img=new Image();const url=URL.createObjectURL(file);
     img.onload=()=>{let w=img.width,h=img.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
       const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',calidad))};
@@ -215,6 +225,8 @@ async function crearPin(){
   document.getElementById('form-crear').style.display='none';
   document.getElementById('res-crear').style.display='flex';
 }
+
+document.querySelectorAll('.version').forEach(e=>e.textContent='TRUCKTI '+VERSION);
 
 // ---- Sesión recordada ----
 (function(){try{const s=JSON.parse(localStorage.getItem('truckti_sesion')||'null');
