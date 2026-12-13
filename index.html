@@ -87,7 +87,6 @@
   <div class="cuerpo" id="form-crear">
     <div><label class="et" for="cedula">Número de cédula</label><input class="campo" id="cedula" inputmode="numeric" maxlength="10" placeholder="10 dígitos"></div>
     <div><label class="et" for="nombre">Nombre completo</label><input class="campo" id="nombre" placeholder="Nombres y apellidos" autocapitalize="characters"></div>
-    <div><label class="et" for="nac">Fecha de nacimiento</label><input class="campo" id="nac" type="date"></div>
     <div>
       <span class="et">Licencia de conducir</span>
       <button class="foto" id="btn-licencia" onclick="document.getElementById('in-licencia').click()">
@@ -138,7 +137,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v1.4 · Paquete 1';
+const VERSION = 'v1.6 · Paquete 1';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -217,7 +216,7 @@ document.getElementById('in-licencia').addEventListener('change',async e=>{
 
 async function crearPin(){
   mostrarError('err-crear','');
-  const datos={cedula:document.getElementById('cedula').value,nombre:document.getElementById('nombre').value,fechaNacimiento:document.getElementById('nac').value,licenciaFoto};
+  const datos={cedula:document.getElementById('cedula').value,nombre:document.getElementById('nombre').value,licenciaFoto};
   if(!licenciaFoto){mostrarError('err-crear','Falta la foto de la licencia.');return}
   const r=await api('crearPin',datos);
   if(!r.ok){mostrarError('err-crear',r.error);return}
