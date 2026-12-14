@@ -86,7 +86,12 @@
   .nav-dueno button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:#6B7280;padding:4px 0}
   .nav-dueno button.act{color:var(--oro-txt)}
   .nav-dueno svg{width:22px;height:22px}
-  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo,#p-viajes .cuerpo,#p-guias .cuerpo{padding-bottom:90px}
+  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo,#p-viajes .cuerpo,#p-guias .cuerpo,#p-balance .cuerpo{padding-bottom:90px}
+  .bl{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px}
+  .bl small{display:block;font-size:12px;color:#6B7280}
+  .gf-row{display:grid;grid-template-columns:1fr 78px 92px 26px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid #F3F4F6}
+  .gf-row input.n{height:40px;border-radius:10px;border:1.5px solid #D1D5DB;padding:0 8px;font-size:14px;font-weight:600;width:100%;box-sizing:border-box}
+  .gf-row select{height:40px;border-radius:10px;border:1.5px solid #D1D5DB;font-size:13px;font-weight:600;background:#fff}
   .sel-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .sel-g select{height:46px;border-radius:12px;border:1.5px solid #D1D5DB;background:#fff;font-size:15px;font-weight:600;padding:0 10px;color:var(--gris);width:100%}
   .res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -459,6 +464,19 @@
   </div>
 </section>
 
+<!-- ADMIN · BALANCE -->
+<section class="pantalla" id="p-balance">
+  <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
+    <div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:24px">Balance</h1></div>
+  </div>
+  <div class="cuerpo" style="gap:12px">
+    <select id="bl-mes" class="campo" style="font-weight:600" aria-label="Mes"></select>
+    <div class="msg-error" id="bl-err"></div>
+    <div id="bl-cont" style="display:flex;flex-direction:column;gap:12px"></div>
+    <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
+</section>
+
 <!-- ADMIN · AJUSTES -->
 <section class="pantalla" id="p-ajustes">
   <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
@@ -524,7 +542,7 @@
     <button class="act" data-p="p-inicio-dueno" onclick="irPendientes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
     <button data-p="p-viajes" onclick="irViajes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
+    <button data-p="p-balance" onclick="irBalance()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
     <button data-p="p-guias" onclick="irGuias()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
     <button data-p="p-ajustes" onclick="irAjustes()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
   </nav>
@@ -550,7 +568,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.7 · Informe de fin de mes';
+const VERSION = 'v3.8 · Balance';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -558,7 +576,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet','p-informe'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes','p-guias'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet','p-informe'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes','p-guias','p-balance'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -567,7 +585,7 @@ function ir(id){
   if(SUB.includes(id))marcar('sub');else if(RAIZ.includes(id))marcar('guardia');
   document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
   document.documentElement.classList.toggle('fija',id==='p-ingreso');
-  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes','p-viajes','p-guias'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
+  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes','p-viajes','p-guias','p-balance'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
   document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)}
 // Botón atrás del celular: en pantallas internas vuelve al inicio; en el inicio pide dos toques para salir
@@ -590,7 +608,7 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno','guiasDueno','informeMes'];let lecturasActivas=0;
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno','guiasDueno','informeMes','balanceDueno'];let lecturasActivas=0;
 function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
 // Lo último que se vio se guarda en el celular para mostrarlo al instante
 function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
@@ -691,7 +709,7 @@ const ECUADOR=['AZUAY','BOLÍVAR','CAÑAR','CARCHI','CHIMBORAZO','COTOPAXI','EL 
 const estado={sesion:null,viajeActual:null,viaje:null,semana:0,frecuentes:[],empresa:'',producto:'',guiaFoto:'',fac:'',tab:''};
 const sin=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const $=id=>document.getElementById(id);
-const dinero=n=>{const x=Math.round((Number(n)||0)*100)/100,d=Number.isInteger(x)?0:2;return '$'+x.toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const dinero=n=>{const x=Math.round((Number(n)||0)*100)/100,d=Number.isInteger(x)?0:2;return (x<0?'-':'')+'$'+Math.abs(x).toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d})};
 function aviso(id,t){const e=$(id);e.textContent=t;e.style.display=t?'block':'none';if(t)setTimeout(()=>{e.style.display='none'},4000)}
 function chip(id,txt,ok){const c=$(id);c.textContent=txt;c.className='chip '+(ok?'verde':'rojo')}
 
@@ -1067,8 +1085,25 @@ function pintarAjustes(r){
   // Porcentajes
   h.push('<div class="tarjeta"><p class="tit" style="font-size:18px">Porcentajes</p><div class="aj-fila"><span>Gestión y facturación</span><div class="monto aj-in"><input id="aj-ges" inputmode="decimal" value="'+Math.round(r.gestion*100)+'"><span>%</span></div></div>'+
     '<div class="aj-fila"><span>Margen de viáticos (alerta roja)</span><div class="monto aj-in"><input id="aj-mar" inputmode="decimal" value="'+Math.round(r.margen*100)+'"><span>%</span></div></div><button class="btn-borde claro" style="height:44px" onclick="guardarPorcentajes()">Guardar porcentajes</button></div>');
+  // Gastos fijos
+  h.push('<div class="tarjeta" style="gap:4px"><div class="fila"><p class="tit" style="font-size:18px">Gastos fijos</p><b id="gf-total" style="font-size:14px"></b></div><span class="gris-txt" style="font-size:12px">Escríbelos como los pagas (mensual o anual); la app los reparte por mes para el Balance.</span><div id="gf-lista"></div>'+
+    '<button class="btn-borde claro" style="height:44px;margin-top:8px" onclick="estado.gastos.push({nombre:\'\',monto:0,periodo:\'Mensual\'});pintarGastos()">+ Agregar gasto</button><button class="btn" style="height:48px;margin-top:6px" onclick="guardarGastos()">Guardar gastos</button></div>');
   $('aj-cont').innerHTML=h.join('');
   estado.ext=r.extendido.slice();pintarExtendido();
+  estado.gastos=(r.gastos||[]).map(g=>Object.assign({},g));pintarGastos();
+}
+function pintarGastos(){
+  const G=estado.gastos;
+  $('gf-lista').innerHTML=G.map((g,i)=>'<div class="gf-row"><span><input class="n" value="'+String(g.nombre).replace(/"/g,'&quot;')+'" placeholder="Nombre" oninput="estado.gastos['+i+'].nombre=this.value"><small style="font-size:11px;color:#6B7280" id="gf-m-'+i+'"></small></span><span class="monto" style="width:100%;height:40px"><span>$</span><input inputmode="decimal" value="'+g.monto+'" oninput="estado.gastos['+i+'].monto=numIn(this.value);totGastos()"></span><select onchange="estado.gastos['+i+'].periodo=this.value;totGastos()"><option'+(g.periodo==='Mensual'?' selected':'')+'>Mensual</option><option'+(g.periodo==='Anual'?' selected':'')+'>Anual</option></select><button aria-label="Quitar" style="border:none;background:none;font-size:17px;color:#9CA3AF" onclick="estado.gastos.splice('+i+',1);pintarGastos()">🗑</button></div>').join('');
+  totGastos();
+}
+function mensualG(g){return Math.round((g.periodo==='Anual'?g.monto/12:g.monto)*100)/100}
+function totGastos(){estado.gastos.forEach((g,i)=>{const e=$('gf-m-'+i);if(e)e.textContent='= '+dinero(mensualG(g))+' al mes'});$('gf-total').textContent=dinero(estado.gastos.reduce((a,g)=>a+mensualG(g),0))+' / mes'}
+function guardarGastos(){
+  const A=estado.aj.gastos||[],N=estado.gastos.filter(g=>String(g.nombre).trim()),l=[],tx=g=>dinero(g.monto)+' '+g.periodo.toLowerCase();
+  N.forEach(n=>{const a=A.find(x=>x.nombre===n.nombre.trim());if(!a)l.push(n.nombre+': <b>nuevo '+tx(n)+'</b>');else if(a.monto!==n.monto||a.periodo!==n.periodo)l.push(n.nombre+': '+flecha(tx(a),tx(n)))});
+  A.forEach(a=>{if(!N.some(n=>n.nombre.trim()===a.nombre))l.push(a.nombre+': <b style="color:#B91C1C">se quita</b>')});
+  confirmar(l.map(x=>'Gastos fijos · '+x),()=>guardarAjuste({tipo:'gastos',lista:N.map(g=>({nombre:g.nombre.trim(),monto:g.monto,periodo:g.periodo}))},'Gastos fijos guardados.'));
 }
 function cap(x){x=String(x||'');return x.charAt(0)+x.slice(1).toLowerCase()}
 function pintarExtendido(){$('aj-ext').innerHTML=estado.ext.length?estado.ext.map((x,i)=>'<button class="chip-x" onclick="estado.ext.splice('+i+',1);pintarExtendido()">'+x+' ✕</button>').join(''):'<span class="gris-txt" style="font-size:13px">Sin destinos todavía.</span>'}
@@ -1377,6 +1412,45 @@ async function pdfInforme(compartir){
   if(!res.ok){if(w)w.close();mostrarError('if-err',res.error);window.scrollTo(0,0);return}
   const url=compartir?'https://wa.me/?text='+encodeURIComponent('Informe de '+MESES[m]+' '+y+' · TRUCKTI:\n'+res.url):res.url;
   if(w)w.location.href=url;else location.href=url;
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · BALANCE
+// =====================================================================
+const blf={y:0,m:0};
+function irBalance(){
+  const hoy=new Date();if(!blf.y){blf.y=hoy.getFullYear();blf.m=hoy.getMonth()}
+  let h='';for(let i=0;i<18;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth()-i,1);h+='<option value="'+d.getFullYear()+'-'+d.getMonth()+'">'+MESES[d.getMonth()]+' '+d.getFullYear()+'</option>'}
+  $('bl-mes').innerHTML=h;$('bl-mes').value=blf.y+'-'+blf.m;ir('p-balance');cargarBalance();
+}
+$('bl-mes').onchange=()=>{const[y,m]=$('bl-mes').value.split('-').map(Number);blf.y=y;blf.m=m;cargarBalance()};
+async function cargarBalance(){
+  const y=blf.y,m=blf.m;mostrarError('bl-err','');
+  const r=await conCache('bal_'+y+'_'+m,'balanceDueno',{token:estado.sesion.token,anio:y,mes:m},x=>{if(blf.y===y&&blf.m===m)pintarBalance(x)});
+  if(sesionVencida(r))return;if(!r.ok)mostrarError('bl-err',r.error);
+}
+function pintarBalance(r){
+  const b=r.balance,h=[],ut=b.utilidad;
+  const ln=(a,v,st,sub)=>'<div class="bl" style="'+(st||'')+'"><span>'+a+(sub?'<small>'+sub+'</small>':'')+'</span><span>'+v+'</span></div>';
+  h.push('<div style="border-radius:18px;background:var(--gris);color:#fff;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#E8CF85">UTILIDAD REAL DEL MES</span><span style="font-family:\'Space Grotesk\',sans-serif;font-size:36px;font-weight:700;color:'+(ut>=0?'#86EFAC':'#FCA5A5')+'">'+dinero(ut)+'</span><span style="font-size:13px;color:#D1D5DB">'+b.viajes+' viaje'+(b.viajes===1?'':'s')+' · después de todos los gastos</span></div>');
+  const emp=Object.keys(b.porEmpresa).map(e=>e+' '+(b.porEmpresa[e]?dinero(b.porEmpresa[e]):'sin tarifa')).join(' · ');
+  h.push('<div class="tarjeta" style="gap:0">'+ln('<b>Facturado (tarifas)</b>','<b>'+dinero(b.facturado)+'</b>','',emp+(b.sinTarifa?' · '+b.sinTarifa+' sin tarifa':''))+
+    ln('− Gestión '+Math.round(r.gestionPct*100)+' %','−'+dinero(b.gestion))+ln('− Pago al chofer','−'+dinero(b.pago),'',b.viajes+' viajes'+(b.sinPago?' · <span style="color:#B91C1C">'+b.sinPago+' por asignar</span>':''))+
+    ln('− Viáticos','−'+dinero(b.viaticos))+ln('− Combustible','−'+dinero(b.combustible))+
+    '<div style="border-top:1px solid #E5E7EB;margin-top:4px">'+ln('<b>= Ganancia de los viajes</b>','<b>'+dinero(b.ganancia)+'</b>','color:'+(b.ganancia>=0?'var(--verde)':'#B91C1C'))+'</div>'+
+    '<button onclick="const d=$(\'bl-gf\');d.style.display=d.style.display===\'none\'?\'block\':\'none\'" style="background:none;border:none;padding:0;width:100%;text-align:left;color:var(--gris)">'+ln('− Gastos fijos','−'+dinero(b.fijos),'','Toca para ver el detalle ▾')+'</button>'+
+    '<div id="bl-gf" style="display:none;background:#F3F4F6;border-radius:10px;padding:6px 12px;font-size:13px">'+r.gastos.map(g=>'<div class="fila" style="padding:3px 0"><span>'+g.nombre+(g.periodo==='Anual'?' ('+dinero(g.monto)+' al año)':'')+'</span><span>'+dinero(g.mensual)+'</span></div>').join('')+'</div>'+
+    '<div style="border-top:2px solid var(--gris);margin-top:8px">'+ln('<b>= Utilidad real</b>','<b>'+dinero(ut)+'</b>','color:'+(ut>=0?'var(--verde)':'#B91C1C'))+'</div></div>');
+  if(r.equilibrio){const pct=Math.min(100,Math.round(b.viajes/r.equilibrio*100)),ok=b.viajes>=r.equilibrio;
+    h.push('<div class="tarjeta" style="gap:6px"><p class="tit" style="font-size:17px">Punto de equilibrio</p><span style="font-size:14px">Tus gastos fijos son <b>'+dinero(b.fijos)+'</b> al mes. Con la ganancia promedio de tus viajes (<b>'+dinero(r.promedioViaje)+'</b> por viaje), necesitas</span>'+
+      '<div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700">'+r.equilibrio+' viaje'+(r.equilibrio>1?'s':'')+'</span><span class="gris-txt">al mes para cubrirlos</span></div>'+
+      '<div style="height:10px;border-radius:999px;background:#E5E7EB;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+(ok?'var(--verde)':'#B91C1C')+'"></div></div>'+
+      '<span style="font-size:13px;font-weight:700;color:'+(ok?'var(--verde)':'#B91C1C')+'">'+(ok?'✓ Este mes llevas '+b.viajes+': gastos fijos cubiertos':'Llevas '+b.viajes+' de '+r.equilibrio+': faltan '+(r.equilibrio-b.viajes)+' para cubrir los fijos')+'</span></div>');
+  }else h.push('<div class="tarjeta"><p class="tit" style="font-size:17px">Punto de equilibrio</p><span class="gris-txt">Se calcula cuando haya viajes con ganancia en el mes.</span></div>');
+  const mx=Math.max(1,...r.historia.map(x=>Math.abs(x.utilidad)));
+  h.push('<div class="tarjeta" style="gap:4px"><p class="tit" style="font-size:17px">Utilidad de los últimos 6 meses</p><div style="display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px">'+
+    r.historia.map((x,i)=>'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:10px;font-weight:700;color:'+(x.utilidad>=0?'var(--verde)':'#B91C1C')+'">'+dinero(Math.round(x.utilidad))+'</span><div style="width:100%;height:'+Math.max(3,Math.round(Math.abs(x.utilidad)/mx*80))+'px;border-radius:6px 6px 0 0;background:'+(x.utilidad<0?'#FCA5A5':i===5?'var(--oro)':'#D9C690')+'"></div><span style="font-size:11px;color:#6B7280;font-weight:'+(i===5?700:500)+'">'+cap(x.mes)+'</span></div>').join('')+'</div></div>');
+  $('bl-cont').innerHTML=h.join('');
 }
 
 // ---- Mis viajes ----
