@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="fija">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,14 @@
   button,input{font-family:inherit}
   .pantalla{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}
   .pantalla.activa{display:flex}
+  /* Ingreso fijo: exacto al alto del celular, sin deslizar, sin franja blanca */
+  html.fija,html.fija body{background:var(--gris);height:100%;overflow:hidden}
+  #p-ingreso{box-sizing:border-box;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  #p-ingreso .teclado{gap:clamp(8px,1.4vh,12px)}
+  #p-ingreso{gap:clamp(8px,1.8vh,24px);padding-top:calc(clamp(14px,3vh,28px) + env(safe-area-inset-top))}
+  #p-ingreso .tecla{height:clamp(40px,7.8vh,72px)}
+  #p-ingreso .btn,#p-ingreso .btn-borde{height:clamp(44px,6.6vh,56px)}
+  #p-ingreso .enlace{padding:4px}
   .oscura{background:var(--gris);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));gap:clamp(12px,2.2vh,24px)}
   .logo{display:flex;align-items:center;gap:10px;color:#D4AF37}
   .logo span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:1px;color:#fff}
@@ -63,6 +71,10 @@
   .chip-verde{font-size:13px;font-weight:700;color:var(--verde)}
   .cargando{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:center;justify-content:center;z-index:50;color:#fff;font-weight:700;font-size:17px}
   .cargando.activa{display:flex}
+  .barra-carga{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;overflow:hidden;display:none;pointer-events:none}
+  .barra-carga.activa{display:block}
+  .barra-carga::after{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#E8CF85,#C9A24A,transparent);animation:barra 1s linear infinite}
+  @keyframes barra{from{left:-40%}to{left:100%}}
   .tarjeta{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(17,24,39,.08)}
   .tit{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin:0}
   .fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -318,6 +330,7 @@
 </section>
 
 <div class="cargando" id="cargando">Enviando…</div>
+<div class="barra-carga" id="barra-carga"></div>
 <div class="toast" id="toast"></div>
 <div class="modal-fondo" id="modal-salir"><div class="modal">
   <b style="font-size:18px">¿Seguro que quieres salir?</b>
@@ -331,7 +344,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v2.3 · Mejoras';
+const VERSION = 'v2.4 · Más rápida';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -347,6 +360,7 @@ function ir(id){
   clearTimeout(rearme);
   if(SUB.includes(id))marcar('sub');else if(RAIZ.includes(id))marcar('guardia');
   document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
+  document.documentElement.classList.toggle('fija',id==='p-ingreso');
   document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)}
 // Botón atrás del celular: en pantallas internas vuelve al inicio; en el inicio pide dos toques para salir
@@ -363,8 +377,21 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos'];let lecturasActivas=0;
+function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
+// Lo último que se vio se guarda en el celular para mostrarlo al instante
+function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
+function guardarCache(k,r){try{localStorage.setItem('truckti_c_'+k,JSON.stringify(r))}catch(e){}}
+function borrarCache(){try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+async function conCache(k,accion,datos,pintar){
+  const c=leerCache(k);if(c)pintar(c);
+  const r=await api(accion,datos);
+  if(r.ok&&JSON.stringify(r)!==JSON.stringify(c)){guardarCache(k,r);pintar(r)}
+  return r;
+}
 async function api(accion,datos,intentos=2){
-  cargando(true);
+  const lee=LECTURAS.includes(accion);
+  if(lee)barra(true);else cargando(true);
   try{
     for(let i=1;i<=intentos;i++){
       const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),60000);
@@ -377,7 +404,7 @@ async function api(accion,datos,intentos=2){
         await new Promise(ok=>setTimeout(ok,1500));
       }finally{clearTimeout(t)}
     }
-  }finally{cargando(false)}
+  }finally{if(lee)barra(false);else cargando(false)}
 }
 
 // ---- Teclado PIN ----
@@ -413,7 +440,7 @@ async function entrarDueno(){
   ir('p-inicio-dueno');
 }
 function confirmarSalir(){document.getElementById('modal-salir').style.display='flex'}
-function salir(){localStorage.removeItem('truckti_sesion');pin='';pintarPuntos();ir('p-ingreso')}
+function salir(){localStorage.removeItem('truckti_sesion');borrarCache();pin='';pintarPuntos();ir('p-ingreso')}
 
 // ---- Foto (solo cámara) comprimida ----
 function comprimir(file,max=1024,calidad=0.6){
@@ -456,8 +483,10 @@ function chip(id,txt,ok){const c=$(id);c.textContent=txt;c.className='chip '+(ok
 
 async function irInicio(){
   ir('p-inicio-chofer');
-  const r=await api('inicioChofer',{pin:estado.sesion.pin});
-  if(!r.ok){if(/PIN|desactivado/.test(r.error)){alert(r.error);salir()}return}
+  const r=await conCache('inicio','inicioChofer',{pin:estado.sesion.pin},pintarInicio);
+  if(!r.ok&&/PIN|desactivado/.test(r.error)){alert(r.error);salir()}
+}
+function pintarInicio(r){
   const va=r.viajeActual,a=$('ini-actual'),p=$('ini-pend');estado.viajeActual=va?va.id:null;
   // Compatibilidad: si el servidor aún no manda "faltan", se sacan de la lista vieja
   const falta=va?(va.faltan||(r.pendientes||[]).filter(x=>!/^Esperando/.test(x)&&x.endsWith(' · '+va.recorrido)).map(x=>x.slice(0,-(' · '+va.recorrido).length))):[];
@@ -525,9 +554,16 @@ async function abrirViaje(id){
   if(!id)return;
   ir('p-viaje');estado.fac='';estado.tab='';
   ['btn-fac','btn-tab','btn-firmada'].forEach(b=>{const x=$(b);x.classList.remove('lista');x.querySelectorAll('img').forEach(i=>i.remove())});
+  mostrarError('err-viaje','');estado.editado=false;
+  const c=leerCache('viaje_'+id);if(c)pintarViaje(c);else{$('vj-sub').textContent='Cargando…';$('vj-cuerpo').style.opacity='.35'}
   const r=await api('verViaje',{pin:estado.sesion.pin,id});
-  if(!r.ok)return mostrarError('err-viaje',r.error);
+  if(!r.ok){$('vj-cuerpo').style.opacity='';if(!c)mostrarError('err-viaje',r.error);return}
+  if(JSON.stringify(r)!==JSON.stringify(c)){guardarCache('viaje_'+id,r);pintarViaje(r)}
+}
+function pintarViaje(r){
+  $('vj-cuerpo').style.opacity='';
   const v=estado.viaje=r.viaje;
+  const prev=estado.editado?{p:$('vt-peajes').value,c:$('vt-comida').value,e:$('vt-estib').value,k:$('cb-com').value}:null;
   $('vj-sub').textContent=v.recorrido+' · '+v.empresa+' · '+v.fecha;
   // Viáticos
   $('vt-peajes').value=v.peajes===''?'':v.peajes;$('vt-comida').value=v.comida===''?'':v.comida;$('vt-estib').value=v.estibadores===''?'':v.estibadores;sumar();
@@ -549,9 +585,11 @@ async function abrirViaje(id){
   chip('en-chip',(v.guiaFirmada||v.guiaCarga)?'LISTO':'FALTA',v.guiaFirmada||v.guiaCarga);
   if(v.guiaFirmada){$('btn-firmada').classList.add('lista');$('btn-firmada').querySelector('span').textContent='✓ Guía firmada enviada'}else $('btn-firmada').querySelector('span').textContent='Tomar foto de la guía firmada';
   $('btn-guia2').style.display=v.guiaCarga?'none':'flex';
+  if(prev){$('vt-peajes').value=prev.p;$('vt-comida').value=prev.c;$('vt-estib').value=prev.e;$('cb-com').value=prev.k;sumar()}
 }
 function sumar(){const n=x=>Number(String($(x).value||0).replace(',','.'))||0;$('vt-total').textContent=dinero(n('vt-peajes')+n('vt-comida')+n('vt-estib'))}
-['vt-peajes','vt-comida','vt-estib'].forEach(x=>$(x).addEventListener('input',sumar));
+['vt-peajes','vt-comida','vt-estib'].forEach(x=>$(x).addEventListener('input',()=>{estado.editado=true;sumar()}));
+$('cb-com').addEventListener('input',()=>{estado.editado=true});
 async function pedirViaticos(){
   const r=await api('pedirViaticos',{pin:estado.sesion.pin,id:estado.viaje.id,peajes:$('vt-peajes').value,comida:$('vt-comida').value,estibadores:$('vt-estib').value});
   if(!r.ok)return mostrarError('err-viaje',r.error);
@@ -582,8 +620,10 @@ $('in-guia2').addEventListener('change',e=>subirGuiaViaje(e.target,'carga'));
 // ---- Mis viajes ----
 async function misViajes(sem){
   estado.semana=sem;ir('p-mis');
-  const r=await api('misViajes',{pin:estado.sesion.pin,semana:sem});
-  if(!r.ok)return;
+  const c=leerCache('mis_'+sem);if(!c){$('mis-lista').innerHTML='<span class="gris-txt" style="text-align:center">Cargando…</span>'}
+  await conCache('mis_'+sem,'misViajes',{pin:estado.sesion.pin,semana:sem},r=>{if(estado.semana===sem)pintarMis(r)});
+}
+function pintarMis(r){
   $('mis-sem').textContent=r.etiqueta;$('mis-n').textContent=r.viajes.length;
   $('mis-ganado').textContent=dinero(r.ganado)+(r.sinAsignar?' *':'');
   const L=$('mis-lista');
