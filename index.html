@@ -541,11 +541,19 @@
 <nav class="nav-dueno" id="nav-dueno" style="display:none">
     <button class="act" data-p="p-inicio-dueno" onclick="irPendientes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
     <button data-p="p-viajes" onclick="irViajes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
+    <button onclick="abrirCotizar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
     <button data-p="p-balance" onclick="irBalance()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
     <button data-p="p-guias" onclick="irGuias()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
     <button data-p="p-ajustes" onclick="irAjustes()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
   </nav>
+<div class="modal-fondo" id="cotizar" style="align-items:flex-end;padding:0" onclick="if(event.target===this)cerrarCotizar()"><div class="modal" style="max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto">
+  <div class="fila"><p class="tit" style="font-size:20px">Cotizar viaje</p><button aria-label="Cerrar" onclick="cerrarCotizar()" style="border:none;background:none;font-size:24px;color:#6B7280">✕</button></div>
+  <div id="ct-emp" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+  <div id="ct-prod" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+  <input class="campo" id="ct-dest" placeholder="Destino (ej.: CUENCA)" autocomplete="off" autocapitalize="characters" style="border:2px solid var(--oro-borde);font-weight:700">
+  <div id="ct-sug" style="border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;display:none"></div>
+  <div id="ct-res"></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="in-pagina" accept="image/*" capture="environment" hidden>
 <div class="visor" id="visor">
@@ -568,7 +576,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.8 · Balance';
+const VERSION = 'v3.9 · Cotizar';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -593,6 +601,7 @@ window.addEventListener('popstate',()=>{
   const a=document.querySelector('.pantalla.activa');if(!a)return;
   const m=document.getElementById('modal-salir');if(m&&m.style.display==='flex'){m.style.display='none';marcar('guardia');return}
   const mc=document.getElementById('modal-conf');if(mc&&mc.style.display==='flex'){mc.style.display='none';marcar(SUB.includes(a.id)?'sub':'guardia');return}
+  const ct=document.getElementById('cotizar');if(ct&&ct.style.display==='flex'){ct.style.display='none';marcar(SUB.includes(a.id)?'sub':'guardia');return}
   const vs=document.getElementById('visor');if(vs&&vs.classList.contains('activa')){cerrarVisor();marcar(SUB.includes(a.id)?'sub':'guardia');return}
   if(RAIZ.includes(a.id)){toast('Presiona atrás otra vez para salir');clearTimeout(rearme);rearme=setTimeout(()=>marcar('guardia'),2000);return}
   if(!SUB.includes(a.id))return;
@@ -1377,7 +1386,7 @@ $('if-mes').onchange=()=>{const[y,m]=$('if-mes').value.split('-').map(Number);in
 async function cargarInforme(){
   const y=inf.y,m=inf.m;mostrarError('if-err','');$('if-cont').innerHTML='<span class="gris-txt">Cargando…</span>';
   const r=await conCache('inf_'+y+'_'+m,'informeMes',{token:estado.sesion.token,anio:y,mes:m},x=>{if(inf.y===y&&inf.m===m)pintarInforme(x)});
-  if(sesionVencida(r))return;if(!r.ok)mostrarError('if-err',r.error);
+  if(sesionVencida(r))return;if(!r.ok){mostrarError('if-err',r.error);if(!leerCache('inf_'+y+'_'+m))$('if-cont').innerHTML=''}
 }
 const money0=n=>'$'+Math.round(n).toLocaleString('es-EC').replace(/,/g,'.');
 function pintarInforme(r){
@@ -1451,6 +1460,57 @@ function pintarBalance(r){
   h.push('<div class="tarjeta" style="gap:4px"><p class="tit" style="font-size:17px">Utilidad de los últimos 6 meses</p><div style="display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px">'+
     r.historia.map((x,i)=>'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:10px;font-weight:700;color:'+(x.utilidad>=0?'var(--verde)':'#B91C1C')+'">'+dinero(Math.round(x.utilidad))+'</span><div style="width:100%;height:'+Math.max(3,Math.round(Math.abs(x.utilidad)/mx*80))+'px;border-radius:6px 6px 0 0;background:'+(x.utilidad<0?'#FCA5A5':i===5?'var(--oro)':'#D9C690')+'"></div><span style="font-size:11px;color:#6B7280;font-weight:'+(i===5?700:500)+'">'+cap(x.mes)+'</span></div>').join('')+'</div></div>');
   $('bl-cont').innerHTML=h.join('');
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · COTIZAR
+// =====================================================================
+const ct={e:'',p:'',ruta:'',datos:null};
+async function abrirCotizar(){
+  $('cotizar').style.display='flex';$('ct-dest').value='';ct.ruta='';$('ct-sug').style.display='none';
+  const c=leerCache('cotizar');if(c){ct.datos=c;pintarCotizar()}else $('ct-res').innerHTML='<span class="gris-txt">Cargando tarifas…</span>';
+  const r=await api('cotizarDatos',{token:estado.sesion.token});
+  if(sesionVencida(r)){cerrarCotizar();return}
+  if(r.ok){guardarCache('cotizar',r);ct.datos=r;pintarCotizar()}else if(!c)$('ct-res').innerHTML='<div class="alerta-r">'+r.error+'</div>';
+}
+function cerrarCotizar(){$('cotizar').style.display='none'}
+function pintarCotizar(){
+  const D=ct.datos,emps=[...new Set(D.tarifas.map(t=>t.e))].sort();
+  if(!emps.includes(ct.e))ct.e=emps[0]||'';
+  const prods=[...new Set(D.tarifas.filter(t=>t.e===ct.e).map(t=>t.p))].sort();
+  if(!prods.includes(ct.p))ct.p=prods[0]||'';
+  const btn=(v,act,fn)=>'<button class="chip-x" style="height:40px;border-radius:999px;font-weight:700;'+(act?'background:var(--gris);color:#fff':'background:#fff;border:1.5px solid #E5E7EB')+'" onclick="'+fn+'">'+v+'</button>';
+  $('ct-emp').innerHTML=emps.map(e=>btn(e,e===ct.e,"ct.e='"+e+"';ct.ruta='';$('ct-dest').value='';pintarCotizar()")).join('');
+  $('ct-prod').innerHTML=prods.map(p=>btn(cap(p),p===ct.p,"ct.p='"+p+"';ct.ruta='';$('ct-dest').value='';pintarCotizar()")).join('');
+  calcularCotizar();
+}
+$('ct-dest').addEventListener('input',()=>{ct.ruta='';sugerirCotizar();calcularCotizar()});
+function sugerirCotizar(){
+  const q=sin($('ct-dest').value.trim()),S=$('ct-sug');
+  if(!q||!ct.datos){S.style.display='none';return}
+  const L=ct.datos.tarifas.filter(t=>t.e===ct.e&&t.p===ct.p&&sin(t.r).includes(q)).sort((a,b)=>sin(a.r).indexOf(q)-sin(b.r).indexOf(q)||a.r.localeCompare(b.r)).slice(0,6);
+  if(!L.length){S.style.display='block';S.innerHTML='<div style="padding:9px 12px;font-size:14px;color:#6B7280">Sin tarifa para ese destino en '+ct.e+' · '+cap(ct.p)+'.</div>';return}
+  S.style.display='block';
+  S.innerHTML=L.map((t,i)=>'<button style="display:block;width:100%;text-align:left;border:none;border-top:'+(i?'1px solid #F3F4F6':'none')+';background:#fff;padding:9px 12px;font-size:14px;color:var(--gris)" onmousedown="event.preventDefault()" onclick="elegirRuta(\''+t.r.replace(/'/g,"\\'")+'\')"><b>'+t.r+'</b> · <span style="color:'+(t.t?'var(--gris)':'#B91C1C')+'">'+dinero(t.t)+'</span></button>').join('');
+}
+function elegirRuta(r){ct.ruta=r;$('ct-dest').value=r;$('ct-sug').style.display='none';$('ct-dest').blur();calcularCotizar()}
+function calcularCotizar(){
+  const D=ct.datos,R=$('ct-res');if(!D)return;
+  if(!ct.ruta){R.innerHTML=D.tarifas.length?'<span class="gris-txt" style="font-size:13px">Escribe el destino y elige de la lista.</span>':'<span class="gris-txt">No hay tarifas cargadas. Cárgalas en Ajustes.</span>';return}
+  const t=D.tarifas.find(x=>x.e===ct.e&&x.p===ct.p&&x.r===ct.ruta);if(!t)return;
+  const k=sin(ct.ruta).replace(/\s*\/\s*/g,'/'),partes=k.split('/');
+  let cat='Provincia';if(partes.every(x=>x==='GUAYAQUIL'||x==='DURAN'))cat='Interno';else if(D.extendido.includes(k)||partes.some(x=>D.extendido.includes(x)))cat='Provincia extendido';
+  const pago=(D.categorias.find(c=>c.categoria===cat)||{pago:0}).pago;
+  const vi=D.viaticos[k],cb=D.combustible[k];
+  const ges=Math.round(t.t*D.gestion*100)/100,viat=vi?vi.prom:0,comb=cb?cb.total:0,gan=Math.round((t.t-ges-pago-viat-comb)*100)/100;
+  const fl=(a,b,st)=>'<div class="fila" style="font-size:14px;padding:3px 0;'+(st||'')+'"><span>'+a+'</span><b>'+b+'</b></div>';
+  if(!t.t){R.innerHTML='<div class="alerta-r">'+ct.ruta+' está en $0 en la tabla de '+ct.e+' · '+cap(ct.p)+'. Ponle precio en Ajustes > Tarifas.</div>';return}
+  R.innerHTML='<div style="border-radius:14px;background:var(--oro-claro);padding:12px;display:flex;flex-direction:column;gap:2px">'+
+    fl('Tarifa '+ct.e+' · '+cap(ct.p),dinero(t.t))+fl('− Gestión '+Math.round(D.gestion*100)+' %','−'+dinero(ges))+fl('− Pago al chofer ('+cat+')','−'+dinero(pago))+
+    fl('− Viáticos '+(vi?'(promedio de '+vi.n+' viaje'+(vi.n>1?'s':'')+')':'<span style="color:#B91C1C;font-weight:500">(sin historial)</span>'),vi?'−'+dinero(viat):'—')+
+    fl('− Combustible '+(cb?(cb.n?'(promedio de '+cb.n+' viaje'+(cb.n>1?'s':'')+')':'(referencia)'):'<span style="color:#B91C1C;font-weight:500">(sin historial)</span>'),cb?'−'+dinero(comb):'—')+
+    '<div style="border-top:1px solid #E0C88A;margin-top:4px;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ganancia estimada</b><span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;color:'+(gan>=0?'var(--verde)':'#B91C1C')+'">'+dinero(gan)+'</span></div>'+
+    '<span style="font-size:12px;color:#6B7280">Margen '+Math.round(gan/t.t*100)+' % de la tarifa'+(!vi||!cb?' · sin historial no se descuenta, la ganancia real será menor':'')+'</span></div>';
 }
 
 // ---- Mis viajes ----
