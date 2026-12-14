@@ -23,7 +23,12 @@
   .pantalla.activa{display:flex}
   /* Ingreso fijo: exacto al alto del celular, sin deslizar, sin franja blanca */
   html.fija,html.fija body{background:var(--gris);height:100%;overflow:hidden}
-  #p-ingreso{box-sizing:border-box;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  #p-ingreso{box-sizing:border-box;height:100vh;height:100dvh;min-height:0;overflow-x:hidden;overflow-y:auto}
+  .inst-btn{height:52px;border:none;border-radius:14px;background:var(--oro);color:#1F1F1F;font-size:16px;font-weight:700;width:100%;box-shadow:0 0 0 4px rgba(212,175,55,.3);flex-shrink:0}
+  .inst-card{background:#fff;color:var(--gris);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+  .inst-paso{display:flex;gap:10px;align-items:center;font-size:14px}
+  .inst-paso b.n{width:26px;height:26px;border-radius:50%;background:var(--gris);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #p-ingreso.bloqueada .teclado,#p-ingreso.bloqueada .recordar{opacity:.35;pointer-events:none}
   #p-ingreso .teclado{gap:clamp(8px,1.4vh,12px)}
   #p-ingreso{gap:clamp(8px,1.8vh,24px);padding-top:calc(clamp(14px,3vh,28px) + env(safe-area-inset-top))}
   #p-ingreso .tecla{height:clamp(40px,7.8vh,72px)}
@@ -63,6 +68,12 @@
   label.et{font-size:14px;font-weight:600;color:#374151;display:block;margin-bottom:8px}
   .campo{width:100%;height:50px;border-radius:12px;border:1.5px solid #D1D5DB;padding:0 14px;font-size:16px;background:#fff;color:var(--gris)}
   .foto{height:120px;border-radius:14px;border:2px dashed #D4AF37;background:var(--oro-claro);color:var(--oro-txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:700;width:100%;overflow:hidden;position:relative}
+  .paginas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pagina{position:relative;height:110px;border-radius:12px;border:2px solid #86EFAC;overflow:hidden;background:#F0FDF4;padding:0}
+  .pagina img{width:100%;height:100%;object-fit:cover}
+  .pagina .num{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pagina .rep{position:absolute;left:0;right:0;bottom:0;background:rgba(22,101,52,.85);color:#fff;font-size:11px;font-weight:700;padding:3px}
+  .pagina.agregar{border:2px dashed #D4AF37;background:var(--oro-claro);color:var(--oro-txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700}
   .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .foto.lista{border:2px solid #BBF7D0;background:#F0FDF4;color:var(--verde)}
   .msg-error{background:var(--rojo-bg);color:var(--rojo);border-radius:12px;padding:12px;font-weight:600;font-size:14px;display:none}
@@ -76,6 +87,16 @@
   .nav-dueno button.act{color:var(--oro-txt)}
   .nav-dueno svg{width:22px;height:22px}
   #p-inicio-dueno .cuerpo{padding-bottom:90px}
+  .vj-btn{background:#fff;border:none;border-left:4px solid #B91C1C;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 3px rgba(17,24,39,.08);text-align:left;width:100%;color:var(--gris)}
+  .vj-btn .dst{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700}
+  .mini-chip{font-size:10px;font-weight:700;color:#991B1B;background:var(--rojo-bg);padding:3px 7px;border-radius:999px}
+  .cat-btn{border-radius:12px;padding:8px 2px;text-align:center;background:#fff;border:2px solid #E5E7EB;display:flex;flex-direction:column;gap:1px;color:var(--gris)}
+  .cat-btn b{font-family:'Space Grotesk',sans-serif;font-size:19px}
+  .cat-btn.sug{border:2px dashed #C9A24A}
+  .cat-btn.sel{background:var(--oro);border:2px solid #A8822E;color:#1F1F1F}
+  .sep{border-top:2px solid #E5E7EB;padding-top:14px}
+  .punto-rojo{position:absolute;top:2px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:#DC2626;border:2px solid #fff;display:none}
+  .nav-dueno button{position:relative}
   .tabla-v{width:100%;border-collapse:collapse;font-size:14px}
   .tabla-v th{font-size:11px;color:#6B7280;text-align:right;font-weight:700;letter-spacing:.5px;padding:4px 0}
   .tabla-v th:first-child,.tabla-v td:first-child{text-align:left}
@@ -146,6 +167,7 @@
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
     <span>TRUCKTI</span>
   </div>
+  <div id="instalar" style="display:none"></div>
   <div><h1>Hola</h1><p class="sub">Ingresa tu PIN de 4 dígitos</p></div>
   <div class="puntos" id="puntos" aria-label="PIN"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="punto"></span></div>
   <div class="error" id="err-ingreso"></div>
@@ -236,11 +258,7 @@
   <div class="cuerpo">
     <div>
       <span class="et" style="display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:8px">Foto de la guía de carga (si te la dan)</span>
-      <button class="foto" id="btn-guia" onclick="document.getElementById('in-guia').click()">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <span>Tomar foto de la guía de carga</span>
-      </button>
-      <input type="file" id="in-guia" accept="image/*" capture="environment" hidden>
+      <div id="pg-carga"></div>
     </div>
     <div><label class="et" for="nv-fecha">Fecha</label><input class="campo" id="nv-fecha" type="date"></div>
     <div>
@@ -318,10 +336,8 @@
     <div class="tarjeta">
       <div class="fila"><p class="tit">4. Entrega</p><span class="chip" id="en-chip"></span></div>
       <span class="gris-txt">Si al entregar te dan la guía firmada, tómale foto. El viaje necesita al menos una guía: la de carga o la firmada.</span>
-      <button class="foto" id="btn-firmada" onclick="document.getElementById('in-firmada').click()"><span>Tomar foto de la guía firmada</span></button>
-      <input type="file" id="in-firmada" accept="image/*" capture="environment" hidden>
-      <button class="foto" id="btn-guia2" style="display:none;height:70px" onclick="document.getElementById('in-guia2').click()"><span>Agregar guía de carga</span></button>
-      <input type="file" id="in-guia2" accept="image/*" capture="environment" hidden>
+      <div id="pg-firmada"></div>
+      <div id="pg-carga2" style="display:none"></div>
     </div>
     <button class="btn-borde claro" style="display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-color:var(--gris);color:var(--gris)" onclick="irInicio()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Volver al inicio</button>
   </div>
@@ -365,13 +381,27 @@
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+    <button onclick="proximamente()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
   </nav>
+</section>
+
+<!-- ADMIN · DETALLE DE UN VIAJE PENDIENTE -->
+<section class="pantalla" id="p-dviaje">
+  <div class="cab">
+    <button class="volver" aria-label="Volver" onclick="irPendientes()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><h1 style="font-size:22px">Viaje pendiente</h1><span class="sub" style="font-size:14px;color:#D1D5DB" id="dv-sub"></span></div>
+  </div>
+  <div class="cuerpo">
+    <div class="ok-msg" id="dv-ok"></div>
+    <div class="msg-error" id="dv-err"></div>
+    <div id="dv-cont"></div>
+  </div>
 </section>
 
 <div class="cargando" id="cargando">Enviando…</div>
 <div class="barra-carga" id="barra-carga"></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="in-pagina" accept="image/*" capture="environment" hidden>
 <div class="visor" id="visor">
   <div style="padding:calc(14px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:8px;color:#fff">
     <button onclick="cerrarVisor()" aria-label="Cerrar" style="width:44px;height:44px;border:none;background:none;color:#fff;font-size:26px">✕</button>
@@ -391,7 +421,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.0 · Paquete 3 · Pendientes';
+const VERSION = 'v3.3 · Instalar desde el link';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -399,7 +429,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis'],RAIZ=['p-inicio-chofer','p-inicio-dueno'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje'],RAIZ=['p-inicio-chofer','p-inicio-dueno'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -417,6 +447,7 @@ window.addEventListener('popstate',()=>{
   const vs=document.getElementById('visor');if(vs&&vs.classList.contains('activa')){cerrarVisor();marcar(SUB.includes(a.id)?'sub':'guardia');return}
   if(RAIZ.includes(a.id)){toast('Presiona atrás otra vez para salir');clearTimeout(rearme);rearme=setTimeout(()=>marcar('guardia'),2000);return}
   if(!SUB.includes(a.id))return;
+  if(a.id==='p-dviaje'){irPendientes();return}
   if(a.id==='p-crear'||a.id==='p-dueno')ir('p-ingreso');else if(estado.sesion)irInicio();else ir('p-ingreso');
 });
 // Encabezado fijo: se achica a una línea al bajar
@@ -526,7 +557,7 @@ const ECUADOR=['AZUAY','BOLÍVAR','CAÑAR','CARCHI','CHIMBORAZO','COTOPAXI','EL 
 const estado={sesion:null,viajeActual:null,viaje:null,semana:0,frecuentes:[],empresa:'',producto:'',guiaFoto:'',fac:'',tab:''};
 const sin=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const $=id=>document.getElementById(id);
-const dinero=n=>'$'+(Math.round((Number(n)||0)*100)/100).toLocaleString('es-EC',{minimumFractionDigits:0,maximumFractionDigits:2});
+const dinero=n=>{const x=Math.round((Number(n)||0)*100)/100,d=Number.isInteger(x)?0:2;return '$'+x.toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d})};
 function aviso(id,t){const e=$(id);e.textContent=t;e.style.display=t?'block':'none';if(t)setTimeout(()=>{e.style.display='none'},4000)}
 function chip(id,txt,ok){const c=$(id);c.textContent=txt;c.className='chip '+(ok?'verde':'rojo')}
 
@@ -550,7 +581,7 @@ async function nuevoViaje(){
   document.querySelectorAll('#p-nuevo .op').forEach(b=>b.classList.remove('sel'));
   $('nv-empresa-otra').style.display='none';$('nv-producto-otro').style.display='none';
   $('nv-empresa-otra').value='';$('nv-producto-otro').value='';
-  const g=$('btn-guia');g.classList.remove('lista');g.querySelectorAll('img').forEach(i=>i.remove());
+  paginas.carga=[];pintarPaginas('carga');
   const hoy=new Date();$('nv-fecha').value=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   $('entregas').innerHTML='';agregarEntrega();mostrarError('err-nuevo','');
   ir('p-nuevo');
@@ -583,7 +614,6 @@ function sugerir(inp){
   s.querySelectorAll('button').forEach(b=>b.onmousedown=ev=>{ev.preventDefault();inp.value=b.textContent;s.style.display='none'});
   inp.parentNode.after(s);s.style.display='block';
 }
-$('in-guia').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.guiaFoto=await comprimir(f);verFoto('btn-guia',estado.guiaFoto)});
 function verFoto(id,src){const b=$(id);b.classList.add('lista');b.querySelectorAll('img').forEach(i=>i.remove());const i=document.createElement('img');i.src=src;b.appendChild(i)}
 async function guardarViaje(){
   mostrarError('err-nuevo','');
@@ -593,16 +623,44 @@ async function guardarViaje(){
   if(!empresa)return mostrarError('err-nuevo','Elige la empresa.');
   if(!producto)return mostrarError('err-nuevo','Elige el tipo de carga.');
   if(!entregas.length)return mostrarError('err-nuevo','Escribe el lugar de entrega.');
-  const r=await api('nuevoViaje',{pin:estado.sesion.pin,empresa,producto,entregas,fecha:$('nv-fecha').value,guiaCargaFoto:estado.guiaFoto});
+  const r=await api('nuevoViaje',{pin:estado.sesion.pin,empresa,producto,entregas,fecha:$('nv-fecha').value,guiaCargaFotos:paginas.carga});
   if(!r.ok)return mostrarError('err-nuevo',r.error);
   abrirViaje(r.id);
+}
+
+// ---- Guías de hasta 3 páginas ----
+const CAMARA='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+const paginas={carga:[],firmada:[],carga2:[]};
+const CONF_PG={carga:{cont:'pg-carga',txt:'guía de carga',envio:false},firmada:{cont:'pg-firmada',txt:'guía firmada',envio:'firmada'},carga2:{cont:'pg-carga2',txt:'guía de carga',envio:'carga'}};
+let pgObjetivo=null;
+function pedirPagina(clave,idx){pgObjetivo={clave,idx};$('in-pagina').value='';$('in-pagina').click()}
+$('in-pagina').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f||!pgObjetivo)return;const img=await comprimir(f);
+  const L=paginas[pgObjetivo.clave];if(pgObjetivo.idx<L.length)L[pgObjetivo.idx]=img;else if(L.length<3)L.push(img);
+  pintarPaginas(pgObjetivo.clave);
+});
+function pintarPaginas(clave){
+  const c=CONF_PG[clave],L=paginas[clave],el=$(c.cont);
+  if(!L.length){el.innerHTML='<button class="foto" onclick="pedirPagina(\''+clave+'\',0)" style="height:'+(clave==='carga2'?'80px':'110px')+'">'+CAMARA+'<span>'+(clave==='carga2'?'Agregar guía de carga':'Tomar foto de la página 1')+'</span></button>'+(clave==='carga'?'':'<span class="gris-txt" style="font-size:12px;display:block;margin-top:6px">Si la guía tiene varias páginas, agrégalas una por una (hasta 3).</span>');return}
+  el.innerHTML='<div class="paginas">'+L.map((src,i)=>'<button class="pagina" onclick="pedirPagina(\''+clave+'\','+i+')"><img src="'+src+'" alt="Página '+(i+1)+'"><span class="num">'+(i+1)+'</span><span class="rep">Repetir</span></button>').join('')+
+    (L.length<3?'<button class="pagina agregar" onclick="pedirPagina(\''+clave+'\','+L.length+')">'+CAMARA+'+ Agregar<br>página '+(L.length+1)+'</button>':'')+'</div>'+
+    (c.envio?'<button class="btn" style="margin-top:10px" onclick="enviarPaginas(\''+clave+'\')">Enviar '+c.txt+' · '+L.length+' página'+(L.length>1?'s':'')+'</button>':'<span style="display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--verde)">✓ '+L.length+' página'+(L.length>1?'s':'')+' lista'+(L.length>1?'s':'')+'</span>');
+}
+async function enviarPaginas(clave){
+  const L=paginas[clave];if(!L.length)return;
+  const r=await api('subirGuia',{pin:estado.sesion.pin,id:estado.viaje.id,tipo:CONF_PG[clave].envio,fotos:L});
+  if(!r.ok)return mostrarError('err-viaje',r.error);
+  paginas[clave]=[];aviso('vj-ok','Guía enviada · '+L.length+' página'+(L.length>1?'s':'')+'.');
+  try{localStorage.removeItem('truckti_c_viaje_'+estado.viaje.id)}catch(e){}
+  abrirViaje(estado.viaje.id);
 }
 
 // ---- Viaje en curso ----
 async function abrirViaje(id){
   if(!id)return;
   ir('p-viaje');estado.fac='';estado.tab='';
-  ['btn-fac','btn-tab','btn-firmada'].forEach(b=>{const x=$(b);x.classList.remove('lista');x.querySelectorAll('img').forEach(i=>i.remove())});
+  if(!estado.viaje||estado.viaje.id!==id){paginas.firmada=[];paginas.carga2=[]}
+  ['btn-fac','btn-tab'].forEach(b=>{const x=$(b);x.classList.remove('lista');x.querySelectorAll('img').forEach(i=>i.remove())});
   mostrarError('err-viaje','');estado.editado=false;
   const c=leerCache('viaje_'+id);if(c)pintarViaje(c);else{$('vj-sub').textContent='Cargando…';$('vj-cuerpo').style.opacity='.35'}
   const r=await api('verViaje',{pin:estado.sesion.pin,id});
@@ -643,8 +701,10 @@ function pintarViaje(r){
   $('cp-cuenta').textContent=v.comprobantes?('Comprobantes enviados: '+v.comprobantes):'';
   // Entrega
   chip('en-chip',(v.guiaFirmada||v.guiaCarga)?'LISTO':'FALTA',v.guiaFirmada||v.guiaCarga);
-  if(v.guiaFirmada){$('btn-firmada').classList.add('lista');$('btn-firmada').querySelector('span').textContent='✓ Guía firmada enviada'}else $('btn-firmada').querySelector('span').textContent='Tomar foto de la guía firmada';
-  $('btn-guia2').style.display=v.guiaCarga?'none':'flex';
+  const np=v.guiaFirmadaPaginas||(v.guiaFirmada?1:0);
+  if(v.guiaFirmada)$('pg-firmada').innerHTML='<div style="height:80px;border-radius:14px;border:2px solid #BBF7D0;background:#F0FDF4;color:var(--verde);display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700">✓ Guía firmada enviada · '+np+' página'+(np>1?'s':'')+'</div>';
+  else pintarPaginas('firmada');
+  $('pg-carga2').style.display=v.guiaCarga?'none':'block';if(!v.guiaCarga)pintarPaginas('carga2');
   if(prev){$('vt-peajes').value=prev.p;$('vt-comida').value=prev.c;$('vt-estib').value=prev.e;$('cb-com').value=prev.k;sumar()}
 }
 function sumar(){const n=x=>Number(String($(x).value||0).replace(',','.'))||0;$('vt-total').textContent=dinero(n('vt-peajes')+n('vt-comida')+n('vt-estib'))}
@@ -674,8 +734,7 @@ async function subirGuiaViaje(input,tipo){
   if(!r.ok)return mostrarError('err-viaje',r.error);
   aviso('vj-ok','Guía enviada.');abrirViaje(estado.viaje.id);
 }
-$('in-firmada').addEventListener('change',e=>subirGuiaViaje(e.target,'firmada'));
-$('in-guia2').addEventListener('change',e=>subirGuiaViaje(e.target,'carga'));
+
 
 // ---- Comprobantes de transferencias (chofer y administrador) ----
 function filaTr(t,etq){return '<button class="fila-tr" onclick="verComprobante(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span style="flex:1;display:flex;flex-direction:column"><b>'+etq+' · '+dinero(t.monto)+'</b><span style="font-size:12px;color:#4B5563">'+t.fecha+'</span></span><span style="font-weight:600;font-size:13px">Ver</span></button>'}
@@ -710,53 +769,88 @@ async function tomarCaptura(k,inp,cual){
   const im=$('cap-img-'+k);im.src=capturas[k];im.style.display='block';
   ['sub','cam'].forEach(x=>{const b=$('cap-'+x+'-'+k);b.classList.toggle('lista',x===cual);b.textContent=x===cual?'✓ '+(x==='sub'?'Captura lista':'Foto lista'):(x==='sub'?'Subir captura':'Tomar foto')});
 }
+const NOMBRE_PEND={PAGO:'PAGO POR ASIGNAR',COMBUSTIBLE:'COMBUSTIBLE',VIATICOS:'VIÁTICOS'};
 function pintarPendientes(r){
-  const L=$('pd-lista'),h=[];
-  const n=r.revision.length+r.combustible.length+r.viaticos.length+r.nuevos.length;
-  $('pd-titulo').textContent='Pendientes ('+n+')';
-  // Revisión por chofer
-  r.revision.forEach((c,i)=>{
-    h.push('<div class="tarjeta" style="border:2px solid #FCA5A5;background:#FEF2F2"><button onclick="const d=$(\'rev-'+i+'\');d.style.display=d.style.display===\'none\'?\'flex\':\'none\'" style="background:none;border:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px;width:100%"><div class="fila" style="width:100%"><b style="font-size:16px">'+c.chofer.split(' ')[0]+': '+c.viajes.length+' viaje'+(c.viajes.length>1?'s':'')+' en revisión</b><span class="chip rojo">REVISIÓN</span></div><span class="gris-txt">Le falta enviar fotos o guías. Toca para ver el detalle.</span></button>'+
-    '<div id="rev-'+i+'" style="display:none;flex-direction:column;gap:8px">'+c.viajes.map(v=>'<div style="background:#fff;border-radius:12px;padding:10px 12px"><b>'+v.recorrido+' · '+v.fecha+'</b><br><span style="color:#B91C1C;font-size:14px">'+v.faltan.join(' · ')+'</span></div>').join('')+'</div></div>');
-  });
+  estado.pend=r;
+  const L=$('pd-lista'),vs=r.viajes||[];
+  $('pd-titulo').textContent='Pendientes ('+vs.length+')';
+  $('dot-ajustes').style.display=r.choferesNuevos?'block':'none';
+  L.innerHTML=vs.length?'<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">VIAJES CON PENDIENTES ('+vs.length+')</span>'+vs.map(v=>
+    '<button class="vj-btn" onclick="abrirDetalle(\''+v.id+'\')"><div class="fila" style="width:100%"><span class="dst">'+v.recorrido+'</span><span style="color:#9CA3AF;font-size:18px">›</span></div>'+
+    '<span style="font-size:13px;font-weight:700">'+v.empresa+' · '+v.producto+'</span><span style="font-size:12px;color:#4B5563">'+nombreCorto(v.chofer)+' · '+v.fecha+'</span>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:5px">'+v.pendientes.map(x=>'<span class="mini-chip">'+NOMBRE_PEND[x]+'</span>').join('')+'</div></button>').join('')
+    :'<div class="tarjeta" style="align-items:center;text-align:center;padding:28px"><span style="font-size:40px;color:var(--verde)">✓</span><b style="font-size:18px;color:var(--verde)">Todo al día</b><span class="gris-txt">No tienes viajes pendientes.</span></div>';
+  if(estado.dviaje&&document.getElementById('p-dviaje').classList.contains('activa'))pintarDetalle();
+}
+function nombreCorto(n){n=String(n||'').split(' ')[0];return n.charAt(0)+n.slice(1).toLowerCase()}
+function abrirDetalle(id){estado.dviaje=id;mostrarError('dv-err','');ir('p-dviaje');pintarDetalle()}
+function pintarDetalle(){
+  const r=estado.pend,v=(r.viajes||[]).find(x=>x.id===estado.dviaje);
+  if(!v){irPendientes();toast('Ese viaje ya está al día');return}
+  $('dv-sub').textContent=v.recorrido+' · '+v.empresa;
+  const C=$('dv-cont');
+  // conservar lo escrito
+  const prev={};C.querySelectorAll('input[id^="m-"]').forEach(i=>{if(i.dataset.tocado)prev[i.id]=i.value});
+  const h=[];
+  h.push('<div class="tarjeta" style="gap:12px"><div class="fila"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--oro-txt)">DETALLE DEL VIAJE</span><span class="chip rojo">PENDIENTE</span></div>'+
+    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
+    '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b style="font-size:16px">'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b style="font-size:16px">'+v.producto+'</b></div></div>'+
+    '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+'</span>');
+  // Pago al chofer
+  const cats=r.categorias&&r.categorias.length?r.categorias:[{categoria:'Interno',pago:40},{categoria:'Provincia',pago:50},{categoria:'Provincia extendido',pago:60}];
+  const asignada=v.pagoChofer!==null;
+  h.push('<div class="sep fila"><p class="tit" style="font-size:18px">Pago al chofer</p>'+(asignada?'<span class="chip verde">LISTO</span>':'<span class="chip rojo">POR ASIGNAR</span>')+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+cats.map(c=>{const sel=asignada&&v.categoriaPago===c.categoria,sug=!asignada&&v.sugerida===c.categoria;
+      return '<button class="cat-btn'+(sel?' sel':'')+(sug?' sug':'')+'" onclick="asignarPago(\''+v.id+'\',\''+c.categoria+'\')"><span style="font-size:11px;font-weight:600">'+(c.categoria==='Provincia extendido'?'Prov. extendido':c.categoria)+'</span><b>'+dinero(c.pago)+'</b>'+(sug?'<span style="font-size:9px;font-weight:700;color:var(--oro-txt)">SUGERIDO</span>':'')+'</button>'}).join('')+'</div>'+
+    (asignada?'':'<span class="gris-txt" style="font-size:12px">La línea punteada es la sugerida por el destino. Toca una para asignarla.</span>'));
+  // Ganancia estimada
+  const catSug=cats.find(c=>c.categoria===v.sugerida)||cats[0];
+  const pago=asignada?v.pagoChofer:catSug.pago;
+  const vt=v.viaticos,cb=v.combustible,refC=cb.refIda+cb.refRegreso;
+  const viat=vt.transferido||(vt.peajes+vt.comida+vt.estibadores);
+  const comb=cb.total||refC;
+  if(v.tarifa>0){
+    const ges=Math.round(v.tarifa*v.gestion*100)/100,gan=Math.round((v.tarifa-ges-pago-viat-comb)*100)/100;
+    const fl=(a,b,st)=>'<div class="fila" style="font-size:14px;'+(st||'')+'"><span>'+a+'</span><span>'+b+'</span></div>';
+    h.push('<div style="background:var(--oro-claro);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px">'+
+      fl('Tarifa '+v.empresa+' · '+v.producto,dinero(v.tarifa),'font-weight:700')+fl('− Gestión '+Math.round(v.gestion*100)+' %','−'+dinero(ges))+
+      fl('− Pago al chofer'+(asignada?'':' (sugerido)'),'−'+dinero(pago))+fl('− Viáticos'+(vt.transferido?'':' (pedido)'),'−'+dinero(viat))+
+      fl('− Combustible'+(cb.total?'':(refC?' (referencia)':' (sin dato)')),'−'+dinero(comb))+
+      '<div style="border-top:1px solid #E0C88A;margin-top:4px;padding-top:6px">'+fl('Ganancia estimada',dinero(gan),'font-weight:700;color:'+(gan>=0?'var(--verde)':'#B91C1C'))+'</div></div>');
+  }else h.push('<div style="background:#F3F4F6;border-radius:12px;padding:12px;font-size:14px;color:#4B5563">Tarifa de '+v.empresa+' · '+v.producto+' a '+v.recorrido+' sin cargar todavía. La ganancia estimada sale cuando cargues las tarifas en Ajustes.</div>');
   // Combustible
-  r.combustible.forEach(v=>{
-    const k='cb_'+v.id,ref=v.refIda+v.refRegreso;
-    h.push('<div class="tarjeta"><div class="fila"><p class="tit">Combustible</p><span class="chip rojo">'+(v.total>0?'PARCIAL':'PENDIENTE')+'</span></div>'+
-    '<b style="font-size:15px">'+v.chofer.split(' ')[0]+' · '+v.recorrido+' · '+v.empresa+' · '+v.producto+'</b><span class="gris-txt">Aviso: '+v.aviso+'</span>'+
-    (v.comentario?'<span style="font-size:14px;background:#F3F4F6;border-radius:10px;padding:8px 10px">💬 '+v.comentario+'</span>':'')+
-    '<span style="font-size:14px">Referencia de la ruta: <b>'+(ref?dinero(v.refIda)+' ida + '+dinero(v.refRegreso)+' regreso':'sin referencia todavía')+'</b></span>'+
-    (v.transferencias.length?'<span style="font-size:11px;font-weight:700;color:#6B7280;letter-spacing:.5px">TRANSFERENCIAS DE ESTE VIAJE</span>'+v.transferencias.map((t,i)=>filaTr(t,'Envío '+(i+1))).join(''):'')+
-    '<div class="fila" style="border-top:1px solid #E5E7EB;padding-top:10px"><b>Transferido</b><b style="color:'+(ref&&v.total>=ref?'var(--verde)':'#B91C1C')+'">'+dinero(v.total)+(ref?' de '+dinero(ref):'')+'</b></div>'+
-    '<label class="et" style="margin:0">Nueva transferencia</label><div class="monto" style="width:100%;height:50px"><span>$</span><input id="m-'+k+'" inputmode="decimal" placeholder="'+(ref?Math.max(0,(v.total?ref-v.total:v.refIda)):'Monto')+'" style="font-size:18px"></div>'+
-    bloqueCaptura(k)+'<button class="btn" onclick="enviarTransferencia(\''+v.id+'\',\'COMBUSTIBLE\',\''+k+'\')">Enviar transferencia</button>'+
-    '<span class="gris-txt" style="font-size:13px">Puedes enviar todo junto o por partes (ida y regreso). Cada envío le llega al chofer con su captura.</span></div>');
-  });
+  if(cb.aviso){
+    const k='cb_'+v.id,okC=refC&&cb.total>=refC;
+    h.push('<div class="sep fila"><p class="tit" style="font-size:18px">Combustible</p>'+(cb.pendiente?'<span class="chip rojo">'+(cb.total>0?'PARCIAL':'PENDIENTE')+'</span>':'<span class="chip verde">LISTO</span>')+'</div>'+
+      '<span class="gris-txt">Aviso: '+cb.aviso+' · Referencia: <b style="color:var(--gris)">'+(refC?dinero(cb.refIda)+' ida + '+dinero(cb.refRegreso)+' regreso':'sin referencia todavía')+'</b></span>'+
+      (cb.comentario?'<span style="font-size:14px;background:#F3F4F6;border-radius:10px;padding:8px 10px">💬 '+cb.comentario+'</span>':'')+
+      cb.transferencias.map((t,i)=>filaTr(t,'Envío '+(i+1))).join('')+
+      '<div class="fila"><b style="font-size:15px">Combustible</b><b style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;color:'+(okC?'var(--verde)':'#B91C1C')+'">'+dinero(cb.total)+(refC?' <span style="font-size:14px;color:#6B7280">de '+dinero(refC)+'</span>':'')+'</b></div>'+
+      (cb.pendiente?'<div class="monto" style="width:100%;height:50px"><span>$</span><input id="m-'+k+'" inputmode="decimal" placeholder="'+(refC?Math.max(0,cb.total?refC-cb.total:cb.refIda):'Monto')+'" style="font-size:18px"></div>'+
+      bloqueCaptura(k)+'<button class="btn" onclick="enviarTransferencia(\''+v.id+'\',\'COMBUSTIBLE\',\''+k+'\')">Enviar transferencia</button><span class="gris-txt" style="font-size:13px">Puedes enviar todo junto o por partes (ida y regreso).</span>':''));
+  }
   // Viáticos
-  r.viaticos.forEach(v=>{
-    const k='vt_'+v.id,total=Math.round((v.peajes+v.comida+v.estibadores)*100)/100,lim=1+r.margen;
-    const fila=(nom,c)=>{const p=v.promedio[c],alto=p!==null&&p>0&&v[c]>p*lim,pct=alto?Math.round((v[c]/p-1)*100):0;return{html:'<tr class="'+(alto?'alto':'')+'"><td>'+nom+'</td><td>'+dinero(v[c])+'</td><td>'+promTxt(p)+'</td></tr>',alto,nom,pct}};
-    const fs=[fila('Peajes','peajes'),fila('Comida','comida'),fila('Estibadores','estibadores')],altos=fs.filter(f=>f.alto);
-    h.push('<div class="tarjeta"><div class="fila"><p class="tit">Viáticos</p><span class="chip rojo">PENDIENTE</span></div>'+
-    '<b style="font-size:15px">'+v.chofer.split(' ')[0]+' · '+v.recorrido+' · '+v.empresa+' · '+v.fecha+'</b>'+
-    '<table class="tabla-v"><tr><th>CONCEPTO</th><th>PIDE</th><th>PROMEDIO</th></tr>'+fs.map(f=>f.html).join('')+'<tr><td><b>Total</b></td><td><b>'+dinero(total)+'</b></td><td></td></tr></table>'+
-    (v.muestra?'<span class="gris-txt" style="font-size:12px">Promedio de '+v.muestra+' viaje'+(v.muestra>1?'s':'')+' anteriores a '+v.recorrido+'</span>':'<span class="gris-txt" style="font-size:12px">Todavía no hay viajes anteriores a '+v.recorrido+' para comparar.</span>')+
-    altos.map(f=>'<div class="alerta-r">'+f.nom+' +'+f.pct+' % sobre el promedio (límite '+Math.round(r.margen*100)+' %)</div>').join('')+
-    '<label class="et" style="margin:0">Monto a transferir (puedes ajustarlo)</label><div class="monto" style="width:100%;height:50px"><span>$</span><input id="m-'+k+'" inputmode="decimal" value="'+total+'" style="font-size:18px" oninput="difViat(\''+k+'\','+total+')"></div><div id="dif-'+k+'"></div>'+
-    bloqueCaptura(k)+'<button class="btn" id="b-'+k+'" onclick="enviarTransferencia(\''+v.id+'\',\'VIATICOS\',\''+k+'\')">Aprobar y enviar '+dinero(total)+'</button></div>');
-  });
-  // Choferes nuevos
-  r.nuevos.forEach(c=>{
-    h.push('<div class="tarjeta"><div class="fila"><p class="tit">Nuevo chofer</p><span class="chip rojo">NUEVO</span></div><b style="font-size:15px">'+c.nombre+'</b><span class="gris-txt">Cédula '+c.cedula+' · PIN <b style="color:var(--gris)">'+c.pin+'</b> · '+c.creado+'</span>'+
-    '<div class="btns2">'+(c.licenciaFotoId?'<button class="btn-borde claro" style="height:48px;font-size:15px" onclick="verFotoDrive(\''+c.licenciaFotoId+'\',\'Licencia · '+c.nombre.split(' ')[0]+'\',\'Cédula '+c.cedula+'\')">Ver licencia</button>':'<span></span>')+'<button class="btn" style="height:48px;font-size:15px" onclick="marcarVisto(\''+c.id+'\')">Entendido</button></div></div>');
-  });
-  if(!n)h.push('<div class="tarjeta" style="align-items:center;text-align:center;padding:28px"><span style="font-size:40px;color:var(--verde)">✓</span><b style="font-size:18px;color:var(--verde)">Todo al día</b><span class="gris-txt">No tienes nada pendiente.</span></div>');
-  // conservar lo que el administrador ya escribió
-  const prev={};L.querySelectorAll('input[id^="m-"]').forEach(i=>{if(i.dataset.tocado)prev[i.id]=i.value});
-  L.innerHTML=h.join('');
+  if(vt.pendiente){
+    const k='vt_'+v.id,total=Math.round((vt.peajes+vt.comida+vt.estibadores)*100)/100,lim=1+r.margen;
+    const fila=(nom,c)=>{const p=vt.promedio[c],alto=p!==null&&p>0&&vt[c]>p*lim,pct=alto?Math.round((vt[c]/p-1)*100):0;return{html:'<tr class="'+(alto?'alto':'')+'"><td>'+nom+'</td><td>'+dinero(vt[c])+'</td><td>'+promTxt(p)+'</td></tr>',alto,nom,pct}};
+    const fs=[fila('Peajes','peajes'),fila('Comida','comida'),fila('Estibadores','estibadores')];
+    h.push('<div class="sep fila"><p class="tit" style="font-size:18px">Viáticos</p><span class="chip rojo">PENDIENTE</span></div>'+
+      '<table class="tabla-v"><tr><th>CONCEPTO</th><th>PIDE</th><th>PROMEDIO</th></tr>'+fs.map(f=>f.html).join('')+'<tr><td><b>Total</b></td><td><b>'+dinero(total)+'</b></td><td></td></tr></table>'+
+      (vt.muestra?'<span class="gris-txt" style="font-size:12px">Promedio de '+vt.muestra+' viaje'+(vt.muestra>1?'s':'')+' anteriores a '+v.recorrido+'</span>':'<span class="gris-txt" style="font-size:12px">Todavía no hay viajes anteriores a '+v.recorrido+' para comparar.</span>')+
+      fs.filter(f=>f.alto).map(f=>'<div class="alerta-r">'+f.nom+' +'+f.pct+' % sobre el promedio (límite '+Math.round(r.margen*100)+' %)</div>').join('')+
+      '<label class="et" style="margin:0">Monto a transferir (puedes ajustarlo)</label><div class="monto" style="width:100%;height:50px"><span>$</span><input id="m-'+k+'" inputmode="decimal" value="'+total+'" style="font-size:18px" oninput="difViat(\''+k+'\','+total+')"></div><div id="dif-'+k+'"></div>'+
+      bloqueCaptura(k)+'<button class="btn" id="b-'+k+'" onclick="enviarTransferencia(\''+v.id+'\',\'VIATICOS\',\''+k+'\')">Aprobar y enviar '+dinero(total)+'</button>');
+  }
+  h.push('</div>');
+  C.innerHTML=h.join('');
   Object.keys(prev).forEach(id=>{const i=$(id);if(i){i.value=prev[id];i.dataset.tocado=1;i.dispatchEvent(new Event('input'))}});
-  L.querySelectorAll('input[id^="m-"]').forEach(i=>i.addEventListener('input',()=>i.dataset.tocado=1));
+  C.querySelectorAll('input[id^="m-"]').forEach(i=>i.addEventListener('input',()=>i.dataset.tocado=1));
   Object.keys(capturas).forEach(k=>{const im=$('cap-img-'+k);if(im){im.src=capturas[k];im.style.display='block'}});
+}
+async function refrescarPendientes(){
+  const r=await api('pendientesDueno',{token:estado.sesion.token});
+  if(sesionVencida(r))return;
+  if(r.ok){guardarCache('pendientes',r);pintarPendientes(r)}
 }
 function difViat(k,total){
   const m=Number(String($('m-'+k).value||0).replace(',','.'))||0,d=Math.round((m-total)*100)/100;
@@ -764,14 +858,21 @@ function difViat(k,total){
   $('b-'+k).textContent='Aprobar y enviar '+dinero(m);
 }
 async function enviarTransferencia(id,tipo,k){
-  mostrarError('pd-err','');
+  mostrarError('dv-err','');
   const monto=$('m-'+k).value;
-  if(!(Number(String(monto).replace(',','.'))>0))return mostrarError('pd-err','Escribe el monto transferido.'),window.scrollTo(0,0);
-  if(!capturas[k])return mostrarError('pd-err','Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
+  if(!(Number(String(monto).replace(',','.'))>0))return mostrarError('dv-err','Escribe el monto transferido.'),window.scrollTo(0,0);
+  if(!capturas[k])return mostrarError('dv-err','Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
   const r=await api('transferir',{token:estado.sesion.token,id,tipo,monto,foto:capturas[k]});
   if(sesionVencida(r))return;
-  if(!r.ok){mostrarError('pd-err',r.error);window.scrollTo(0,0);return}
-  delete capturas[k];aviso('pd-ok','Transferencia registrada. El chofer ya la puede ver.');window.scrollTo(0,0);irPendientes();
+  if(!r.ok){mostrarError('dv-err',r.error);window.scrollTo(0,0);return}
+  delete capturas[k];aviso('dv-ok','Transferencia registrada. El chofer ya la puede ver.');window.scrollTo(0,0);refrescarPendientes();
+}
+async function asignarPago(id,categoria){
+  mostrarError('dv-err','');
+  const r=await api('asignarPago',{token:estado.sesion.token,id,categoria});
+  if(sesionVencida(r))return;
+  if(!r.ok){mostrarError('dv-err',r.error);return}
+  aviso('dv-ok','Pago al chofer asignado: '+categoria+'.');refrescarPendientes();
 }
 async function marcarVisto(id){
   const r=await api('marcarVisto',{token:estado.sesion.token,id});
@@ -795,6 +896,40 @@ function pintarMis(r){
 // ---- Sesión recordada ----
 (function(){try{const s=JSON.parse(localStorage.getItem('truckti_sesion')||'null');
   if(s&&s.rol==='chofer')abrirChofer(s);else if(s&&s.rol==='dueno'){estado.sesion=s;irPendientes()}}catch(e){}})();
+
+// ---- Instalar desde el link (WhatsApp, Chrome, iPhone) ----
+(function(){
+  const ua=navigator.userAgent||'';
+  const instalada=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+  const dentroApp=/WhatsApp|FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(ua);
+  const box=document.getElementById('instalar'),ing=document.getElementById('p-ingreso');
+  let evento=null;
+  function mostrar(html,bloquear){box.innerHTML=html;box.style.display='block';ing.classList.toggle('bloqueada',!!bloquear)}
+  function ocultar(){box.style.display='none';box.innerHTML='';ing.classList.remove('bloqueada')}
+  if(instalada())return;
+  if(dentroApp&&android){
+    const url=location.href.replace(/^https?:\/\//,'');
+    mostrar('<div class="inst-card"><b style="font-size:17px">Para instalar TRUCKTI, ábrelo en Chrome</b><span class="gris-txt" style="font-size:13px">Desde WhatsApp no se puede instalar. Toca el botón y se abre en Chrome.</span><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;height:48px" href="intent://'+url+'#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a><span class="gris-txt" style="font-size:12px">Si no funciona: toca ⋮ arriba a la derecha y elige "Abrir en Chrome".</span></div>',true);
+    return;
+  }
+  if(ios){
+    try{if(localStorage.getItem('truckti_ios_ok'))return}catch(e){}
+    mostrar('<div class="inst-card"><b style="font-size:16px">Instala TRUCKTI en tu iPhone</b>'+(dentroApp?'<span class="gris-txt" style="font-size:13px">Primero ábrelo en Safari (toca ⋯ o el ícono de Safari).</span>':'')+
+      '<div class="inst-paso"><b class="n">1</b><span>Toca <b>Compartir</b> ⬆️ abajo en Safari</span></div><div class="inst-paso"><b class="n">2</b><span>Elige <b>"Agregar a pantalla de inicio"</b> ➕</span></div>'+
+      '<button class="enlace" style="color:#6B7280;text-align:left;padding:0;font-size:13px" id="ios-ok">Entendido · no volver a mostrar</button></div>');
+    document.getElementById('ios-ok').onclick=()=>{try{localStorage.setItem('truckti_ios_ok','1')}catch(e){}ocultar()};
+    return;
+  }
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();evento=e;
+    mostrar('<button class="inst-btn" id="btn-instalar">📲 Instalar en el celular</button>');
+    document.getElementById('btn-instalar').onclick=async()=>{evento.prompt();const r=await evento.userChoice;if(r.outcome==='accepted')ocultar();evento=null};
+  });
+  window.addEventListener('appinstalled',ocultar);
+  // Android sin botón automático (por ejemplo, abierto desde otra app): mostrar la ayuda
+  if(android)setTimeout(()=>{if(!evento&&!instalada()&&box.style.display==='none')mostrar('<div class="inst-card"><b style="font-size:15px">Instala TRUCKTI</b><span class="gris-txt" style="font-size:13px">Toca ⋮ arriba a la derecha de Chrome y elige <b>"Instalar app"</b> o <b>"Agregar a pantalla principal"</b>. Si ya la instalaste, ábrela desde el ícono del camión.</span></div>')},4000);
+})();
 
 // ---- App instalable ----
 if('serviceWorker' in navigator){
