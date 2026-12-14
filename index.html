@@ -86,7 +86,16 @@
   .nav-dueno button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:#6B7280;padding:4px 0}
   .nav-dueno button.act{color:var(--oro-txt)}
   .nav-dueno svg{width:22px;height:22px}
-  #p-inicio-dueno .cuerpo{padding-bottom:90px}
+  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo{padding-bottom:90px}
+  .aj-fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .aj-in{width:84px!important;height:42px}
+  .chip-x{font-size:12px;font-weight:600;background:#F3F4F6;border-radius:999px;padding:6px 10px;border:none;color:var(--gris)}
+  .tr-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #F3F4F6}
+  .tr-fila.cero .tr-n{color:#B91C1C}
+  .tr-fila.cero .monto{border-color:#FCA5A5;background:#FEF2F2}
+  .tr-fila.borrada{opacity:.4;text-decoration:line-through}
+  .comb-g{display:grid;grid-template-columns:1fr 56px 64px 46px;gap:6px;align-items:center;font-size:15px;padding:6px 0;border-top:1px solid #F3F4F6}
+  .cambio-l{font-size:14px;padding:4px 0;border-bottom:1px solid #F3F4F6}
   .vj-btn{background:#fff;border:none;border-left:4px solid #B91C1C;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 3px rgba(17,24,39,.08);text-align:left;width:100%;color:var(--gris)}
   .vj-btn .dst{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700}
   .mini-chip{font-size:10px;font-weight:700;color:#991B1B;background:var(--rojo-bg);padding:3px 7px;border-radius:999px}
@@ -375,15 +384,54 @@
     <div id="pd-lista" style="display:flex;flex-direction:column;gap:16px"></div>
     <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
   </div>
-  <nav class="nav-dueno">
-    <button class="act" onclick="irPendientes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
-    <button onclick="proximamente()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
-  </nav>
+
 </section>
+
+<!-- ADMIN · AJUSTES -->
+<section class="pantalla" id="p-ajustes">
+  <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
+    <div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:24px">Ajustes</h1></div>
+  </div>
+  <div class="cuerpo">
+    <div class="ok-msg" id="aj-ok"></div>
+    <div class="msg-error" id="aj-err"></div>
+    <div id="aj-cont" style="display:flex;flex-direction:column;gap:14px"></div>
+    <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
+</section>
+
+<!-- ADMIN · TARIFAS DE UNA EMPRESA -->
+<section class="pantalla" id="p-tarifas">
+  <div class="cab">
+    <button class="volver" aria-label="Volver" onclick="irAjustes()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><span class="sub" style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TARIFAS</span><h1 style="font-size:22px" id="tf-titulo"></h1></div>
+  </div>
+  <div class="cuerpo">
+    <div class="ok-msg" id="tf-ok"></div>
+    <div class="msg-error" id="tf-err"></div>
+    <input class="campo" id="tf-buscar" placeholder="🔍 Buscar recorrido…" autocomplete="off">
+    <div style="display:flex;gap:8px"><button class="chip-x" id="tf-f-todos" onclick="filtroTarifas(false)"></button><button class="chip-x" id="tf-f-ceros" onclick="filtroTarifas(true)"></button></div>
+    <div class="tarjeta" style="gap:0" id="tf-lista"></div>
+    <div class="tarjeta" id="tf-nuevo-box" style="display:none">
+      <b>Nuevo recorrido</b>
+      <input class="campo" id="tf-n-ruta" placeholder="Ej.: CUENCA/GUALACEO" autocapitalize="characters">
+      <div class="monto" style="width:100%;height:50px"><span>$</span><input id="tf-n-precio" inputmode="decimal" placeholder="Precio"></div>
+      <button class="btn-borde claro" style="height:46px" onclick="agregarRecorrido()">Agregar a la lista</button>
+    </div>
+    <button class="btn-borde claro" id="tf-btn-nuevo" style="height:48px" onclick="$('tf-nuevo-box').style.display='flex';this.style.display='none'">+ Agregar recorrido</button>
+    <button class="btn" onclick="guardarTarifas()">Guardar cambios</button>
+  </div>
+</section>
+
+<div class="modal-fondo" id="modal-conf"><div class="modal">
+  <b style="font-size:18px">¿Confirmas estos cambios?</b>
+  <div id="conf-lista" style="max-height:45vh;overflow:auto"></div>
+  <span class="gris-txt" style="font-size:13px">Son datos de referencia. Aplican a los viajes nuevos y quedan en el historial.</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button class="btn-borde claro" style="height:48px;border-color:#D1D5DB;color:var(--gris)" onclick="cerrarConf()">Cancelar</button>
+    <button class="btn" style="height:48px" id="conf-ok">Sí, guardar</button>
+  </div>
+</div></div>
 
 <!-- ADMIN · DETALLE DE UN VIAJE PENDIENTE -->
 <section class="pantalla" id="p-dviaje">
@@ -400,6 +448,14 @@
 
 <div class="cargando" id="cargando">Enviando…</div>
 <div class="barra-carga" id="barra-carga"></div>
+<nav class="nav-dueno" id="nav-dueno" style="display:none">
+    <button class="act" data-p="p-inicio-dueno" onclick="irPendientes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
+    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
+    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
+    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
+    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
+    <button data-p="p-ajustes" onclick="irAjustes()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+  </nav>
 <div class="toast" id="toast"></div>
 <input type="file" id="in-pagina" accept="image/*" capture="environment" hidden>
 <div class="visor" id="visor">
@@ -421,7 +477,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.3 · Instalar desde el link';
+const VERSION = 'v3.4 · Ajustes';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -429,7 +485,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje'],RAIZ=['p-inicio-chofer','p-inicio-dueno'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -438,16 +494,19 @@ function ir(id){
   if(SUB.includes(id))marcar('sub');else if(RAIZ.includes(id))marcar('guardia');
   document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
   document.documentElement.classList.toggle('fija',id==='p-ingreso');
+  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
   document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)}
 // Botón atrás del celular: en pantallas internas vuelve al inicio; en el inicio pide dos toques para salir
 window.addEventListener('popstate',()=>{
   const a=document.querySelector('.pantalla.activa');if(!a)return;
   const m=document.getElementById('modal-salir');if(m&&m.style.display==='flex'){m.style.display='none';marcar('guardia');return}
+  const mc=document.getElementById('modal-conf');if(mc&&mc.style.display==='flex'){mc.style.display='none';marcar(SUB.includes(a.id)?'sub':'guardia');return}
   const vs=document.getElementById('visor');if(vs&&vs.classList.contains('activa')){cerrarVisor();marcar(SUB.includes(a.id)?'sub':'guardia');return}
   if(RAIZ.includes(a.id)){toast('Presiona atrás otra vez para salir');clearTimeout(rearme);rearme=setTimeout(()=>marcar('guardia'),2000);return}
   if(!SUB.includes(a.id))return;
   if(a.id==='p-dviaje'){irPendientes();return}
+  if(a.id==='p-tarifas'){irAjustes();return}
   if(a.id==='p-crear'||a.id==='p-dueno')ir('p-ingreso');else if(estado.sesion)irInicio();else ir('p-ingreso');
 });
 // Encabezado fijo: se achica a una línea al bajar
@@ -456,7 +515,7 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto'];let lecturasActivas=0;
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe'];let lecturasActivas=0;
 function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
 // Lo último que se vio se guarda en el celular para mostrarlo al instante
 function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
@@ -877,6 +936,151 @@ async function asignarPago(id,categoria){
 async function marcarVisto(id){
   const r=await api('marcarVisto',{token:estado.sesion.token,id});
   if(sesionVencida(r))return;if(r.ok)irPendientes();
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · AJUSTES
+// =====================================================================
+let confAccion=null;
+function confirmar(lineas,accion){
+  if(!lineas.length){toast('No hay cambios para guardar');return}
+  $('conf-lista').innerHTML=lineas.map(l=>'<div class="cambio-l">'+l+'</div>').join('');
+  confAccion=accion;$('modal-conf').style.display='flex';
+}
+function cerrarConf(){$('modal-conf').style.display='none';confAccion=null}
+$('conf-ok').onclick=async()=>{const a=confAccion;cerrarConf();if(a)await a()};
+const flecha=(a,b)=>'<span style="color:#6B7280">'+a+'</span> → <b>'+b+'</b>';
+const numIn=x=>Number(String(x||'').replace(',','.'))||0;
+
+async function irAjustes(){
+  ir('p-ajustes');mostrarError('aj-err','');
+  const r=await conCache('ajustes','ajustesDueno',{token:estado.sesion.token},pintarAjustes);
+  if(sesionVencida(r))return;if(!r.ok)mostrarError('aj-err',r.error);
+}
+function pintarAjustes(r){
+  estado.aj=r;const h=[],nuevos=r.choferes.filter(c=>c.nuevo);
+  $('dot-ajustes').style.display=nuevos.length?'block':'none';
+  // Choferes
+  h.push('<div class="tarjeta"><div class="fila"><p class="tit" style="font-size:18px">Choferes</p>'+(nuevos.length?'<span class="chip rojo">'+nuevos.length+' NUEVO'+(nuevos.length>1?'S':'')+'</span>':'')+'</div>'+
+    r.choferes.map(c=>{
+      const lic=c.licenciaVence?'<br><span style="font-size:13px;font-weight:600;color:'+(c.vencida||c.porVencer?'#B91C1C':'var(--verde)')+'">Licencia '+(c.vencida?'vencida':'vence')+' '+c.licenciaVence+'</span>':'';
+      const ver=c.licenciaFotoId?'<button class="btn-borde claro" style="height:42px;font-size:14px" onclick="verFotoDrive(\''+c.licenciaFotoId+'\',\'Licencia · '+nombreCorto(c.nombre)+'\',\'Cédula '+c.cedula+'\')">Ver licencia</button>':'<span></span>';
+      if(c.nuevo)return '<div style="border:2px solid #FCA5A5;background:#FEF2F2;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px"><div class="fila"><b>'+c.nombre+'</b><span class="chip rojo">NUEVO</span></div><span class="gris-txt" style="font-size:13px">Cédula '+c.cedula+' · PIN <b style="color:var(--gris)">'+c.pin+'</b> · se registró '+c.creado+'</span>'+lic+'<div class="btns2">'+ver+'<button class="btn" style="height:42px;font-size:14px" onclick="choferVisto(\''+c.id+'\')">Entendido</button></div></div>';
+      return '<div class="aj-fila" style="border-top:1px solid #F3F4F6;padding-top:10px"><div><b>'+c.nombre+'</b><br><span class="gris-txt" style="font-size:13px">PIN <b style="color:var(--gris)">'+c.pin+'</b>'+(c.licenciaTipo?' · Licencia tipo '+c.licenciaTipo:'')+'</span>'+lic+(c.licenciaFotoId?'<br><button class="enlace" style="color:var(--oro-txt);padding:2px 0;font-size:13px" onclick="verFotoDrive(\''+c.licenciaFotoId+'\',\'Licencia · '+nombreCorto(c.nombre)+'\',\'Cédula '+c.cedula+'\')">Ver licencia</button>':'')+'</div>'+
+        '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">'+(c.activo?'<span class="chip verde">ACTIVO</span>':'<span class="chip rojo">DESACTIVADO</span>')+'<button class="enlace" style="color:'+(c.activo?'#B91C1C':'var(--verde)')+';padding:2px 0;font-size:13px" onclick="cambiarChofer(\''+c.id+'\','+(!c.activo)+')">'+(c.activo?'Desactivar':'Activar')+'</button></div></div>';
+    }).join('')+(r.choferes.length?'':'<span class="gris-txt">Todavía no hay choferes registrados.</span>')+'</div>');
+  // Tarifas
+  h.push('<div class="tarjeta" style="gap:4px"><p class="tit" style="font-size:18px">Tarifas</p>'+r.tarifas.map(g=>
+    '<button onclick="abrirTarifas(\''+g.empresa+'\',\''+g.producto+'\')" style="background:none;border:none;border-top:1px solid #F3F4F6;padding:10px 0;display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;color:var(--gris)"><span><b style="font-size:15px">'+g.empresa+' · '+cap(g.producto)+'</b><br><span class="gris-txt" style="font-size:13px">'+g.n+' recorridos</span></span><span style="display:flex;align-items:center;gap:8px">'+(g.ceros?'<span class="chip rojo">'+g.ceros+' EN $0</span>':'<span class="chip verde">LISTO</span>')+'<span style="color:#9CA3AF;font-size:18px">›</span></span></button>').join('')+
+    (r.tarifas.some(g=>g.empresa==='ACESCO')?'':'<div style="border-top:1px solid #F3F4F6;padding:10px 0;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px">ACESCO</b><br><span class="gris-txt" style="font-size:13px">Sin tabla todavía</span></span><span class="chip rojo">FALTA</span></div>')+
+    '<div id="aj-nueva-emp" style="display:none;flex-direction:column;gap:8px;padding-top:8px"><input class="campo" id="aj-ne-emp" placeholder="Empresa (ej.: ACESCO)" autocapitalize="characters"><input class="campo" id="aj-ne-prod" placeholder="Tipo de carga (ej.: ACERO)" autocapitalize="characters"><button class="btn" style="height:46px" onclick="nuevaEmpresa()">Abrir tabla</button></div>'+
+    '<button class="btn-borde claro" style="height:46px;margin-top:8px" id="aj-btn-emp" onclick="$(\'aj-nueva-emp\').style.display=\'flex\';this.style.display=\'none\'">+ Agregar empresa o tipo de carga</button></div>');
+  // Pago al chofer
+  h.push('<div class="tarjeta"><p class="tit" style="font-size:18px">Pago al chofer por viaje</p>'+r.categorias.map((c,i)=>'<div class="aj-fila"><span>'+c.categoria+(c.categoria==='Interno'?' (Guayaquil y Durán)':'')+'</span><div class="monto aj-in"><span>$</span><input id="aj-cat-'+i+'" inputmode="decimal" value="'+c.pago+'"></div></div>').join('')+
+    '<button class="btn-borde claro" style="height:44px" onclick="guardarCategorias()">Guardar pagos</button>'+
+    '<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px;margin-top:6px">DESTINOS PROVINCIA EXTENDIDO</span><div id="aj-ext" style="display:flex;flex-wrap:wrap;gap:6px"></div>'+
+    '<div style="display:flex;gap:8px"><input class="campo" id="aj-ext-in" placeholder="Agregar destino" autocapitalize="characters" style="height:44px"><button class="btn-borde claro" style="width:120px;height:44px;font-size:14px;white-space:nowrap;flex-shrink:0" onclick="agregarExtendido()">+ Agregar</button></div>'+
+    '<button class="btn-borde claro" style="height:44px" onclick="guardarExtendido()">Guardar lista</button></div>');
+  // Combustible
+  h.push('<div class="tarjeta"><div class="fila"><p class="tit" style="font-size:18px">Referencia de combustible</p><span class="chip verde">AUTOMÁTICA</span></div><span class="gris-txt" style="font-size:12px">Promedio de lo que transferiste en los últimos 10 viajes de cada ruta.</span>'+
+    (r.combustibleAuto.length?'<div class="comb-g" style="border:none;font-size:11px;font-weight:700;color:#6B7280"><span>RUTA</span><span style="text-align:right">IDA</span><span style="text-align:right">REGRESO</span><span style="text-align:right">VIAJES</span></div>'+r.combustibleAuto.map(x=>'<div class="comb-g"><b>'+x.ruta+'</b><span style="text-align:right">'+dinero(x.ida)+'</span><span style="text-align:right">'+dinero(x.regreso)+'</span><span style="text-align:right;color:#6B7280">'+x.viajes+'</span></div>').join(''):'<span class="gris-txt" style="font-size:13px">Todavía no hay viajes con combustible transferido. Se llena sola con cada viaje.</span>')+
+    '<div style="border-radius:12px;background:var(--oro-claro);padding:10px 12px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:700;color:var(--oro-txt)">RUTAS NUEVAS · SIN HISTORIAL</span>'+
+    r.combustibleManual.map(x=>'<div class="aj-fila" style="font-size:14px"><b>'+x.ruta+'</b><span>'+dinero(x.ida)+' + '+dinero(x.regreso)+' <button class="enlace" style="color:#B91C1C;padding:0 0 0 6px;font-size:13px" onclick="borrarRuta(\''+x.ruta+'\','+x.ida+','+x.regreso+')">Borrar</button></span></div>').join('')+
+    '<input class="campo" id="aj-rc-ruta" placeholder="Ruta (ej.: LOJA)" autocapitalize="characters" style="height:44px"><div class="btns2"><div class="monto" style="width:100%"><span>$</span><input id="aj-rc-ida" inputmode="decimal" placeholder="Ida"></div><div class="monto" style="width:100%"><span>$</span><input id="aj-rc-reg" inputmode="decimal" placeholder="Regreso"></div></div>'+
+    '<span class="gris-txt" style="font-size:12px">Valor inicial a mano. Desde el primer viaje real manda el promedio.</span><button class="btn-borde claro" style="height:44px" onclick="agregarRuta()">+ Agregar ruta nueva</button></div></div>');
+  // Porcentajes
+  h.push('<div class="tarjeta"><p class="tit" style="font-size:18px">Porcentajes</p><div class="aj-fila"><span>Gestión y facturación</span><div class="monto aj-in"><input id="aj-ges" inputmode="decimal" value="'+Math.round(r.gestion*100)+'"><span>%</span></div></div>'+
+    '<div class="aj-fila"><span>Margen de viáticos (alerta roja)</span><div class="monto aj-in"><input id="aj-mar" inputmode="decimal" value="'+Math.round(r.margen*100)+'"><span>%</span></div></div><button class="btn-borde claro" style="height:44px" onclick="guardarPorcentajes()">Guardar porcentajes</button></div>');
+  $('aj-cont').innerHTML=h.join('');
+  estado.ext=r.extendido.slice();pintarExtendido();
+}
+function cap(x){x=String(x||'');return x.charAt(0)+x.slice(1).toLowerCase()}
+function pintarExtendido(){$('aj-ext').innerHTML=estado.ext.length?estado.ext.map((x,i)=>'<button class="chip-x" onclick="estado.ext.splice('+i+',1);pintarExtendido()">'+x+' ✕</button>').join(''):'<span class="gris-txt" style="font-size:13px">Sin destinos todavía.</span>'}
+function agregarExtendido(){const v=$('aj-ext-in').value.trim().toUpperCase();if(!v)return;if(!estado.ext.includes(v))estado.ext.push(v);$('aj-ext-in').value='';pintarExtendido()}
+async function guardarAjuste(datos,okTxt){
+  const r=await api('guardarAjustes',Object.assign({token:estado.sesion.token},datos));
+  if(sesionVencida(r))return;if(!r.ok){mostrarError('aj-err',r.error);window.scrollTo(0,0);return}
+  aviso('aj-ok',okTxt);try{localStorage.removeItem('truckti_c_ajustes')}catch(e){}irAjustes();
+}
+function guardarCategorias(){
+  const vals={},l=[];estado.aj.categorias.forEach((c,i)=>{const n=numIn($('aj-cat-'+i).value);vals[c.categoria]=n;if(n!==c.pago)l.push('Pago '+c.categoria+': '+flecha(dinero(c.pago),dinero(n)))});
+  confirmar(l,()=>guardarAjuste({tipo:'categorias',valores:vals},'Pagos al chofer guardados.'));
+}
+function guardarExtendido(){
+  const antes=estado.aj.extendido,ahora=estado.ext,l=[];
+  ahora.filter(x=>!antes.includes(x)).forEach(x=>l.push('Provincia extendido: <b>+ '+x+'</b>'));
+  antes.filter(x=>!ahora.includes(x)).forEach(x=>l.push('Provincia extendido: <b style="color:#B91C1C">se quita '+x+'</b>'));
+  confirmar(l,()=>guardarAjuste({tipo:'extendido',lista:ahora},'Lista de Provincia extendido guardada.'));
+}
+function guardarPorcentajes(){
+  const g=numIn($('aj-ges').value),m=numIn($('aj-mar').value),l=[];
+  if(g!==Math.round(estado.aj.gestion*100))l.push('Gestión y facturación: '+flecha(Math.round(estado.aj.gestion*100)+' %',g+' %'));
+  if(m!==Math.round(estado.aj.margen*100))l.push('Margen de viáticos: '+flecha(Math.round(estado.aj.margen*100)+' %',m+' %'));
+  confirmar(l,()=>guardarAjuste({tipo:'porcentajes',gestion:g,margen:m},'Porcentajes guardados.'));
+}
+function agregarRuta(){
+  const ruta=$('aj-rc-ruta').value.trim().toUpperCase(),ida=numIn($('aj-rc-ida').value),reg=numIn($('aj-rc-reg').value);
+  if(!ruta)return mostrarError('aj-err','Escribe la ruta.');
+  confirmar(['Combustible '+ruta+': <b>'+dinero(ida)+' ida + '+dinero(reg)+' regreso</b> (valor inicial)'],()=>guardarAjuste({tipo:'rutaCombustible',recorrido:ruta,ida,regreso:reg},'Ruta de combustible guardada.'));
+}
+function borrarRuta(ruta,ida,reg){confirmar(['Combustible '+ruta+': <b style="color:#B91C1C">se borra</b> ('+dinero(ida)+' + '+dinero(reg)+')'],()=>guardarAjuste({tipo:'rutaCombustible',recorrido:ruta,borrar:true},'Ruta borrada.'))}
+function cambiarChofer(id,activo){
+  const c=estado.aj.choferes.find(x=>x.id===id);
+  confirmar([c.nombre+': '+(activo?flecha('Desactivado','Activo'):flecha('Activo','<span style="color:#B91C1C">Desactivado</span>'))+(activo?'':'<br><span class="gris-txt" style="font-size:13px">Pierde el acceso a la app al instante.</span>')],()=>guardarAjuste({tipo:'chofer',id,activo},activo?'Chofer activado.':'Chofer desactivado.'));
+}
+async function choferVisto(id){
+  const r=await api('marcarVisto',{token:estado.sesion.token,id});if(sesionVencida(r))return;
+  try{localStorage.removeItem('truckti_c_ajustes')}catch(e){}irAjustes();
+}
+function nuevaEmpresa(){
+  const e=$('aj-ne-emp').value.trim().toUpperCase(),p=$('aj-ne-prod').value.trim().toUpperCase();
+  if(!e||!p)return mostrarError('aj-err','Escribe la empresa y el tipo de carga.');
+  abrirTarifas(e,p,true);
+}
+// ---- Tarifas de una empresa ----
+async function abrirTarifas(empresa,producto,nueva){
+  estado.tf={empresa,producto,lista:[],orig:{},cambios:{},borrar:{},soloCeros:false};
+  $('tf-titulo').textContent=empresa+' · '+cap(producto);$('tf-buscar').value='';mostrarError('tf-err','');
+  $('tf-nuevo-box').style.display='none';$('tf-btn-nuevo').style.display='';
+  ir('p-tarifas');$('tf-lista').innerHTML='<span class="gris-txt" style="padding:10px 0">Cargando…</span>';
+  if(nueva){pintarTarifas();$('tf-nuevo-box').style.display='flex';$('tf-btn-nuevo').style.display='none';return}
+  const r=await api('tarifasDe',{token:estado.sesion.token,empresa,producto});
+  if(sesionVencida(r))return;if(!r.ok)return mostrarError('tf-err',r.error);
+  estado.tf.lista=r.tarifas;r.tarifas.forEach(t=>estado.tf.orig[t.recorrido]=t.tarifa);pintarTarifas();
+}
+function filtroTarifas(c){estado.tf.soloCeros=c;pintarTarifas()}
+$('tf-buscar').addEventListener('input',()=>pintarTarifas());
+function precioActual(t){return estado.tf.cambios[t.recorrido]!==undefined?estado.tf.cambios[t.recorrido]:t.tarifa}
+function pintarTarifas(){
+  const T=estado.tf,q=sin($('tf-buscar').value.trim());
+  const ceros=T.lista.filter(t=>!precioActual(t)).length;
+  $('tf-f-todos').textContent='Todos ('+T.lista.length+')';$('tf-f-ceros').textContent='En $0 ('+ceros+')';
+  $('tf-f-todos').style.cssText=T.soloCeros?'':'background:var(--gris);color:#fff';$('tf-f-ceros').style.cssText=T.soloCeros?'background:#B91C1C;color:#fff':'background:var(--rojo-bg);color:#991B1B';
+  const vis=T.lista.filter(t=>(!q||sin(t.recorrido).includes(q))&&(!T.soloCeros||!precioActual(t)));
+  $('tf-lista').innerHTML=vis.length?vis.map(t=>{const i=T.lista.indexOf(t),p=precioActual(t),b=T.borrar[t.recorrido];
+    return '<div class="tr-fila'+(!p?' cero':'')+(b?' borrada':'')+'"><span class="tr-n" style="font-size:14px;font-weight:600">'+t.recorrido+(t.nuevo?' <span class="chip verde" style="font-size:10px">NUEVO</span>':'')+'</span><span style="display:flex;align-items:center;gap:6px"><span class="monto" style="width:92px;height:40px"><span>$</span><input inputmode="decimal" value="'+p+'" data-i="'+i+'" class="tf-in"'+(b?' disabled':'')+'></span><button aria-label="Borrar" onclick="toggleBorrar('+i+')" style="border:none;background:none;font-size:18px;color:'+(b?'var(--verde)':'#9CA3AF')+'">'+(b?'↩':'🗑')+'</button></span></div>'}).join(''):'<span class="gris-txt" style="padding:10px 0">'+(T.lista.length?'Nada coincide con la búsqueda.':'Tabla vacía. Agrega el primer recorrido.')+'</span>';
+  document.querySelectorAll('.tf-in').forEach(inp=>inp.addEventListener('input',()=>{const t=T.lista[inp.dataset.i];const v=numIn(inp.value);if(v===T.orig[t.recorrido]&&!t.nuevo)delete T.cambios[t.recorrido];else T.cambios[t.recorrido]=v;inp.closest('.tr-fila').classList.toggle('cero',!v)}));
+}
+function toggleBorrar(i){const t=estado.tf.lista[i];if(t.nuevo){estado.tf.lista.splice(i,1);delete estado.tf.cambios[t.recorrido]}else if(estado.tf.borrar[t.recorrido])delete estado.tf.borrar[t.recorrido];else estado.tf.borrar[t.recorrido]=1;pintarTarifas()}
+function agregarRecorrido(){
+  const ruta=$('tf-n-ruta').value.trim().toUpperCase().replace(/\s*\/\s*/g,'/'),p=numIn($('tf-n-precio').value);
+  if(!ruta)return mostrarError('tf-err','Escribe el recorrido.');
+  if(estado.tf.lista.some(t=>sin(t.recorrido)===sin(ruta)))return mostrarError('tf-err','Ese recorrido ya está en la lista.');
+  mostrarError('tf-err','');estado.tf.lista.unshift({recorrido:ruta,tarifa:p,nuevo:true});estado.tf.cambios[ruta]=p;
+  $('tf-n-ruta').value='';$('tf-n-precio').value='';pintarTarifas();
+}
+function guardarTarifas(){
+  const T=estado.tf,l=[],cambios=[];
+  T.lista.forEach(t=>{
+    if(T.borrar[t.recorrido]){l.push(t.recorrido+': <b style="color:#B91C1C">se borra</b>');cambios.push({recorrido:t.recorrido,borrar:true});return}
+    if(T.cambios[t.recorrido]!==undefined){const v=T.cambios[t.recorrido];l.push(t.recorrido+': '+(t.nuevo?'<b>nuevo '+dinero(v)+'</b>':flecha(dinero(T.orig[t.recorrido]),dinero(v))));cambios.push({recorrido:t.recorrido,tarifa:v})}
+  });
+  confirmar(l.map(x=>'<span class="gris-txt" style="font-size:12px">'+T.empresa+' · '+cap(T.producto)+'</span><br>'+x),async()=>{
+    const r=await api('guardarTarifas',{token:estado.sesion.token,empresa:T.empresa,producto:T.producto,cambios});
+    if(sesionVencida(r))return;if(!r.ok){mostrarError('tf-err',r.error);return}
+    try{localStorage.removeItem('truckti_c_ajustes')}catch(e){}
+    aviso('tf-ok','Tarifas guardadas ('+cambios.length+' cambio'+(cambios.length>1?'s':'')+').');abrirTarifas(T.empresa,T.producto);
+  });
 }
 
 // ---- Mis viajes ----
