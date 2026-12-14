@@ -86,7 +86,18 @@
   .nav-dueno button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:#6B7280;padding:4px 0}
   .nav-dueno button.act{color:var(--oro-txt)}
   .nav-dueno svg{width:22px;height:22px}
-  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo{padding-bottom:90px}
+  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo,#p-viajes .cuerpo{padding-bottom:90px}
+  .sel-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sel-g select{height:46px;border-radius:12px;border:1.5px solid #D1D5DB;background:#fff;font-size:15px;font-weight:600;padding:0 10px;color:var(--gris);width:100%}
+  .res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .res-g>div{background:#fff;border-radius:12px;padding:8px 10px}
+  .res-g span{font-size:11px;color:#6B7280;font-weight:700}
+  .vrow{background:#fff;border:none;border-left:4px solid #B91C1C;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(17,24,39,.08);text-align:left;width:100%;color:var(--gris)}
+  .vrow.ok{border-left-color:var(--verde)}
+  .grupo-sem{background:none;border:none;display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 2px;font-size:13px;font-weight:700;color:#4B5563;text-align:left}
+  .doc-f{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F3F4F6;font-size:14px;gap:8px}
+  .visor .multi{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px 20px}
+  .visor .multi img{width:100%;border-radius:8px;background:#222}
   .aj-fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .aj-in{width:84px!important;height:42px}
   .chip-x{font-size:12px;font-weight:600;background:#F3F4F6;border-radius:999px;padding:6px 10px;border:none;color:var(--gris)}
@@ -387,6 +398,32 @@
 
 </section>
 
+<!-- ADMIN · VIAJES -->
+<section class="pantalla" id="p-viajes">
+  <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
+    <div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:24px">Viajes</h1></div>
+  </div>
+  <div class="cuerpo" style="gap:12px">
+    <div class="sel-g"><select id="vs-mes" aria-label="Mes"></select><select id="vs-sem" aria-label="Semana"></select></div>
+    <div id="vs-rango" style="display:none" class="sel-g"><input class="campo" type="date" id="vs-desde"><input class="campo" type="date" id="vs-hasta"></div>
+    <button class="enlace" style="color:var(--oro-txt);font-size:13px;padding:0;text-align:left" id="vs-btn-rango" onclick="modoRango()">Elegir fechas</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="vs-emp"></div>
+    <div class="res-g"><div><span>VIAJES</span><br><b style="font-size:20px" id="vs-n">0</b> <span id="vs-rev" style="color:#B91C1C"></span></div><div><span>FACTURADO</span><br><b style="font-size:17px" id="vs-fac">$0</b></div><div style="background:var(--oro)"><span style="color:#3B2F12">GANANCIA</span><br><b style="font-size:17px" id="vs-gan">$0</b></div></div>
+    <div class="msg-error" id="vs-err"></div>
+    <div id="vs-lista" style="display:flex;flex-direction:column;gap:10px"></div>
+    <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
+</section>
+
+<!-- ADMIN · DETALLE DE UN VIAJE -->
+<section class="pantalla" id="p-vdet">
+  <div class="cab">
+    <button class="volver" aria-label="Volver" onclick="volverViajes()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><h1 style="font-size:22px">Detalle del viaje</h1><span class="sub" style="font-size:14px;color:#D1D5DB" id="vd-sub"></span></div>
+  </div>
+  <div class="cuerpo"><div class="msg-error" id="vd-err"></div><div id="vd-cont" style="display:flex;flex-direction:column;gap:12px"></div></div>
+</section>
+
 <!-- ADMIN · AJUSTES -->
 <section class="pantalla" id="p-ajustes">
   <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
@@ -450,7 +487,7 @@
 <div class="barra-carga" id="barra-carga"></div>
 <nav class="nav-dueno" id="nav-dueno" style="display:none">
     <button class="act" data-p="p-inicio-dueno" onclick="irPendientes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Pendientes</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
+    <button data-p="p-viajes" onclick="irViajes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
@@ -464,6 +501,7 @@
     <div style="display:flex;flex-direction:column"><b id="visor-t" style="font-size:16px"></b><span id="visor-s" style="font-size:13px;color:#D1D5DB"></span></div>
   </div>
   <img id="visor-img" alt="Comprobante">
+  <div class="multi" id="visor-multi" style="display:none"></div>
 </div>
 <div class="modal-fondo" id="modal-salir"><div class="modal">
   <b style="font-size:18px">¿Seguro que quieres salir?</b>
@@ -477,7 +515,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.4 · Ajustes';
+const VERSION = 'v3.5 · Viajes';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -485,7 +523,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -494,7 +532,7 @@ function ir(id){
   if(SUB.includes(id))marcar('sub');else if(RAIZ.includes(id))marcar('guardia');
   document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
   document.documentElement.classList.toggle('fija',id==='p-ingreso');
-  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
+  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes','p-viajes'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
   document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)}
 // Botón atrás del celular: en pantallas internas vuelve al inicio; en el inicio pide dos toques para salir
@@ -507,6 +545,7 @@ window.addEventListener('popstate',()=>{
   if(!SUB.includes(a.id))return;
   if(a.id==='p-dviaje'){irPendientes();return}
   if(a.id==='p-tarifas'){irAjustes();return}
+  if(a.id==='p-vdet'){volverViajes();return}
   if(a.id==='p-crear'||a.id==='p-dueno')ir('p-ingreso');else if(estado.sesion)irInicio();else ir('p-ingreso');
 });
 // Encabezado fijo: se achica a una línea al bajar
@@ -515,7 +554,7 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe'];let lecturasActivas=0;
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno'];let lecturasActivas=0;
 function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
 // Lo último que se vio se guarda en el celular para mostrarlo al instante
 function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
@@ -803,8 +842,8 @@ async function verComprobante(trId,titulo,sub){
   if(!r.ok){cerrarVisor();alert(r.error);return}$('visor-img').src=r.imagen;
 }
 async function verFotoDrive(fileId,titulo,sub){abrirVisor(titulo,sub,'');const r=await api('foto',{token:estado.sesion.token,fileId});if(!r.ok){cerrarVisor();alert(r.error);return}$('visor-img').src=r.imagen}
-function abrirVisor(t,s,src){$('visor-t').textContent=t;$('visor-s').textContent=s||'';$('visor-img').src=src||'';$('visor').classList.add('activa')}
-function cerrarVisor(){$('visor').classList.remove('activa');$('visor-img').src=''}
+function abrirVisor(t,s,src){$('visor-t').textContent=t;$('visor-s').textContent=s||'';$('visor-img').src=src||'';$('visor-img').style.display='';$('visor-multi').style.display='none';$('visor').classList.add('activa')}
+function cerrarVisor(){$('visor').classList.remove('activa');$('visor-img').src='';$('visor-multi').innerHTML=''}
 
 // =====================================================================
 // PAQUETE 3 · ADMINISTRADOR · PENDIENTES
@@ -1081,6 +1120,119 @@ function guardarTarifas(){
     try{localStorage.removeItem('truckti_c_ajustes')}catch(e){}
     aviso('tf-ok','Tarifas guardadas ('+cambios.length+' cambio'+(cambios.length>1?'s':'')+').');abrirTarifas(T.empresa,T.producto);
   });
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · VIAJES
+// =====================================================================
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ddmm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+function semanasDelMes(y,m){
+  const fin=new Date(y,m+1,0),r=[];let d=new Date(y,m,1);
+  while(d<=fin){const dow=(d.getDay()+6)%7;let f=new Date(d);f.setDate(d.getDate()+(6-dow));if(f>fin)f=new Date(fin);r.push({desde:iso(d),hasta:iso(f),etq:ddmm(d)+' – '+ddmm(f)});d=new Date(f);d.setDate(f.getDate()+1)}
+  return r;
+}
+const vf={y:0,m:0,sem:'todas',rango:false,emp:'TODAS',abiertos:{}};
+function llenarSelects(){
+  const hoy=new Date(),sm=$('vs-mes');let h='';
+  for(let i=0;i<18;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth()-i,1);h+='<option value="'+d.getFullYear()+'-'+d.getMonth()+'">'+MESES[d.getMonth()]+' '+d.getFullYear()+'</option>'}
+  sm.innerHTML=h;sm.value=vf.y+'-'+vf.m;
+  const ss=semanasDelMes(vf.y,vf.m);
+  $('vs-sem').innerHTML='<option value="todas">Semana: todas</option>'+ss.map((w,i)=>'<option value="'+i+'">Sem '+(i+1)+' · '+w.etq+'</option>').join('');
+  $('vs-sem').value=String(vf.sem);
+}
+function rangoActual(){
+  if(vf.rango)return{desde:$('vs-desde').value,hasta:$('vs-hasta').value};
+  const ss=semanasDelMes(vf.y,vf.m);
+  if(vf.sem==='todas')return{desde:ss[0].desde,hasta:ss[ss.length-1].hasta};
+  return ss[vf.sem];
+}
+$('vs-mes').onchange=()=>{const[y,m]=$('vs-mes').value.split('-').map(Number);vf.y=y;vf.m=m;vf.sem='todas';llenarSelects();cargarViajes()};
+$('vs-sem').onchange=()=>{vf.sem=$('vs-sem').value==='todas'?'todas':Number($('vs-sem').value);cargarViajes()};
+['vs-desde','vs-hasta'].forEach(x=>$(x).onchange=()=>{if($('vs-desde').value&&$('vs-hasta').value)cargarViajes()});
+function modoRango(){
+  vf.rango=!vf.rango;$('vs-rango').style.display=vf.rango?'grid':'none';
+  $('vs-mes').disabled=$('vs-sem').disabled=vf.rango;$('vs-btn-rango').textContent=vf.rango?'Volver a mes y semana':'Elegir fechas';
+  if(vf.rango){const r=rangoActual0();$('vs-desde').value=r.desde;$('vs-hasta').value=r.hasta}
+  cargarViajes();
+}
+function rangoActual0(){const ss=semanasDelMes(vf.y,vf.m);return vf.sem==='todas'?{desde:ss[0].desde,hasta:ss[ss.length-1].hasta}:ss[vf.sem]}
+function irViajes(){
+  if(!vf.y){const hoy=new Date();vf.y=hoy.getFullYear();vf.m=hoy.getMonth();const ss=semanasDelMes(vf.y,vf.m),h=iso(hoy);const i=ss.findIndex(w=>h>=w.desde&&h<=w.hasta);vf.sem=i<0?'todas':i}
+  ir('p-viajes');llenarSelects();cargarViajes();
+}
+async function cargarViajes(){
+  const r0=rangoActual();if(!r0.desde||!r0.hasta)return;
+  mostrarError('vs-err','');
+  const k='viajes_'+r0.desde+'_'+r0.hasta;
+  const r=await conCache(k,'viajesDueno',{token:estado.sesion.token,desde:r0.desde,hasta:r0.hasta},x=>{const a=rangoActual();if(a.desde===r0.desde&&a.hasta===r0.hasta){estado.vlist=x.viajes;pintarViajes()}});
+  if(sesionVencida(r))return;if(!r.ok)mostrarError('vs-err',r.error);
+}
+function pintarViajes(){
+  const todos=estado.vlist||[];
+  const emps=['TODAS'].concat([...new Set(todos.map(v=>v.empresa))].sort());if(!emps.includes(vf.emp))vf.emp='TODAS';
+  $('vs-emp').innerHTML=emps.map(e=>'<button class="chip-x" style="'+(e===vf.emp?'background:var(--gris);color:#fff':'')+'" onclick="vf.emp=\''+e+'\';pintarViajes()">'+(e==='TODAS'?'Todas':e)+'</button>').join('');
+  const vs=todos.filter(v=>vf.emp==='TODAS'||v.empresa===vf.emp);
+  const rev=vs.filter(v=>v.estado!=='COMPLETO'),ok=vs.filter(v=>v.estado==='COMPLETO');
+  $('vs-n').textContent=vs.length;$('vs-rev').textContent=rev.length?rev.length+' rev.':'';
+  $('vs-fac').textContent=dinero(vs.reduce((a,v)=>a+(v.tarifa||0),0));
+  $('vs-gan').textContent=dinero(vs.reduce((a,v)=>a+(v.ganancia||0),0));
+  const fila=v=>'<button class="vrow'+(v.estado==='COMPLETO'?' ok':'')+'" onclick="abrirViajeDueno(\''+v.id+'\')"><div class="fila" style="width:100%"><span style="font-family:\'Space Grotesk\',sans-serif;font-size:17px;font-weight:700">'+v.recorrido+'</span>'+(v.estado==='COMPLETO'?'<span class="chip verde">COMPLETO</span>':'<span class="chip rojo">REVISIÓN</span>')+'</div>'+
+    '<div class="fila" style="width:100%;font-size:13px"><b>'+v.empresa+' · '+v.producto+'</b><b style="color:'+(v.ganancia===null?'#9CA3AF':v.ganancia>=0?'var(--verde)':'#B91C1C')+'">'+(v.ganancia===null?'—':dinero(v.ganancia))+'</b></div>'+
+    '<span style="font-size:12px;color:#4B5563">'+nombreCorto(v.chofer)+' · '+v.fecha+(v.pago===null?' · <b style="color:#B91C1C">pago por asignar</b>':'')+'</span>'+
+    (v.faltan.length?'<span style="font-size:12px;color:#B91C1C;font-weight:600">Le falta: '+v.faltan.join(' · ')+'</span>':'')+'</button>';
+  const h=[];
+  if(!vs.length)h.push('<div class="tarjeta" style="text-align:center"><span class="gris-txt">No hay viajes en este período.</span></div>');
+  if(rev.length)h.push('<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">EN REVISIÓN ('+rev.length+')</span>'+rev.map(fila).join(''));
+  if(ok.length){
+    if(!vf.rango&&vf.sem==='todas'){
+      const ss=semanasDelMes(vf.y,vf.m);
+      h.push('<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">COMPLETOS ('+ok.length+')</span>');
+      ss.forEach((w,i)=>{const g=ok.filter(v=>v.dia>=w.desde&&v.dia<=w.hasta);if(!g.length)return;const ab=vf.abiertos[w.desde]!==false;
+        h.push('<button class="grupo-sem" onclick="vf.abiertos[\''+w.desde+'\']='+(!ab)+';pintarViajes()"><span>'+(ab?'▾':'▸')+' Semana '+w.etq+' · '+g.length+' viaje'+(g.length>1?'s':'')+'</span><span style="color:var(--verde)">'+dinero(g.reduce((a,v)=>a+(v.ganancia||0),0))+'</span></button>'+(ab?g.map(fila).join(''):''))});
+    }else h.push('<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">COMPLETOS ('+ok.length+')</span>'+ok.map(fila).join(''));
+  }
+  $('vs-lista').innerHTML=h.join('');
+}
+let scrollViajes=0;
+async function abrirViajeDueno(id){
+  scrollViajes=window.scrollY;ir('p-vdet');mostrarError('vd-err','');
+  const c=leerCache('vdet_'+id);if(c)pintarVdet(c);else{$('vd-cont').innerHTML='<span class="gris-txt">Cargando…</span>';$('vd-sub').textContent=''}
+  const r=await api('verViajeDueno',{token:estado.sesion.token,id});
+  if(sesionVencida(r))return;if(!r.ok){if(!c)mostrarError('vd-err',r.error);return}
+  guardarCache('vdet_'+id,r);pintarVdet(r);
+}
+function volverViajes(){ir('p-viajes');pintarViajes();setTimeout(()=>window.scrollTo(0,scrollViajes),0)}
+function pintarVdet(r){
+  const v=r.viaje,d=v.dinero,ok=v.estado==='COMPLETO';
+  $('vd-sub').textContent=v.recorrido+' · '+v.empresa;
+  const ver=(ids,t)=>ids.length?'<button class="enlace" style="color:var(--verde);padding:0;font-size:13px;font-weight:700" onclick=\'verPaginas('+JSON.stringify(ids)+',"'+t+'","'+v.recorrido+' · '+v.fecha+'")\'>✓ '+ids.length+' página'+(ids.length>1?'s':'')+' · Ver</button>':'<b style="color:#B91C1C;font-size:13px">Falta</b>';
+  const fl=(a,b,st)=>'<div class="fila" style="font-size:14px;padding:3px 0;'+(st||'')+'"><span>'+a+'</span><b>'+b+'</b></div>';
+  const h=[];
+  h.push('<div class="tarjeta" style="gap:10px"><div class="fila"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--oro-txt)">DETALLE DEL VIAJE</span>'+(ok?'<span class="chip verde">COMPLETO</span>':'<span class="chip rojo">REVISIÓN</span>')+'</div>'+
+    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
+    '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b>'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b>'+v.producto+'</b></div></div>'+
+    '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+' · Pago: '+(d.pago===null?'<b style="color:#B91C1C">por asignar</b>':v.categoriaPago+' '+dinero(d.pago))+'</span>'+
+    (v.faltan.length?'<div class="alerta-r">Le falta al chofer: '+v.faltan.join(' · ')+'</div>':'')+'</div>');
+  h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Documentos</p>'+
+    '<div class="doc-f"><span>Guía de carga</span>'+ver(v.guiaCarga,'Guía de carga')+'</div>'+
+    '<div class="doc-f"><span>Guía firmada</span>'+ver(v.guiaFirmada,'Guía firmada')+'</div>'+
+    (v.comprobantes.length?v.comprobantes.map((c,i)=>'<div class="doc-f"><span>Comprobante '+(i+1)+' · '+c.fecha+'</span><button class="enlace" style="color:var(--verde);padding:0;font-size:13px;font-weight:700" onclick=\'verPaginas('+JSON.stringify([c.factura,c.tablero].filter(Boolean))+',"Factura y tablero","'+c.fecha+'")\'>✓ Factura y tablero · Ver</button></div>').join(''):'<div class="doc-f"><span>Comprobantes de combustible</span><b style="color:#B91C1C;font-size:13px">Falta</b></div>')+'</div>');
+  h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Dinero del viaje</p>'+
+    (d.tarifa?fl('Tarifa '+v.empresa+' · '+v.producto,dinero(d.tarifa))+fl('− Gestión '+Math.round(v.gestionPct*100)+' %','−'+dinero(d.gestion)):'<span class="gris-txt" style="padding:4px 0">Tarifa sin cargar en Ajustes.</span>')+
+    fl('− Pago al chofer',d.pago===null?'<span style="color:#B91C1C">por asignar</span>':'−'+dinero(d.pago))+fl('− Viáticos transferidos','−'+dinero(d.viaticos))+fl('− Combustible transferido','−'+dinero(d.combustible))+
+    (d.ganancia!==null?'<div style="border-top:1px solid #E5E7EB;margin-top:6px;padding-top:6px">'+fl('Ganancia',dinero(d.ganancia),'color:'+(d.ganancia>=0?'var(--verde)':'#B91C1C'))+'</div>':'')+'</div>');
+  h.push('<div class="tarjeta" style="gap:8px"><p class="tit" style="font-size:17px">Transferencias</p>'+(v.transferencias.length?v.transferencias.map(t=>filaTr(t,(t.tipo==='VIATICOS'?'Viáticos':'Combustible'))).join(''):'<span class="gris-txt">Sin transferencias todavía.</span>')+
+    (v.viaticosPedidos?'<span class="gris-txt" style="font-size:12px">Viáticos pedidos por el chofer: '+dinero(v.viaticosPedidos)+'</span>':'')+'</div>');
+  $('vd-cont').innerHTML=h.join('');
+}
+async function verPaginas(ids,titulo,sub){
+  abrirVisor(titulo,sub,'');$('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';M.innerHTML='';
+  for(let i=0;i<ids.length;i++){
+    const r=await api('foto',{token:estado.sesion.token,fileId:ids[i]});if(!$('visor').classList.contains('activa'))return;
+    M.insertAdjacentHTML('beforeend','<span style="color:#D1D5DB;font-size:13px">Página '+(i+1)+' de '+ids.length+'</span>'+(r.ok?'<img src="'+r.imagen+'">':'<span style="color:#FCA5A5">'+r.error+'</span>'));
+  }
 }
 
 // ---- Mis viajes ----
