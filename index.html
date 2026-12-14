@@ -86,7 +86,7 @@
   .nav-dueno button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:#6B7280;padding:4px 0}
   .nav-dueno button.act{color:var(--oro-txt)}
   .nav-dueno svg{width:22px;height:22px}
-  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo,#p-viajes .cuerpo{padding-bottom:90px}
+  #p-inicio-dueno .cuerpo,#p-ajustes .cuerpo,#p-viajes .cuerpo,#p-guias .cuerpo{padding-bottom:90px}
   .sel-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .sel-g select{height:46px;border-radius:12px;border:1.5px solid #D1D5DB;background:#fff;font-size:15px;font-weight:600;padding:0 10px;color:var(--gris);width:100%}
   .res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -424,6 +424,20 @@
   <div class="cuerpo"><div class="msg-error" id="vd-err"></div><div id="vd-cont" style="display:flex;flex-direction:column;gap:12px"></div></div>
 </section>
 
+<!-- ADMIN · GUÍAS Y COBROS -->
+<section class="pantalla" id="p-guias">
+  <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
+    <div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:24px">Guías y cobros</h1></div>
+  </div>
+  <div class="cuerpo" style="gap:12px">
+    <div class="sel-g"><select id="gs-mes" aria-label="Mes"></select><select id="gs-sem" aria-label="Semana"></select></div>
+    <div class="ok-msg" id="gs-ok"></div>
+    <div class="msg-error" id="gs-err"></div>
+    <div id="gs-lista" style="display:flex;flex-direction:column;gap:12px"></div>
+    <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
+</section>
+
 <!-- ADMIN · AJUSTES -->
 <section class="pantalla" id="p-ajustes">
   <div class="cab" style="justify-content:space-between;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:12px">
@@ -490,7 +504,7 @@
     <button data-p="p-viajes" onclick="irViajes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viajes</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Cotizar</button>
     <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Balance</button>
-    <button onclick="proximamente()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
+    <button data-p="p-guias" onclick="irGuias()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Guías</button>
     <button data-p="p-ajustes" onclick="irAjustes()"><span class="punto-rojo" id="dot-ajustes"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
   </nav>
 <div class="toast" id="toast"></div>
@@ -515,7 +529,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.5 · Viajes';
+const VERSION = 'v3.6.1 · Guías y cobros';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -523,7 +537,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes','p-guias'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -532,7 +546,7 @@ function ir(id){
   if(SUB.includes(id))marcar('sub');else if(RAIZ.includes(id))marcar('guardia');
   document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
   document.documentElement.classList.toggle('fija',id==='p-ingreso');
-  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes','p-viajes'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
+  const nv=document.getElementById('nav-dueno');if(nv){const tab=['p-inicio-dueno','p-ajustes','p-viajes','p-guias'].includes(id);nv.style.display=tab?'grid':'none';nv.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===id));nv.querySelectorAll('button:not([data-p])').forEach(b=>b.classList.remove('act'))}
   document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2000)}
 // Botón atrás del celular: en pantallas internas vuelve al inicio; en el inicio pide dos toques para salir
@@ -554,7 +568,7 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno'];let lecturasActivas=0;
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno','guiasDueno'];let lecturasActivas=0;
 function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
 // Lo último que se vio se guarda en el celular para mostrarlo al instante
 function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
@@ -1233,6 +1247,63 @@ async function verPaginas(ids,titulo,sub){
     const r=await api('foto',{token:estado.sesion.token,fileId:ids[i]});if(!$('visor').classList.contains('activa'))return;
     M.insertAdjacentHTML('beforeend','<span style="color:#D1D5DB;font-size:13px">Página '+(i+1)+' de '+ids.length+'</span>'+(r.ok?'<img src="'+r.imagen+'">':'<span style="color:#FCA5A5">'+r.error+'</span>'));
   }
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · GUÍAS Y COBROS
+// =====================================================================
+const gf={y:0,m:0,sem:'todas'};
+function gsRango(){const ss=semanasDelMes(gf.y,gf.m);return gf.sem==='todas'?{desde:ss[0].desde,hasta:ss[ss.length-1].hasta,etq:MESES[gf.m]+' '+gf.y}:Object.assign({},ss[gf.sem],{etq:'Semana '+ss[gf.sem].etq})}
+function gsSelects(){
+  const hoy=new Date();let h='';
+  for(let i=0;i<18;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth()-i,1);h+='<option value="'+d.getFullYear()+'-'+d.getMonth()+'">'+MESES[d.getMonth()]+' '+d.getFullYear()+'</option>'}
+  $('gs-mes').innerHTML=h;$('gs-mes').value=gf.y+'-'+gf.m;
+  $('gs-sem').innerHTML='<option value="todas">Semana: todas</option>'+semanasDelMes(gf.y,gf.m).map((w,i)=>'<option value="'+i+'">Sem '+(i+1)+' · '+w.etq+'</option>').join('');
+  $('gs-sem').value=String(gf.sem);
+}
+$('gs-mes').onchange=()=>{const[y,m]=$('gs-mes').value.split('-').map(Number);gf.y=y;gf.m=m;gf.sem='todas';gsSelects();cargarGuias()};
+$('gs-sem').onchange=()=>{gf.sem=$('gs-sem').value==='todas'?'todas':Number($('gs-sem').value);cargarGuias()};
+function irGuias(){
+  if(!gf.y){const hoy=new Date();gf.y=hoy.getFullYear();gf.m=hoy.getMonth();const h=iso(hoy),i=semanasDelMes(gf.y,gf.m).findIndex(w=>h>=w.desde&&h<=w.hasta);gf.sem=i<0?'todas':i}
+  ir('p-guias');gsSelects();cargarGuias();
+}
+async function cargarGuias(){
+  const r0=gsRango();mostrarError('gs-err','');
+  const r=await conCache('guias_'+r0.desde+'_'+r0.hasta,'guiasDueno',{token:estado.sesion.token,desde:r0.desde,hasta:r0.hasta},x=>{const a=gsRango();if(a.desde===r0.desde)pintarGuias(x)});
+  if(sesionVencida(r))return;if(!r.ok)mostrarError('gs-err',r.error);
+}
+function pintarGuias(r){
+  estado.guias=r;
+  $('gs-lista').innerHTML=r.empresas.length?r.empresas.map((e,ix)=>{const ok=!e.faltan;
+    return '<div class="tarjeta" style="gap:10px"><div class="fila"><p class="tit" style="font-size:19px">'+e.empresa+'</p>'+(ok?'<span class="chip verde">LISTO</span>':'<span class="chip rojo">FALTA'+(e.faltan>1?'N ':' ')+e.faltan+'</span>')+'</div>'+
+    '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">VIAJES · PÁGINAS</span><br><b>'+e.viajes.length+' viaje'+(e.viajes.length>1?'s':'')+' · '+e.paginas+' pág.</b></div><div style="background:var(--oro-claro);border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:var(--oro-txt);font-weight:700">VALOR A COBRAR</span><br><b>'+(e.cobrar?dinero(e.cobrar):'sin tarifa')+'</b>'+(e.sinTarifa&&e.cobrar?'<br><span style="font-size:11px;color:#B91C1C">'+e.sinTarifa+' sin tarifa</span>':'')+'</div></div>'+
+    '<div>'+e.viajes.map(v=>{const p=v.carga+v.firmada;return '<div class="doc-f" style="font-size:13px"><span><b>'+v.recorrido+'</b> · '+v.fecha+'</span><b style="color:'+(p?'var(--verde)':'#B91C1C')+'">'+(p?'✓ '+p+' pág.':'Falta guía')+'</b></div>'}).join('')+'</div>'+
+    (e.paginas?botonesPdf(e,ix):'<span class="gris-txt">Todavía no hay guías para descargar.</span>')+'</div>'}).join('')
+    :'<div class="tarjeta" style="text-align:center"><span class="gris-txt">No hay viajes en este período.</span></div>';
+}
+const pdfHechos={};
+function clavePdf(e){const r0=gsRango();return e.empresa+r0.desde+r0.hasta+e.paginas}
+function botonesPdf(e,ix){
+  const res=pdfHechos[clavePdf(e)];
+  return '<button class="btn" onclick="pdfGuias('+ix+',false)">📄 Descargar guías de '+e.empresa+'</button><button class="btn-borde claro" style="height:48px" onclick="pdfGuias('+ix+',true)">Compartir por WhatsApp</button>'+
+    (res?'<span style="font-size:12px;color:var(--verde);font-weight:600">✓ '+res.paginas+' páginas · también quedó guardado en tu Drive (TRUCKTI - Fotos > Guías PDF)</span>':'');
+}
+async function pdfGuias(ix,compartir){
+  const e=estado.guias.empresas[ix],r0=gsRango();
+  // La ventana se abre en el mismo toque para que el celular no la bloquee
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:sans-serif;padding:24px;font-size:18px">Preparando guías de '+e.empresa+'…</p>')}catch(x){}
+  let res=pdfHechos[clavePdf(e)];
+  if(!res){
+    $('cargando').textContent='Preparando guías… (puede tardar un minuto)';
+    res=await api('pdfGuias',{token:estado.sesion.token,empresa:e.empresa,desde:r0.desde,hasta:r0.hasta},1);
+    $('cargando').textContent='Enviando…';
+    if(sesionVencida(res)){if(w)w.close();return}
+    if(!res.ok){if(w)w.close();mostrarError('gs-err',res.error);window.scrollTo(0,0);return}
+    pdfHechos[clavePdf(e)]=res;pintarGuias(estado.guias);
+  }
+  const url=compartir?'https://wa.me/?text='+encodeURIComponent('Guías '+e.empresa+' · '+r0.etq+' ('+res.paginas+' páginas):\n'+res.url):res.url;
+  if(w)w.location.href=url;else location.href=url;
 }
 
 // ---- Mis viajes ----
