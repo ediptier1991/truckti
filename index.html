@@ -42,6 +42,14 @@
   .enlace{background:none;border:none;color:#E8CF85;font-size:15px;font-weight:600;padding:8px;text-decoration:underline}
   .error{color:#FCA5A5;font-weight:600;font-size:15px;min-height:20px;text-align:center}
   .cab{background:var(--gris);color:#fff;padding:calc(40px + env(safe-area-inset-top)) 16px 20px;display:flex;align-items:center;gap:8px}
+  .cab{position:sticky;top:0;z-index:30;transition:padding .2s}
+  .cab h1,.cab .sub{transition:font-size .2s}
+  .cab.mini{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:8px;gap:6px!important;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .cab.mini h1{font-size:18px!important}
+  .cab.mini .sub{display:none}
+  .cab.mini .solo-grande{display:none}
+  .cab.mini .sub-vj{font-size:16px!important;font-weight:700;color:#fff!important}
+  .cab.mini .nav-sem{padding:4px 8px}
   .volver{width:44px;height:44px;border:none;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
   .cuerpo{padding:20px;display:flex;flex-direction:column;gap:18px}
   label.et{font-size:14px;font-weight:600;color:#374151;display:block;margin-bottom:8px}
@@ -185,7 +193,7 @@
 <section class="pantalla" id="p-nuevo">
   <div class="cab">
     <button class="volver" aria-label="Volver" onclick="irInicio()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div><h1 style="font-size:24px">Nuevo viaje</h1><span style="font-size:14px;color:#D1D5DB">Datos del viaje</span></div>
+    <div><h1 style="font-size:24px">Nuevo viaje</h1><span class="sub" style="font-size:14px;color:#D1D5DB">Datos del viaje</span></div>
   </div>
   <div class="cuerpo">
     <div>
@@ -223,7 +231,7 @@
   <div class="cab" style="flex-direction:column;align-items:stretch;gap:12px">
     <div style="display:flex;align-items:center;gap:8px">
       <button class="volver" aria-label="Volver" onclick="irInicio()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div><h1 style="font-size:24px">Viaje en curso</h1><span style="font-size:14px;color:#D1D5DB" id="vj-sub"></span></div>
+      <div><h1 class="solo-grande" style="font-size:24px">Viaje en curso</h1><span class="sub-vj" style="font-size:14px;color:#D1D5DB" id="vj-sub"></span></div>
     </div>
   </div>
   <div class="cuerpo" id="vj-cuerpo">
@@ -248,7 +256,7 @@
       </button>
       <span style="font-size:14px;font-weight:600;color:var(--verde);display:none" id="cb-aviso"></span>
       <div><label class="et" for="cb-com">Comentario (opcional)</label><input class="campo" id="cb-com" placeholder="Ej.: desvío por deslave en la vía"></div>
-      <div class="fila" style="border-top:1px solid #E5E7EB;padding-top:12px"><b>Transferido por el administrador</b><b style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--verde)" id="cb-transf">$0</b></div>
+      <div class="fila" style="border-top:1px solid #E5E7EB;padding-top:12px"><b>Transferido por el administrador</b><b style="font-family:'Space Grotesk',sans-serif;font-size:22px;color:#B91C1C" id="cb-transf">$0</b></div>
       <span class="gris-txt" id="cb-detalle"></span>
     </div>
     <!-- Comprobantes -->
@@ -256,8 +264,8 @@
       <div class="fila"><p class="tit">3. Comprobantes</p><span class="chip" id="cp-chip"></span></div>
       <span class="gris-txt">Cada vez que cargues combustible, toma estas dos fotos.</span>
       <div class="fotos2">
-        <button class="foto" id="btn-fac" onclick="document.getElementById('in-fac').click()"><span>Factura</span></button>
-        <button class="foto" id="btn-tab" onclick="document.getElementById('in-tab').click()"><span>Tablero</span></button>
+        <button class="foto" id="btn-fac" onclick="document.getElementById('in-fac').click()"><span>Factura gasolinera</span></button>
+        <button class="foto" id="btn-tab" onclick="document.getElementById('in-tab').click()"><span>Foto tablero del kilometraje</span></button>
       </div>
       <input type="file" id="in-fac" accept="image/*" capture="environment" hidden>
       <input type="file" id="in-tab" accept="image/*" capture="environment" hidden>
@@ -273,6 +281,7 @@
       <button class="foto" id="btn-guia2" style="display:none;height:70px" onclick="document.getElementById('in-guia2').click()"><span>Agregar guía de carga</span></button>
       <input type="file" id="in-guia2" accept="image/*" capture="environment" hidden>
     </div>
+    <button class="btn-borde claro" style="display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-color:var(--gris);color:var(--gris)" onclick="irInicio()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Volver al inicio</button>
   </div>
 </section>
 
@@ -304,7 +313,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v2.1 · Paquete 2';
+const VERSION = 'v2.2 · Mejoras';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -312,7 +321,22 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-function ir(id){document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');window.scrollTo(0,0)}
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis'];let destinoPop=null;
+function ir(id){
+  const enSub=history.state&&history.state.sub;
+  if(SUB.includes(id)){if(!enSub)history.pushState({sub:1},'')}
+  else if(enSub){destinoPop=id;history.back()}
+  document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));document.getElementById(id).classList.add('activa');
+  document.querySelectorAll('.cab.mini').forEach(c=>c.classList.remove('mini'));window.scrollTo(0,0)}
+// Botón atrás del celular: vuelve al inicio en vez de cerrar la app
+window.addEventListener('popstate',()=>{
+  if(destinoPop){destinoPop=null;return}
+  const a=document.querySelector('.pantalla.activa');if(!a||!SUB.includes(a.id))return;
+  if(a.id==='p-crear'||a.id==='p-dueno')ir('p-ingreso');else if(estado.sesion)irInicio();else ir('p-ingreso');
+});
+// Encabezado fijo: se achica a una línea al bajar
+window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.activa .cab');if(!c)return;
+  const y=window.scrollY;if(y>90)c.classList.add('mini');else if(y<15)c.classList.remove('mini')},{passive:true});
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
@@ -490,8 +514,8 @@ async function abrirViaje(id){
   chip('cb-chip',comb.length?'LISTO':(v.combustibleAviso?'PENDIENTE':'FALTA'),comb.length>0);
   $('cb-aviso').style.display=v.combustibleAviso?'block':'none';$('cb-aviso').textContent='✓ Aviso enviado '+v.combustibleAviso;
   $('cb-com').value=v.combustibleComentario||'';
-  $('cb-transf').textContent=dinero(v.combustibleTransferido);
-  $('cb-detalle').textContent=comb.map(t=>dinero(t.monto)+' ('+t.fecha+')').join(' + ');
+  $('cb-transf').textContent=dinero(v.combustibleTransferido);$('cb-transf').style.color=Number(v.combustibleTransferido)>0?'var(--verde)':'#B91C1C';
+  $('cb-detalle').textContent=comb.length?comb.map(t=>dinero(t.monto)+' ('+t.fecha+')').join(' + '):'Todavía no hay transferencia.';
   // Comprobantes
   chip('cp-chip',v.comprobantes?'LISTO':'FALTA',v.comprobantes>0);
   $('cp-cuenta').textContent=v.comprobantes?('Comprobantes enviados: '+v.comprobantes):'';
@@ -515,7 +539,7 @@ async function avisarCombustible(){
 $('in-fac').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.fac=await comprimir(f);verFoto('btn-fac',estado.fac)});
 $('in-tab').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;estado.tab=await comprimir(f);verFoto('btn-tab',estado.tab)});
 async function subirComprobante(){
-  if(!estado.fac||!estado.tab)return mostrarError('err-viaje','Toma las dos fotos: factura y tablero.');
+  if(!estado.fac||!estado.tab)return mostrarError('err-viaje','Toma las dos fotos: factura gasolinera y tablero del kilometraje.');
   const r=await api('subirComprobante',{pin:estado.sesion.pin,id:estado.viaje.id,facturaFoto:estado.fac,tableroFoto:estado.tab});
   if(!r.ok)return mostrarError('err-viaje',r.error);
   aviso('vj-ok','Comprobante enviado.');abrirViaje(estado.viaje.id);
