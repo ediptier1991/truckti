@@ -95,6 +95,13 @@
   .vrow{background:#fff;border:none;border-left:4px solid #B91C1C;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(17,24,39,.08);text-align:left;width:100%;color:var(--gris)}
   .vrow.ok{border-left-color:var(--verde)}
   .grupo-sem{background:none;border:none;display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 2px;font-size:13px;font-weight:700;color:#4B5563;text-align:left}
+  .inf-t{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:10.5px;background:#fff;table-layout:fixed}
+  .inf-t col.c1{width:22px}.inf-t col.c4{width:70px}
+  .inf-t td{word-break:break-word}
+  .inf-t td{border:1px solid #111;padding:5px 6px;vertical-align:middle}
+  .inf-t td.r{text-align:right;white-space:nowrap}
+  .inf-t td.b{font-weight:700}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:600}
   .doc-f{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F3F4F6;font-size:14px;gap:8px}
   .visor .multi{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px 20px}
   .visor .multi img{width:100%;border-radius:8px;background:#222}
@@ -430,11 +437,25 @@
     <div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;letter-spacing:2px;color:#E8CF85">TRUCKTI · ADMINISTRADOR</span><h1 style="font-size:24px">Guías y cobros</h1></div>
   </div>
   <div class="cuerpo" style="gap:12px">
+    <button class="btn" style="height:auto;min-height:56px;padding:10px;font-size:16px" onclick="abrirInforme()">📊 Generar informe de fin de mes para empresa gestora</button>
     <div class="sel-g"><select id="gs-mes" aria-label="Mes"></select><select id="gs-sem" aria-label="Semana"></select></div>
     <div class="ok-msg" id="gs-ok"></div>
     <div class="msg-error" id="gs-err"></div>
     <div id="gs-lista" style="display:flex;flex-direction:column;gap:12px"></div>
     <span class="version" style="text-align:center;font-size:12px;color:#6B7280"></span>
+  </div>
+</section>
+
+<!-- ADMIN · INFORME DE FIN DE MES -->
+<section class="pantalla" id="p-informe">
+  <div class="cab">
+    <button class="volver" aria-label="Volver" onclick="irGuias()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><h1 style="font-size:22px">Informe de fin de mes</h1><span class="sub" style="font-size:14px;color:#D1D5DB">Para la empresa gestora</span></div>
+  </div>
+  <div class="cuerpo" style="gap:12px">
+    <select id="if-mes" class="campo" style="font-weight:600" aria-label="Mes"></select>
+    <div class="msg-error" id="if-err"></div>
+    <div id="if-cont" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
 </section>
 
@@ -529,7 +550,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.6.1 · Guías y cobros';
+const VERSION = 'v3.7 · Informe de fin de mes';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -537,7 +558,7 @@ window.addEventListener('load',()=>window.scrollTo(0,0));
 let pin = '';
 let licenciaFoto = '';
 
-const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes','p-guias'];
+const SUB=['p-crear','p-dueno','p-nuevo','p-viaje','p-mis','p-dviaje','p-tarifas','p-vdet','p-informe'],RAIZ=['p-inicio-chofer','p-inicio-dueno','p-ajustes','p-viajes','p-guias'];
 // Historial: arriba de la entrada base siempre hay UNA entrada propia (sub o guardia)
 function marcar(tipo){const st=history.state||{};const o={};o[tipo]=1;if(st.sub||st.guardia)history.replaceState(o,'');else history.pushState(o,'')}
 let rearme=null;
@@ -560,6 +581,7 @@ window.addEventListener('popstate',()=>{
   if(a.id==='p-dviaje'){irPendientes();return}
   if(a.id==='p-tarifas'){irAjustes();return}
   if(a.id==='p-vdet'){volverViajes();return}
+  if(a.id==='p-informe'){irGuias();return}
   if(a.id==='p-crear'||a.id==='p-dueno')ir('p-ingreso');else if(estado.sesion)irInicio();else ir('p-ingreso');
 });
 // Encabezado fijo: se achica a una línea al bajar
@@ -568,7 +590,7 @@ window.addEventListener('scroll',()=>{const c=document.querySelector('.pantalla.
 function cargando(s){document.getElementById('cargando').classList.toggle('activa',s)}
 function mostrarError(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 
-const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno','guiasDueno'];let lecturasActivas=0;
+const LECTURAS=['inicioChofer','verViaje','misViajes','destinos','pendientesDueno','foto','ajustesDueno','tarifasDe','viajesDueno','verViajeDueno','guiasDueno','informeMes'];let lecturasActivas=0;
 function barra(on){lecturasActivas+=on?1:-1;document.getElementById('barra-carga').classList.toggle('activa',lecturasActivas>0)}
 // Lo último que se vio se guarda en el celular para mostrarlo al instante
 function leerCache(k){try{return JSON.parse(localStorage.getItem('truckti_c_'+k)||'null')}catch(e){return null}}
@@ -885,13 +907,14 @@ const NOMBRE_PEND={PAGO:'PAGO POR ASIGNAR',COMBUSTIBLE:'COMBUSTIBLE',VIATICOS:'V
 function pintarPendientes(r){
   estado.pend=r;
   const L=$('pd-lista'),vs=r.viajes||[];
-  $('pd-titulo').textContent='Pendientes ('+vs.length+')';
+  const inf=r.informe?'<button class="tarjeta" onclick="abrirInforme('+r.informe.anio+','+r.informe.m+')" style="border:2px solid #FCA5A5;background:#FEF2F2;text-align:left;width:100%"><div class="fila" style="width:100%"><b style="font-size:16px">Informe de fin de mes · '+r.informe.mes+'</b><span class="chip rojo">'+(r.informe.dias?'VENCE EN '+r.informe.dias+' DÍA'+(r.informe.dias>1?'S':''):'VENCE HOY')+'</span></div><span class="gris-txt">Genera y envía el cuadro a la empresa gestora. Toca aquí.</span></button>':'';
+  $('pd-titulo').textContent='Pendientes ('+(vs.length+(r.informe?1:0))+')';
   $('dot-ajustes').style.display=r.choferesNuevos?'block':'none';
-  L.innerHTML=vs.length?'<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">VIAJES CON PENDIENTES ('+vs.length+')</span>'+vs.map(v=>
+  L.innerHTML=inf+(vs.length?'<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">VIAJES CON PENDIENTES ('+vs.length+')</span>'+vs.map(v=>
     '<button class="vj-btn" onclick="abrirDetalle(\''+v.id+'\')"><div class="fila" style="width:100%"><span class="dst">'+v.recorrido+'</span><span style="color:#9CA3AF;font-size:18px">›</span></div>'+
     '<span style="font-size:13px;font-weight:700">'+v.empresa+' · '+v.producto+'</span><span style="font-size:12px;color:#4B5563">'+nombreCorto(v.chofer)+' · '+v.fecha+'</span>'+
     '<div style="display:flex;flex-wrap:wrap;gap:5px">'+v.pendientes.map(x=>'<span class="mini-chip">'+NOMBRE_PEND[x]+'</span>').join('')+'</div></button>').join('')
-    :'<div class="tarjeta" style="align-items:center;text-align:center;padding:28px"><span style="font-size:40px;color:var(--verde)">✓</span><b style="font-size:18px;color:var(--verde)">Todo al día</b><span class="gris-txt">No tienes viajes pendientes.</span></div>';
+    :'<div class="tarjeta" style="align-items:center;text-align:center;padding:28px"><span style="font-size:40px;color:var(--verde)">✓</span><b style="font-size:18px;color:var(--verde)">Todo al día</b><span class="gris-txt">No tienes viajes pendientes.</span></div>');
   if(estado.dviaje&&document.getElementById('p-dviaje').classList.contains('activa'))pintarDetalle();
 }
 function nombreCorto(n){n=String(n||'').split(' ')[0];return n.charAt(0)+n.slice(1).toLowerCase()}
@@ -1303,6 +1326,56 @@ async function pdfGuias(ix,compartir){
     pdfHechos[clavePdf(e)]=res;pintarGuias(estado.guias);
   }
   const url=compartir?'https://wa.me/?text='+encodeURIComponent('Guías '+e.empresa+' · '+r0.etq+' ('+res.paginas+' páginas):\n'+res.url):res.url;
+  if(w)w.location.href=url;else location.href=url;
+}
+
+// =====================================================================
+// PAQUETE 3 · ADMINISTRADOR · INFORME DE FIN DE MES
+// =====================================================================
+const inf={y:0,m:0,pdf:{}};
+function abrirInforme(y,m){
+  const hoy=new Date();inf.y=y!==undefined?y:hoy.getFullYear();inf.m=m!==undefined?m:hoy.getMonth();
+  let h='';for(let i=0;i<18;i++){const d=new Date(hoy.getFullYear(),hoy.getMonth()-i,1);h+='<option value="'+d.getFullYear()+'-'+d.getMonth()+'">'+MESES[d.getMonth()]+' '+d.getFullYear()+'</option>'}
+  $('if-mes').innerHTML=h;$('if-mes').value=inf.y+'-'+inf.m;ir('p-informe');cargarInforme();
+}
+$('if-mes').onchange=()=>{const[y,m]=$('if-mes').value.split('-').map(Number);inf.y=y;inf.m=m;cargarInforme()};
+async function cargarInforme(){
+  const y=inf.y,m=inf.m;mostrarError('if-err','');$('if-cont').innerHTML='<span class="gris-txt">Cargando…</span>';
+  const r=await conCache('inf_'+y+'_'+m,'informeMes',{token:estado.sesion.token,anio:y,mes:m},x=>{if(inf.y===y&&inf.m===m)pintarInforme(x)});
+  if(sesionVencida(r))return;if(!r.ok)mostrarError('if-err',r.error);
+}
+const money0=n=>'$'+Math.round(n).toLocaleString('es-EC').replace(/,/g,'.');
+function pintarInforme(r){
+  const v=r.revision,ok=x=>'<div class="chk" style="color:var(--verde)"><span>✓</span><span>'+x+'</span></div>',mal=x=>'<div class="chk" style="color:#B91C1C"><span>✕</span><span>'+x+'</span></div>';
+  const pl=(n,a,b)=>n+' '+(n===1?a:b);
+  const listo=!v.sinGuia&&!v.sinComb&&!v.sinValor&&!v.sinCategoria;
+  const h=[];
+  h.push('<div class="tarjeta" style="gap:10px"><div class="fila"><p class="tit" style="font-size:18px">Antes de enviar</p>'+(listo?'<span class="chip verde">LISTO</span>':'<span class="chip rojo">REVISIÓN</span>')+'</div>'+
+    (v.viajes?(v.sinGuia?mal(pl(v.sinGuia,'viaje sin guía','viajes sin guía')):ok(pl(v.viajes,'viaje con guía','viajes con guía')))+
+    (v.sinComb?mal(pl(v.sinComb,'viaje sin comprobante de combustible','viajes sin comprobante de combustible')):ok('Combustible comprobado en todos los viajes'))+
+    (v.sinValor?mal(pl(v.sinValor,'viaje sin valor (tarifa)','viajes sin valor (tarifa)')):ok('Todos los viajes con valor'))+
+    (v.sinCategoria?mal(pl(v.sinCategoria,'viaje sin categoría (interno o provincia)','viajes sin categoría (interno o provincia)')+'<span class="gris-txt" style="font-size:12px;padding-left:22px;display:block">Asígnala en Pendientes, en el pago al chofer.</span>'):ok('Todos los viajes con categoría')):'<span class="gris-txt">No hay viajes en '+MESES[inf.m]+'.</span>')+'</div>');
+  if(r.filas.length){
+    h.push('<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">VISTA PREVIA · LO QUE RECIBE LA EMPRESA GESTORA</span>');
+    h.push('<div style="overflow-x:auto"><table class="inf-t"><colgroup><col class="c1"><col><col><col class="c4"></colgroup><tr><td colspan="3" class="b">'+r.mes+' '+r.anio+'</td><td class="b" style="text-align:right">VALOR DEL VIAJE</td></tr>'+
+      r.filas.map(f=>'<tr><td style="text-align:center">'+f.n+'</td><td>'+f.empresa+'</td><td'+(f.sinCategoria?' style="color:#B91C1C"':'')+'>'+f.recorrido+'</td><td class="r"'+(f.valor?'':' style="color:#B91C1C;font-weight:700"')+'>'+(f.valor?money0(f.valor):'FALTA')+'</td></tr>').join('')+
+      '<tr><td colspan="3" class="r b">TOTAL</td><td class="r b">'+money0(r.total)+'</td></tr><tr><td colspan="3" class="r b">SUBTOTAL</td><td class="r b">'+money0(r.total)+'</td></tr>'+
+      '<tr><td colspan="3" class="r b">GESTIÓN Y FACTURACIÓN '+Math.round(r.gestionPct*100)+'%</td><td class="r b" style="background:#EF4444;color:#fff">'+money0(r.gestion)+'</td></tr>'+
+      '<tr><td colspan="3" class="r b">TOTAL A RECIBIR</td><td class="r b" style="background:#86EFAC">'+money0(r.recibir)+'</td></tr></table></div>');
+    if(!listo)h.push('<span class="gris-txt" style="font-size:13px">Puedes enviarlo igual, pero revisa lo que sale en rojo.</span>');
+    h.push('<div class="btns2"><button class="btn-borde claro" style="height:52px" onclick="pdfInforme(false)">Descargar PDF</button><button class="btn" style="height:52px;font-size:16px" onclick="pdfInforme(true)">Enviar por WhatsApp</button></div>');
+  }
+  $('if-cont').innerHTML=h.join('');
+}
+async function pdfInforme(compartir){
+  const y=inf.y,m=inf.m,w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:sans-serif;padding:24px;font-size:18px">Preparando informe…</p>')}catch(x){}
+  $('cargando').textContent='Preparando informe…';
+  const res=await api('pdfInforme',{token:estado.sesion.token,anio:y,mes:m},1);
+  $('cargando').textContent='Enviando…';
+  if(sesionVencida(res)){if(w)w.close();return}
+  if(!res.ok){if(w)w.close();mostrarError('if-err',res.error);window.scrollTo(0,0);return}
+  const url=compartir?'https://wa.me/?text='+encodeURIComponent('Informe de '+MESES[m]+' '+y+' · TRUCKTI:\n'+res.url):res.url;
   if(w)w.location.href=url;else location.href=url;
 }
 
