@@ -576,7 +576,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.9 · Cotizar';
+const VERSION = 'v3.9.1 · Anular viaje';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -825,7 +825,7 @@ async function abrirViaje(id){
   mostrarError('err-viaje','');estado.editado=false;
   const c=leerCache('viaje_'+id);if(c)pintarViaje(c);else{$('vj-sub').textContent='Cargando…';$('vj-cuerpo').style.opacity='.35'}
   const r=await api('verViaje',{pin:estado.sesion.pin,id});
-  if(!r.ok){$('vj-cuerpo').style.opacity='';if(!c)mostrarError('err-viaje',r.error);return}
+  if(!r.ok){$('vj-cuerpo').style.opacity='';if(/no encontrado/i.test(r.error)){try{localStorage.removeItem('truckti_c_viaje_'+id);localStorage.removeItem('truckti_c_inicio')}catch(e){}irInicio();toast('Ese viaje fue anulado por el administrador');return}if(!c)mostrarError('err-viaje',r.error);return}
   if(JSON.stringify(r)!==JSON.stringify(c)){guardarCache('viaje_'+id,r);pintarViaje(r)}
 }
 function pintarViaje(r){
@@ -899,12 +899,24 @@ async function subirGuiaViaje(input,tipo){
 
 // ---- Comprobantes de transferencias (chofer y administrador) ----
 function filaTr(t,etq){return '<button class="fila-tr" onclick="verComprobante(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span style="flex:1;display:flex;flex-direction:column"><b>'+etq+' · '+dinero(t.monto)+'</b><span style="font-size:12px;color:#4B5563">'+t.fecha+'</span></span><span style="font-weight:600;font-size:13px">Ver</span></button>'}
+function visorMensaje(txt,reintentar){
+  $('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';
+  M.innerHTML='<div style="margin:auto;text-align:center;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;padding:24px"><span style="font-size:40px">📷</span><b style="font-size:17px">'+txt+'</b>'+(reintentar?'<button class="btn" style="width:auto;padding:0 24px;height:48px" id="visor-re">Reintentar</button>':'')+'</div>';
+  if(reintentar)$('visor-re').onclick=reintentar;
+}
+function visorCargando(){$('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';M.innerHTML='<span style="margin:auto;color:#D1D5DB;font-size:15px">Cargando foto…</span>'}
+function visorImagen(src){$('visor-multi').style.display='none';$('visor-multi').innerHTML='';const im=$('visor-img');im.style.display='';im.src=src}
 async function verComprobante(trId,titulo,sub){
   const datos=estado.sesion&&estado.sesion.rol==='dueno'?{token:estado.sesion.token,transferenciaId:trId}:{pin:estado.sesion.pin,transferenciaId:trId};
-  abrirVisor(titulo,sub,'');const r=await api('foto',datos);
-  if(!r.ok){cerrarVisor();alert(r.error);return}$('visor-img').src=r.imagen;
+  abrirVisor(titulo,sub,'');visorCargando();const r=await api('foto',datos);
+  if(!$('visor').classList.contains('activa'))return;
+  if(!r.ok){visorMensaje(r.error||'No se pudo cargar la foto.',()=>verComprobante(trId,titulo,sub));return}visorImagen(r.imagen);
 }
-async function verFotoDrive(fileId,titulo,sub){abrirVisor(titulo,sub,'');const r=await api('foto',{token:estado.sesion.token,fileId});if(!r.ok){cerrarVisor();alert(r.error);return}$('visor-img').src=r.imagen}
+async function verFotoDrive(fileId,titulo,sub){
+  abrirVisor(titulo,sub,'');visorCargando();const r=await api('foto',{token:estado.sesion.token,fileId});
+  if(!$('visor').classList.contains('activa'))return;
+  if(!r.ok){visorMensaje(r.error||'No se pudo cargar la foto.',()=>verFotoDrive(fileId,titulo,sub));return}visorImagen(r.imagen);
+}
 function abrirVisor(t,s,src){$('visor-t').textContent=t;$('visor-s').textContent=s||'';$('visor-img').src=src||'';$('visor-img').style.display='';$('visor-multi').style.display='none';$('visor').classList.add('activa')}
 function cerrarVisor(){$('visor').classList.remove('activa');$('visor-img').src='';$('visor-multi').innerHTML=''}
 
@@ -1004,7 +1016,9 @@ function pintarDetalle(){
       bloqueCaptura(k)+'<button class="btn" id="b-'+k+'" onclick="enviarTransferencia(\''+v.id+'\',\'VIATICOS\',\''+k+'\')">Aprobar y enviar '+dinero(total)+'</button>');
   }
   h.push('</div>');
+  h.push(botonAnular(v.id));
   C.innerHTML=h.join('');
+  estado.anular={id:v.id,txt:v.recorrido+' · '+v.empresa+' · '+cap(v.producto)+' · '+v.fecha+' · '+nombreCorto(v.chofer),trs:cb.transferencias.map(t=>dinero(t.monto)+' combustible').concat(vt.transferido?[dinero(vt.transferido)+' viáticos']:[])};
   Object.keys(prev).forEach(id=>{const i=$(id);if(i){i.value=prev[id];i.dataset.tocado=1;i.dispatchEvent(new Event('input'))}});
   C.querySelectorAll('input[id^="m-"]').forEach(i=>i.addEventListener('input',()=>i.dataset.tocado=1));
   Object.keys(capturas).forEach(k=>{const im=$('cap-img-'+k);if(im){im.src=capturas[k];im.style.display='block'}});
@@ -1050,7 +1064,7 @@ function confirmar(lineas,accion){
   $('conf-lista').innerHTML=lineas.map(l=>'<div class="cambio-l">'+l+'</div>').join('');
   confAccion=accion;$('modal-conf').style.display='flex';
 }
-function cerrarConf(){$('modal-conf').style.display='none';confAccion=null}
+function cerrarConf(){$('modal-conf').style.display='none';confAccion=null;$('conf-ok').textContent='Sí, guardar';$('conf-ok').style.cssText='height:48px'}
 $('conf-ok').onclick=async()=>{const a=confAccion;cerrarConf();if(a)await a()};
 const flecha=(a,b)=>'<span style="color:#6B7280">'+a+'</span> → <b>'+b+'</b>';
 const numIn=x=>Number(String(x||'').replace(',','.'))||0;
@@ -1306,7 +1320,9 @@ function pintarVdet(r){
     (d.ganancia!==null?'<div style="border-top:1px solid #E5E7EB;margin-top:6px;padding-top:6px">'+fl('Ganancia',dinero(d.ganancia),'color:'+(d.ganancia>=0?'var(--verde)':'#B91C1C'))+'</div>':'')+'</div>');
   h.push('<div class="tarjeta" style="gap:8px"><p class="tit" style="font-size:17px">Transferencias</p>'+(v.transferencias.length?v.transferencias.map(t=>filaTr(t,(t.tipo==='VIATICOS'?'Viáticos':'Combustible'))).join(''):'<span class="gris-txt">Sin transferencias todavía.</span>')+
     (v.viaticosPedidos?'<span class="gris-txt" style="font-size:12px">Viáticos pedidos por el chofer: '+dinero(v.viaticosPedidos)+'</span>':'')+'</div>');
+  h.push(botonAnular(v.id));
   $('vd-cont').innerHTML=h.join('');
+  estado.anular={id:v.id,txt:v.recorrido+' · '+v.empresa+' · '+cap(v.producto)+' · '+v.fecha+' · '+nombreCorto(v.chofer),trs:v.transferencias.map(t=>dinero(t.monto)+' '+(t.tipo==='VIATICOS'?'viáticos':'combustible'))};
 }
 async function verPaginas(ids,titulo,sub){
   abrirVisor(titulo,sub,'');$('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';M.innerHTML='';
@@ -1511,6 +1527,23 @@ function calcularCotizar(){
     fl('− Combustible '+(cb?(cb.n?'(promedio de '+cb.n+' viaje'+(cb.n>1?'s':'')+')':'(referencia)'):'<span style="color:#B91C1C;font-weight:500">(sin historial)</span>'),cb?'−'+dinero(comb):'—')+
     '<div style="border-top:1px solid #E0C88A;margin-top:4px;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ganancia estimada</b><span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;color:'+(gan>=0?'var(--verde)':'#B91C1C')+'">'+dinero(gan)+'</span></div>'+
     '<span style="font-size:12px;color:#6B7280">Margen '+Math.round(gan/t.t*100)+' % de la tarifa'+(!vi||!cb?' · sin historial no se descuenta, la ganancia real será menor':'')+'</span></div>';
+}
+
+// ---- Anular viaje (solo administrador) ----
+function botonAnular(id){return '<button class="btn-borde" style="height:48px;border:2px solid #FCA5A5;background:#FEF2F2;color:#B91C1C;margin-top:4px" onclick="pedirAnular()">Anular viaje</button><span class="gris-txt" style="font-size:12px;text-align:center;display:block">Desaparece de todas las pantallas. Queda guardado en tu hoja como ANULADO.</span>'}
+function pedirAnular(){
+  const A=estado.anular;if(!A)return;
+  setTimeout(()=>{$('conf-ok').textContent='Sí, anular';$('conf-ok').style.cssText='height:48px;background:#B91C1C;color:#fff'},0);
+  confirmar(['<b style="color:#B91C1C">Anular este viaje</b>','<b>'+A.txt+'</b>',(A.trs.length?'Tiene '+A.trs.length+' transferencia'+(A.trs.length>1?'s':'')+': '+A.trs.join(', '):'Sin transferencias'),'<span class="gris-txt">Ya no contará en Pendientes, Viajes, Balance, Informe ni Guías, y el chofer dejará de verlo.</span>'],async()=>{
+    const r=await api('anularViaje',{token:estado.sesion.token,id:A.id});
+    if(sesionVencida(r))return;
+    if(!r.ok){toast(r.error);return}
+    // limpiar lo guardado en el celular para que no vuelva a aparecer
+    try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    estado.anular=null;toast('Viaje anulado');
+    const a=document.querySelector('.pantalla.activa');
+    if(a&&a.id==='p-vdet'){estado.vlist=(estado.vlist||[]).filter(x=>x.id!==A.id);ir('p-viajes');pintarViajes();cargarViajes()}else irPendientes();
+  });
 }
 
 // ---- Mis viajes ----
