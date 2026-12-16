@@ -581,7 +581,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.9.2 · Detalle del viaje';
+const VERSION = 'v3.9.3 · Descargar guías';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1321,6 +1321,7 @@ function pintarVdet(r){
   h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Documentos</p>'+
     '<div class="doc-f"><span>Guía de carga</span>'+ver(v.guiaCarga,'Guía de carga')+'</div>'+
     '<div class="doc-f"><span>Guía firmada</span>'+ver(v.guiaFirmada,'Guía firmada')+'</div>'+
+    (v.guiaCarga.length||v.guiaFirmada.length?'<div style="display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid #F3F4F6"><button class="btn" style="height:50px;font-size:16px" onclick="pdfViaje(\''+v.id+'\',false)">📄 Descargar guías de este viaje</button><button class="btn-borde claro" style="height:46px" onclick="pdfViaje(\''+v.id+'\',true,\''+(v.recorrido+' · '+v.empresa+' · '+v.fecha).replace(/'/g,'')+'\')">Compartir por WhatsApp</button></div>':'')+
     (v.comprobantes.length?v.comprobantes.map((c,i)=>'<div class="doc-f"><span>Comprobante '+(i+1)+' · '+c.fecha+'</span><button class="enlace" style="color:var(--verde);padding:0;font-size:13px;font-weight:700" onclick=\'verPaginas('+JSON.stringify([c.factura,c.tablero].filter(Boolean))+',"Factura y tablero","'+c.fecha+'")\'>✓ Factura y tablero · Ver</button></div>').join(''):'<div class="doc-f"><span>Comprobantes de combustible</span><b style="color:#B91C1C;font-size:13px">Falta</b></div>')+'</div>');
   h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Dinero del viaje</p>'+
     (d.tarifa?fl('Tarifa '+v.empresa+' · '+v.producto,dinero(d.tarifa))+fl('− Gestión '+Math.round(v.gestionPct*100)+' %','−'+dinero(d.gestion)):'<span class="gris-txt" style="padding:4px 0">Tarifa sin cargar en Ajustes.</span>')+
@@ -1332,12 +1333,25 @@ function pintarVdet(r){
   $('vd-cont').innerHTML=h.join('');
   estado.anular={id:v.id,txt:v.recorrido+' · '+v.empresa+' · '+cap(v.producto)+' · '+v.fecha+' · '+nombreCorto(v.chofer),trs:v.transferencias.map(t=>dinero(t.monto)+' '+(t.tipo==='VIATICOS'?'viáticos':'combustible'))};
 }
+function nombreArchivo(x){return String(x||'foto').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80)}
 async function verPaginas(ids,titulo,sub){
   abrirVisor(titulo,sub,'');$('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';M.innerHTML='';
+  const base=nombreArchivo(titulo+'_'+(sub||''));
   for(let i=0;i<ids.length;i++){
     const r=await api('foto',{token:estado.sesion.token,fileId:ids[i]});if(!$('visor').classList.contains('activa'))return;
-    M.insertAdjacentHTML('beforeend','<span style="color:#D1D5DB;font-size:13px">Página '+(i+1)+' de '+ids.length+'</span>'+(r.ok?'<img src="'+r.imagen+'">':'<span style="color:#FCA5A5">'+r.error+'</span>'));
+    M.insertAdjacentHTML('beforeend','<div class="fila" style="color:#D1D5DB;font-size:13px"><span>Página '+(i+1)+' de '+ids.length+'</span>'+(r.ok?'<a href="'+r.imagen+'" download="'+base+'_p'+(i+1)+'.jpg" style="color:#E8CF85;font-weight:700;font-size:14px;text-decoration:none;padding:6px 0">⬇ Descargar foto</a>':'')+'</div>'+(r.ok?'<img src="'+r.imagen+'">':'<span style="color:#FCA5A5">'+r.error+'</span>'));
   }
+}
+async function pdfViaje(id,compartir,etq){
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:sans-serif;padding:24px;font-size:18px">Preparando guías del viaje…</p>')}catch(x){}
+  $('cargando').textContent='Preparando guías… (puede tardar un minuto)';
+  const res=await api('pdfGuias',{token:estado.sesion.token,viajeId:id},1);
+  $('cargando').textContent='Enviando…';
+  if(sesionVencida(res)){if(w)w.close();return}
+  if(!res.ok){if(w)w.close();mostrarError('vd-err',res.error);window.scrollTo(0,0);return}
+  const url=compartir?'https://wa.me/?text='+encodeURIComponent('Guías '+etq+' ('+res.paginas+' página'+(res.paginas>1?'s':'')+'):\n'+res.url):res.url;
+  if(w)w.location.href=url;else location.href=url;
 }
 
 // =====================================================================
