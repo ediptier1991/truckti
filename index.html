@@ -150,7 +150,16 @@
   .btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .btn-cap{height:48px;border-radius:12px;border:2px dashed #D4AF37;background:var(--oro-claro);color:var(--oro-txt);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
   .btn-cap.lista{border-style:solid;border-color:#86EFAC;background:#F0FDF4;color:var(--verde)}
+  .cap-slot{flex:1;min-height:104px;border-radius:12px;border:2px dashed #D4AF37;background:var(--oro-claro);color:var(--oro-txt);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px;text-align:center;cursor:pointer}
+  .cap-slot.lista{border-style:solid;border-color:#86EFAC;background:#F0FDF4;color:var(--verde)}
+  .cap-slot img{width:100%;height:64px;object-fit:cover;border-radius:8px}
+  .cap-acc{font-size:12px;font-weight:600}.cap-acc a{text-decoration:underline;color:var(--verde)}
+  .x-del{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;background:#1F2937;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:3;cursor:pointer;line-height:1}
+  .cap-slot{position:relative}
   .mini-foto{width:100%;max-height:160px;object-fit:contain;border-radius:10px;background:#F3F4F6;display:none}
+  .fila-tr.anulada{border:2px dashed #D1D5DB;background:#F9FAFB;color:#9CA3AF}
+  .chip-anulada{background:#E5E7EB;color:#4B5563;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px}
+  .btn-anular-tr{font-weight:700;font-size:13px;color:#B91C1C;border:1.5px solid #FCA5A5;background:#FEF2F2;border-radius:8px;padding:6px 9px;flex:none}
   .fila-tr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#F0FDF4;border:1.5px solid #BBF7D0;color:var(--verde);width:100%;text-align:left;font-size:14px}
   .visor{position:fixed;inset:0;background:#111214;z-index:97;display:none;flex-direction:column}
   .visor.activa{display:flex}
@@ -200,6 +209,13 @@
   .nav-sem{display:flex;align-items:center;justify-content:space-between}
   .nav-sem button{width:44px;height:44px;border:none;border-radius:12px;background:var(--gris2);color:#fff;font-size:20px}
   .ok-msg{background:var(--verde-bg);color:var(--verde);border-radius:12px;padding:12px;font-weight:600;font-size:14px;display:none}
+  .monto.ok{border-color:#86EFAC;background:#F0FDF4}.monto.ok input{color:var(--verde);font-weight:700}
+  .monto.ok::after{content:'✓';color:var(--verde);font-weight:800}
+  .monto.na{border-color:#E5E7EB;background:#F3F4F6}.monto.na input{color:#9CA3AF}
+  .vt-h{display:block;font-size:11px;font-weight:600;color:var(--oro-txt);margin-top:3px;min-height:0}
+  .btn-ok{min-height:60px;border:2px solid #86EFAC;border-radius:14px;background:#F0FDF4;color:var(--verde);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;padding:8px 10px;text-align:center}
+  .btn-ok small{font-size:12px;font-weight:500;color:#166534}
+  .btn-oro-borde{height:50px;border:2px solid #D4AF37;border-radius:14px;background:#fff;color:var(--oro-txt);font-size:15px;font-weight:700;width:100%}
   .btn-comb{min-height:64px;border:none;border-radius:14px;background:var(--oro);color:#1F1F1F;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 </style>
 </head>
@@ -372,6 +388,8 @@
     <div class="tarjeta">
       <div class="fila"><p class="tit">3. Comprobantes</p><span class="chip" id="cp-chip"></span></div>
       <span class="gris-txt" id="cp-texto">Cada vez que cargues combustible, sube estas dos fotos. También si te transfirieron por llamada.</span>
+      <div id="cp-enviado" style="display:none;flex-direction:column;gap:10px"></div>
+      <div id="cp-form" style="display:flex;flex-direction:column;gap:12px">
       <div class="fotos2">
         <button class="foto" id="btn-fac" onclick="elegirFuente('Foto factura gasolinera',m=>pedirComp('fac',m))"><span>Foto factura gasolinera</span></button>
         <button class="foto" id="btn-tab" onclick="elegirFuente('Foto tablero del kilometraje',m=>pedirComp('tab',m))"><span>Foto tablero del kilometraje</span></button>
@@ -380,6 +398,7 @@
       <input type="file" id="in-comp-g" accept="image/*,application/pdf" hidden>
       <span class="gris-txt" id="cp-cuenta"></span>
       <button class="btn" onclick="subirComprobante()">Enviar comprobante</button>
+      </div>
     </div>
     <!-- Entrega -->
     <div class="tarjeta">
@@ -530,6 +549,13 @@
   </div>
 </section>
 
+<div class="modal-fondo" id="modal-borrar"><div class="modal">
+  <b style="font-size:18px">¿Eliminar esta foto?</b>
+  <span class="gris-txt" style="font-size:14px">Podrás tomar una nueva enseguida.</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button class="btn-borde claro" style="height:48px;border-color:#D1D5DB;color:var(--gris)" onclick="$('modal-borrar').style.display='none'">Cancelar</button>
+    <button class="btn" style="height:48px;background:#B91C1C;color:#fff" id="borrar-ok">Sí, eliminar</button>
+  </div></div></div>
 <div class="modal-fondo" id="modal-conf"><div class="modal">
   <b style="font-size:18px">¿Confirmas estos cambios?</b>
   <div id="conf-lista" style="max-height:45vh;overflow:auto"></div>
@@ -600,7 +626,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.9.6 · Cambiar destino';
+const VERSION = 'v4.2 · Combustible completo';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -727,7 +753,7 @@ document.getElementById('in-licencia').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   licenciaFoto=await comprimir(f);
   const b=document.getElementById('btn-licencia');b.classList.add('lista');
-  b.querySelectorAll('img').forEach(i=>i.remove());const img=document.createElement('img');img.src=licenciaFoto;b.appendChild(img);
+  b.querySelectorAll('img,.x-del').forEach(i=>i.remove());const img=document.createElement('img');img.src=licenciaFoto;b.appendChild(img);b.insertAdjacentHTML('beforeend',XDEL('lic',''));e.target.value='';
 });
 
 async function crearPin(){
@@ -840,7 +866,7 @@ function pintarPaginas(clave){
   const c=CONF_PG[clave],L=paginas[clave],el=$(c.cont);
   const tit=clave==='carga2'?'Foto · agregar guía de carga':'Foto de la guía · página 1';
   if(!L.length){el.innerHTML='<button class="foto" onclick="'+menuPag(clave,0,tit)+'" style="height:'+(clave==='carga2'?'80px':'110px')+'">'+CAMARA+'<span>'+tit+'</span></button>'+(clave==='carga'?'':'<span class="gris-txt" style="font-size:12px;display:block;margin-top:6px">Si la guía tiene varias páginas, agrégalas una por una (hasta 3).</span>');return}
-  el.innerHTML='<div class="paginas">'+L.map((o,i)=>'<button class="pagina" onclick="'+menuPag(clave,i,'Cambiar la página '+(i+1))+'">'+(o.pdf?'<span class="pdf">PDF</span>':'<img src="'+o.data+'" alt="Página '+(i+1)+'">')+'<span class="num">'+(i+1)+'</span><span class="rep">Cambiar</span></button>').join('')+
+  el.innerHTML='<div class="paginas">'+L.map((o,i)=>'<button class="pagina" onclick="'+menuPag(clave,i,'Cambiar la página '+(i+1))+'">'+(o.pdf?'<span class="pdf">PDF</span>':'<img src="'+o.data+'" alt="Página '+(i+1)+'">')+'<span class="num">'+(i+1)+'</span>'+XDEL('pag',clave,i)+'<span class="rep">Cambiar</span></button>').join('')+
     (L.length<3?'<button class="pagina agregar" onclick="'+menuPag(clave,L.length,'Foto de la guía · página '+(L.length+1))+'">'+CAMARA+'+ Agregar<br>página '+(L.length+1)+'</button>':'')+'</div>'+
     (c.envio?'<button class="btn" style="margin-top:10px" onclick="enviarPaginas(\''+clave+'\')">Enviar '+c.txt+' · '+L.length+' página'+(L.length>1?'s':'')+'</button>':'<span style="display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--verde)">✓ '+L.length+' página'+(L.length>1?'s':'')+' lista'+(L.length>1?'s':'')+'</span>');
 }
@@ -883,33 +909,61 @@ function pintarViaje(r){
       (dif>0?'<div class="alerta-r">Enviado de más: '+dinero(dif)+'<br><span style="font-weight:500;font-size:13px">Este valor queda a favor del administrador.</span></div>':'')+
       tv.map(t=>filaTr(t,'Viáticos')).join('');
   }
-  else if(v.viaticosEstado==='PEDIDO'){chip('vt-chip','PENDIENTE',false);$('vt-transf').textContent='Pedido enviado. Esperando la transferencia.'}
+  else if(v.viaticosEstado==='PEDIDO'){chip('vt-chip','PENDIENTE',false);$('vt-transf').textContent=''}
   else{chip('vt-chip','OPCIONAL',null);$('vt-transf').textContent='Pídelos solo si los necesitas en este viaje.'}
-  $('vt-btn').textContent=v.viaticosEstado?'Actualizar viáticos':'Pedir viáticos';
   const yaTr=tv.length>0;$('vt-btn').style.display=yaTr?'none':'';['vt-peajes','vt-comida','vt-estib'].forEach(x=>$(x).readOnly=yaTr);
+  estado.vtEnv=v.viaticosEstado?{'vt-peajes':Number(v.peajes)||0,'vt-comida':Number(v.comida)||0,'vt-estib':Number(v.estibadores)||0,fecha:v.viaticosFecha||''}:null;
+  estadoViaticos();
   // Combustible
   const comb=v.transferencias.filter(t=>t.tipo==='COMBUSTIBLE');
   if(comb.length)chip('cb-chip','LISTO',true);else if(v.combustibleAviso)chip('cb-chip','PENDIENTE',false);else chip('cb-chip','OPCIONAL',null);
-  $('cb-aviso').style.display=v.combustibleAviso?'block':'none';$('cb-aviso').textContent='✓ Aviso enviado '+v.combustibleAviso;
+  $('cb-aviso').style.display='none';
+  const cbb=$('cb-btn');
+  if(v.combustibleAviso){cbb.className='btn-ok';cbb.innerHTML='<span>⛽ ✓ Aviso enviado · '+v.combustibleAviso+'</span><small>Toca para volver a avisar</small>'}
+  else{cbb.className='btn-comb';cbb.innerHTML=ICONO_COMB+'Avisar que necesito combustible'}
   $('cb-com').value=v.combustibleComentario||'';
   $('cb-transf').textContent=dinero(v.combustibleTransferido);$('cb-transf').style.color=Number(v.combustibleTransferido)>0?'var(--verde)':'#B91C1C';
   $('cb-detalle').textContent=comb.length?'':'Todavía no hay transferencia.';
   $('cb-trans').innerHTML=comb.map((t,i)=>filaTr(t,'Envío '+(i+1))).join('');
   // Comprobantes
   if(comb.length)chip('cp-chip',v.comprobantes?'LISTO':'FALTA',v.comprobantes>0);else if(v.comprobantes)chip('cp-chip','ENVIADO',true);else chip('cp-chip','NO APLICA',null);
-  $('cp-cuenta').textContent=v.comprobantes?('Comprobantes enviados: '+v.comprobantes):'';
+  $('cp-cuenta').textContent='';
+  const ce=$('cp-enviado'),abierto=estado.fac||estado.tab||estado.cpOtro===v.id;
+  if(v.comprobantes){
+    ce.style.display='flex';
+    ce.innerHTML='<div class="btn-ok" style="cursor:default"><span>✓ Comprobante'+(v.comprobantes>1?'s':'')+' enviado'+(v.comprobantes>1?'s':'')+' ('+v.comprobantes+')</span><small>Factura gasolinera y tablero'+(v.ultimoComprobante?' · '+v.ultimoComprobante:'')+'</small></div>'+
+      (abierto?'':'<button class="btn-oro-borde" onclick="estado.cpOtro=estado.viaje.id;$(\'cp-form\').style.display=\'flex\';this.remove()">+ Enviar otro comprobante</button>');
+    $('cp-form').style.display=abierto?'flex':'none';
+  }else{ce.style.display='none';ce.innerHTML='';$('cp-form').style.display='flex'}
   // Entrega
   chip('en-chip',(v.guiaFirmada||v.guiaCarga)?'LISTO':'FALTA',v.guiaFirmada||v.guiaCarga);
   const np=v.guiaFirmadaPaginas||(v.guiaFirmada?1:0);
   if(v.guiaFirmada)$('pg-firmada').innerHTML='<div style="height:80px;border-radius:14px;border:2px solid #BBF7D0;background:#F0FDF4;color:var(--verde);display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700">✓ Guía firmada enviada · '+np+' página'+(np>1?'s':'')+'</div>';
   else pintarPaginas('firmada');
   $('pg-carga2').style.display=v.guiaCarga?'none':'block';if(!v.guiaCarga)pintarPaginas('carga2');
-  if(prev){$('vt-peajes').value=prev.p;$('vt-comida').value=prev.c;$('vt-estib').value=prev.e;$('cb-com').value=prev.k;sumar()}
+  if(prev){$('vt-peajes').value=prev.p;$('vt-comida').value=prev.c;$('vt-estib').value=prev.e;$('cb-com').value=prev.k;sumar();estadoViaticos()}
 }
 function sumar(){const n=x=>Number(String($(x).value||0).replace(',','.'))||0;$('vt-total').textContent=dinero(n('vt-peajes')+n('vt-comida')+n('vt-estib'))}
-['vt-peajes','vt-comida','vt-estib'].forEach(x=>$(x).addEventListener('input',()=>{estado.editado=true;sumar()}));
+const VT_IDS=['vt-peajes','vt-comida','vt-estib'];
+const ICONO_COMB=$('cb-btn').querySelector('svg').outerHTML;
+VT_IDS.forEach(x=>{if(!$(x+'-h')){const h=document.createElement('span');h.className='vt-h';h.id=x+'-h';$(x).parentElement.after(h)}});
+// Pinta cada casilla de viáticos: verde = ya enviada, gris = $0, dorada = cambio sin enviar
+function estadoViaticos(){
+  const E=estado.vtEnv,n=x=>Number(String($(x).value||0).replace(',','.'))||0;let cambios=0;
+  VT_IDS.forEach(x=>{const m=$(x).parentElement,h=$(x+'-h');m.classList.remove('ok','na');h.textContent='';
+    if(!E)return;
+    if(n(x)!==E[x]){cambios++;h.textContent='antes '+dinero(E[x])+' · sin enviar';return}
+    m.classList.add(E[x]>0?'ok':'na');
+  });
+  const b=$('vt-btn'),tot=n('vt-peajes')+n('vt-comida')+n('vt-estib');
+  if(!E){b.className='btn';b.textContent='Pedir viáticos';return}
+  if(cambios){b.className='btn';b.textContent='Actualizar viáticos · '+dinero(tot)}
+  else{b.className='btn-ok';b.innerHTML='<span>✓ Viáticos pedidos · '+dinero(tot)+'</span><small>'+(E.fecha?'Enviado '+E.fecha+' · ':'')+'Esperando la transferencia</small>'}
+}
+VT_IDS.forEach(x=>$(x).addEventListener('input',()=>{estado.editado=true;sumar();estadoViaticos()}));
 $('cb-com').addEventListener('input',()=>{estado.editado=true});
 async function pedirViaticos(){
+  if($('vt-btn').classList.contains('btn-ok'))return toast('Ya enviaste estos viáticos. Cambia un valor si necesitas actualizarlos.');
   const r=await api('pedirViaticos',{pin:estado.sesion.pin,id:estado.viaje.id,peajes:$('vt-peajes').value,comida:$('vt-comida').value,estibadores:$('vt-estib').value});
   if(!r.ok)return mostrarError('err-viaje',r.error);
   aviso('vj-ok','Viáticos enviados al administrador.');abrirViaje(estado.viaje.id);
@@ -927,11 +981,25 @@ function pedirComp(cual,modo){compObj=cual;const i=$(modo==='archivo'?'in-comp-g
   estado[compObj]=o;pintarComp(compObj);
 }));
 function pintarComp(cual){
-  const o=estado[cual],b=$('btn-'+cual);b.querySelectorAll('img,.pdf-ok').forEach(x=>x.remove());
+  const o=estado[cual],b=$('btn-'+cual);b.querySelectorAll('img,.pdf-ok,.x-del').forEach(x=>x.remove());
   if(!o){b.classList.remove('lista');return}
   b.classList.add('lista');
   if(o.pdf)b.insertAdjacentHTML('beforeend','<span class="pdf-ok" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#F0FDF4;color:var(--verde);font-weight:800;border-radius:12px">✓ PDF</span>');
   else{const i=document.createElement('img');i.src=o.data;b.appendChild(i)}
+  b.insertAdjacentHTML('beforeend',XDEL('comp',cual));
+}
+// ---- Botón ✕ para eliminar una foto antes de enviarla ----
+const XDEL=(tipo,a,b)=>'<span class="x-del" role="button" aria-label="Eliminar foto" onclick="pedirBorrar(event,\''+tipo+'\',\''+a+'\',\''+(b===undefined?'':b)+'\')">✕</span>';
+function pedirBorrar(ev,tipo,a,b){
+  ev.stopPropagation();ev.preventDefault();
+  $('borrar-ok').onclick=()=>{$('modal-borrar').style.display='none';borrarFoto(tipo,a,b)};
+  $('modal-borrar').style.display='flex';
+}
+function borrarFoto(tipo,a,b){
+  if(tipo==='cap')quitarCaptura(a,Number(b));
+  else if(tipo==='pag'){paginas[a].splice(Number(b),1);pintarPaginas(a)}
+  else if(tipo==='comp'){estado[a]='';pintarComp(a)}
+  else if(tipo==='lic'){licenciaFoto='';const bt=$('btn-licencia');bt.classList.remove('lista');bt.querySelectorAll('img,.x-del').forEach(x=>x.remove())}
 }
 // Menú: tomar foto o subir archivo
 let fuenteCb=null;
@@ -942,7 +1010,7 @@ async function subirComprobante(){
   if(!estado.fac||!estado.tab)return mostrarError('err-viaje','Sube las dos: foto factura gasolinera y foto tablero del kilometraje.');
   const r=await api('subirComprobante',{pin:estado.sesion.pin,id:estado.viaje.id,facturaFoto:estado.fac,tableroFoto:estado.tab});
   if(!r.ok)return mostrarError('err-viaje',r.error);
-  estado.fac='';estado.tab='';pintarComp('fac');pintarComp('tab');aviso('vj-ok','Comprobante enviado.');try{localStorage.removeItem('truckti_c_viaje_'+estado.viaje.id)}catch(e){}abrirViaje(estado.viaje.id);
+  estado.fac='';estado.tab='';estado.cpOtro=null;pintarComp('fac');pintarComp('tab');aviso('vj-ok','Comprobante enviado.');try{localStorage.removeItem('truckti_c_viaje_'+estado.viaje.id)}catch(e){}abrirViaje(estado.viaje.id);
 }
 async function subirGuiaViaje(input,tipo){
   const f=input.files[0];if(!f)return;const foto=await comprimir(f);
@@ -953,7 +1021,28 @@ async function subirGuiaViaje(input,tipo){
 
 
 // ---- Comprobantes de transferencias (chofer y administrador) ----
-function filaTr(t,etq){return '<button class="fila-tr" onclick="verComprobante(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span style="flex:1;display:flex;flex-direction:column"><b>'+etq+' · '+dinero(t.monto)+'</b><span style="font-size:12px;color:#4B5563">'+t.fecha+'</span></span><span style="font-weight:600;font-size:13px">Ver</span></button>'}
+function filaTr(t,etq){return '<button class="fila-tr" onclick="verComprobante(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span style="flex:1;display:flex;flex-direction:column"><b>'+etq+' · '+dinero(t.monto)+'</b><span style="font-size:12px;color:#4B5563">'+t.fecha+(t.capturas>1?' · '+t.capturas+' capturas':'')+'</span></span><span style="font-weight:600;font-size:13px">Ver</span></button>'}
+// Fila de transferencia para el administrador: Ver + Anular
+function filaTrDueno(t,etq,viajeTxt,pref){
+  return '<div class="fila-tr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'+
+    '<span style="flex:1;display:flex;flex-direction:column;min-width:0"><b>'+etq+' · '+dinero(t.monto)+'</b><span style="font-size:12px;color:#4B5563">'+t.fecha+(t.capturas>1?' · '+t.capturas+' capturas':'')+'</span></span>'+
+    '<button class="enlace" style="color:var(--verde);font-weight:600;font-size:14px;padding:6px 4px" onclick="verComprobante(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\')">Ver</button>'+
+    '<button class="btn-anular-tr" onclick="pedirAnularTr(\''+t.id+'\',\''+etq+' · '+dinero(t.monto)+'\',\''+t.fecha+'\',\''+esc(viajeTxt).replace(/'/g,'')+'\',\''+pref+'\')">Anular</button></div>';
+}
+function filaTrAnulada(t){
+  return '<div class="fila-tr anulada"><span style="flex:1;display:flex;flex-direction:column"><b style="text-decoration:line-through">'+(t.tipo==='VIATICOS'?'Viáticos':'Combustible')+' · '+dinero(t.monto)+'</b><span style="font-size:12px">'+t.fecha+(t.anulada?' · anulada el '+t.anulada:'')+' · no cuenta</span></span><span class="chip-anulada">ANULADA</span></div>';
+}
+function pedirAnularTr(id,etq,fecha,viajeTxt,pref){
+  setTimeout(()=>{$('conf-ok').textContent='Sí, anular';$('conf-ok').style.cssText='height:48px;background:#B91C1C;color:#fff'},0);
+  confirmar(['<b style="color:#B91C1C">¿Anular esta transferencia?</b>','<b>'+etq+'</b><br>'+fecha+(viajeTxt?' · '+viajeTxt:''),'<span class="gris-txt">Úsalo solo si la registraste por error (duplicada o monto equivocado). No se borra: queda en tu hoja como ANULADA y en el historial. El chofer deja de verla.</span>'],async()=>{
+    const r=await api('anularTransferencia',{token:estado.sesion.token,id});
+    if(sesionVencida(r))return;
+    if(!r.ok){mostrarError(pref+'-err',r.error);window.scrollTo(0,0);return}
+    try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0&&k!=='truckti_c_cotizar').forEach(k=>localStorage.removeItem(k))}catch(e){}
+    toast('Transferencia anulada');
+    if(pref==='vd'&&estado.anular)abrirViajeDueno(estado.anular.id);else refrescarPendientes();
+  });
+}
 function visorMensaje(txt,reintentar){
   $('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';
   M.innerHTML='<div style="margin:auto;text-align:center;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;padding:24px"><span style="font-size:40px">📷</span><b style="font-size:17px">'+txt+'</b>'+(reintentar?'<button class="btn" style="width:auto;padding:0 24px;height:48px" id="visor-re">Reintentar</button>':'')+'</div>';
@@ -969,7 +1058,11 @@ async function verComprobante(trId,titulo,sub){
   const datos=estado.sesion&&estado.sesion.rol==='dueno'?{token:estado.sesion.token,transferenciaId:trId}:{pin:estado.sesion.pin,transferenciaId:trId};
   abrirVisor(titulo,sub,'');visorCargando();const r=await api('foto',datos);
   if(!$('visor').classList.contains('activa'))return;
-  if(!r.ok){visorMensaje(r.error||'No se pudo cargar la foto.',()=>verComprobante(trId,titulo,sub));return}visorImagen(r.imagen);
+  if(!r.ok){visorMensaje(r.error||'No se pudo cargar la foto.',()=>verComprobante(trId,titulo,sub));return}
+  const L=r.imagenes||[r.imagen];
+  if(L.length<2){visorImagen(r.imagen,'transferencia');return}
+  $('visor-img').style.display='none';const M=$('visor-multi');M.style.display='flex';
+  M.innerHTML=L.map((src,i)=>'<div class="fila" style="color:#D1D5DB;font-size:13px"><span>Captura '+(i+1)+' de '+L.length+'</span>'+(/^data:application\/pdf/.test(src)?'':'<a href="'+src+'" download="transferencia_'+(i+1)+'.jpg" style="color:#E8CF85;font-weight:700;font-size:14px;text-decoration:none;padding:6px 0">⬇ Descargar</a>')+'</div>'+(/^data:application\/pdf/.test(src)?htmlPdf(src,'transferencia_'+(i+1)):'<img src="'+src+'">')).join('');
 }
 async function verFotoDrive(fileId,titulo,sub){
   abrirVisor(titulo,sub,'');visorCargando();const r=await api('foto',{token:estado.sesion.token,fileId});
@@ -992,16 +1085,38 @@ async function irPendientes(){
   if(!r.ok)mostrarError('pd-err',r.error);
 }
 function promTxt(x){return x===null?'—':dinero(x)}
+// Capturas de transferencia: hasta 2 por envío (cuando pagas en dos transferencias)
 function bloqueCaptura(k){
-  return '<img class="mini-foto" id="cap-img-'+k+'"><div class="btns2"><button class="btn-cap" id="cap-sub-'+k+'" onclick="$(\'cap-in-g-'+k+'\').click()">Subir captura</button><button class="btn-cap" id="cap-cam-'+k+'" onclick="$(\'cap-in-c-'+k+'\').click()">Tomar foto</button></div>'+
-  '<input type="file" id="cap-in-g-'+k+'" accept="image/*" hidden onchange="tomarCaptura(\''+k+'\',this,\'sub\')"><input type="file" id="cap-in-c-'+k+'" accept="image/*" capture="environment" hidden onchange="tomarCaptura(\''+k+'\',this,\'cam\')">';
+  const slot=i=>'<div class="cap-slot" id="cap-s-'+k+'-'+i+'" onclick="elegirCaptura(\''+k+'\','+i+')"><span style="font-size:24px">＋</span><b>Captura '+(i+1)+'</b><span style="font-weight:400;font-size:11px">'+(i?'opcional':'obligatoria')+'</span></div>';
+  return '<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.5px">CAPTURAS DE LA TRANSFERENCIA (HASTA 2)</span><div class="btns2">'+slot(0)+slot(1)+'</div>'+
+  '<input type="file" id="cap-in-g-'+k+'" accept="image/*,application/pdf" multiple hidden onchange="tomarCapturas(\''+k+'\',this)"><input type="file" id="cap-in-c-'+k+'" accept="image/*" capture="environment" hidden onchange="tomarCapturas(\''+k+'\',this)">'+
+  '<span class="gris-txt" style="font-size:12px;margin-top:-4px">Si pagaste en dos transferencias, sube las dos. En la galería puedes marcar las dos de una vez.</span>';
 }
-async function tomarCaptura(k,inp,cual){
-  const f=inp.files[0];if(!f)return;capturas[k]=await comprimir(f);
-  const im=$('cap-img-'+k);im.src=capturas[k];im.style.display='block';
-  ['sub','cam'].forEach(x=>{const b=$('cap-'+x+'-'+k);b.classList.toggle('lista',x===cual);b.textContent=x===cual?'✓ '+(x==='sub'?'Captura lista':'Foto lista'):(x==='sub'?'Subir captura':'Tomar foto')});
+function pintarSlots(k){
+  const L=capturas[k]||[];
+  for(let i=0;i<2;i++){const el=$('cap-s-'+k+'-'+i);if(!el)continue;const d=L[i];
+    if(d){const pdf=/^data:application\/pdf/.test(d);
+      el.className='cap-slot lista';
+      el.innerHTML=(pdf?'<span style="font-size:30px">📄</span>':'<img src="'+d+'" onclick="event.stopPropagation();abrirVisor(\'Captura '+(i+1)+'\',\'\',\'\');visorImagen(capturas[\''+k+'\']['+i+'],\'captura\')">')+
+        '<b>✓ Captura '+(i+1)+'</b>'+XDEL('cap',k,i);
+      el.onclick=null;el.removeAttribute('onclick');
+    }else{el.className='cap-slot';el.innerHTML='<span style="font-size:24px">＋</span><b>Captura '+(i+1)+'</b><span style="font-weight:400;font-size:11px">'+(i?'opcional':'obligatoria')+'</span>';el.onclick=()=>elegirCaptura(k,i)}
+  }
 }
-const NOMBRE_PEND={PAGO:'PAGO POR ASIGNAR',COMBUSTIBLE:'COMBUSTIBLE',VIATICOS:'VIÁTICOS'};
+function elegirCaptura(k,i){
+  elegirFuente('Captura '+(i+1)+' de la transferencia',m=>{estado.capSlot={k,i};$((m==='camara'?'cap-in-c-':'cap-in-g-')+k).click()});
+}
+function quitarCaptura(k,i){const L=capturas[k]||[];L.splice(i,1);capturas[k]=L;pintarSlots(k)}
+async function tomarCapturas(k,inp){
+  const fs=[...inp.files];inp.value='';if(!fs.length)return;
+  const L=(capturas[k]||[]).slice(0,2);let i=estado.capSlot&&estado.capSlot.k===k?estado.capSlot.i:0;
+  try{
+    for(const f of fs){if(i>1)break;const r=await leerArchivo(f,'archivo');L[i]=r.data;i++;}
+    if(fs.length>2)toast('Solo se guardan 2 capturas por envío');
+  }catch(e){toast(e.message||'No se pudo leer el archivo');}
+  capturas[k]=L.filter(Boolean).slice(0,2);pintarSlots(k);
+}
+const NOMBRE_PEND={PAGO:'PAGO POR ASIGNAR',TARIFA:'TARIFA POR REVISAR',COMBUSTIBLE:'COMBUSTIBLE',VIATICOS:'VIÁTICOS'};
 function pintarPendientes(r){
   estado.pend=r;
   const L=$('pd-lista'),vs=r.viajes||[];
@@ -1046,19 +1161,21 @@ function pintarDetalle(){
     const ges=Math.round(v.tarifa*v.gestion*100)/100,gan=Math.round((v.tarifa-ges-pago-viat-comb)*100)/100;
     const fl=(a,b,st)=>'<div class="fila" style="font-size:14px;'+(st||'')+'"><span>'+a+'</span><span>'+b+'</span></div>';
     h.push('<div style="background:var(--oro-claro);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px">'+
-      fl('Tarifa '+v.empresa+' · '+v.producto,dinero(v.tarifa),'font-weight:700')+fl('− Gestión '+Math.round(v.gestion*100)+' %','−'+dinero(ges))+
+      fl('Tarifa '+v.empresa+' · '+v.producto,dinero(v.tarifa),'font-weight:700')+(v.tarifaTexto?'<span style="font-size:12px;color:#6B7280;margin-top:-4px">Mayor de las entregas: '+esc(v.tarifaTexto)+'</span>':'')+fl('− Gestión '+Math.round(v.gestion*100)+' %','−'+dinero(ges))+
       fl('− Pago al chofer'+(asignada?'':' (sugerido)'),'−'+dinero(pago))+fl('− Viáticos'+(vt.transferido?'':' (pedido)'),'−'+dinero(viat))+
       fl('− Combustible'+(cb.total?'':(refC?' (referencia)':' (sin dato)')),'−'+dinero(comb))+
       '<div style="border-top:1px solid #E0C88A;margin-top:4px;padding-top:6px">'+fl('Ganancia estimada',dinero(gan),'font-weight:700;color:'+(gan>=0?'var(--verde)':'#B91C1C'))+'</div></div>');
-  }else h.push('<div style="background:#F3F4F6;border-radius:12px;padding:12px;font-size:14px;color:#4B5563">Tarifa de '+v.empresa+' · '+v.producto+' a '+v.recorrido+' sin cargar todavía. La ganancia estimada sale cuando cargues las tarifas en Ajustes.</div>');
+  }else h.push(alertaTarifa(v.empresa,v.producto,v.recorrido,v.tarifaTexto));
   // Combustible
   if(cb.aviso){
     const k='cb_'+v.id,okC=refC&&cb.total>=refC;
     h.push('<div class="sep fila"><p class="tit" style="font-size:18px">Combustible</p>'+(cb.pendiente?'<span class="chip rojo">'+(cb.total>0?'PARCIAL':'PENDIENTE')+'</span>':'<span class="chip verde">LISTO</span>')+'</div>'+
       '<span class="gris-txt">Aviso: '+cb.aviso+' · Referencia: <b style="color:var(--gris)">'+(refC?dinero(cb.refIda)+' ida + '+dinero(cb.refRegreso)+' regreso':'sin referencia todavía')+'</b></span>'+
       (cb.comentario?'<span style="font-size:14px;background:#F3F4F6;border-radius:10px;padding:8px 10px">💬 '+cb.comentario+'</span>':'')+
-      cb.transferencias.map((t,i)=>filaTr(t,'Envío '+(i+1))).join('')+
+      cb.transferencias.map((t,i)=>filaTrDueno(t,'Envío '+(i+1),v.recorrido+' · '+v.empresa,'dv')).join('')+
       '<div class="fila"><b style="font-size:15px">Combustible</b><b style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;color:'+(okC?'var(--verde)':'#B91C1C')+'">'+dinero(cb.total)+(refC?' <span style="font-size:14px;color:#6B7280">de '+dinero(refC)+'</span>':'')+'</b></div>'+
+      (cb.completo?'<div class="btn-ok" style="cursor:default"><span>✓ Completo con '+dinero(cb.total)+(refC?' (referencia '+dinero(refC)+')':'')+'</span><small>Marcado por ti el '+cb.completo+'</small></div>':'')+
+      (cb.pendiente&&cb.total>0?'<button class="btn-ok" style="background:#fff;border-color:var(--verde)" onclick="completarComb(\''+v.id+'\','+cb.total+','+refC+')"><span>✓ Combustible completo con '+dinero(cb.total)+'</span><small style="color:#4B5563">Con esto alcanzó · no enviar más</small></button><span class="gris-txt" style="text-align:center;font-size:12px">— o si falta enviar más —</span>':'')+
       (cb.pendiente?'<div class="monto" style="width:100%;height:50px"><span>$</span><input id="m-'+k+'" inputmode="decimal" placeholder="'+(refC?Math.max(0,cb.total?refC-cb.total:cb.refIda):'Monto')+'" style="font-size:18px"></div>'+
       bloqueCaptura(k)+'<button class="btn" onclick="enviarTransferencia(\''+v.id+'\',\'COMBUSTIBLE\',\''+k+'\')">Enviar transferencia</button><span class="gris-txt" style="font-size:13px">Puedes enviar todo junto o por partes (ida y regreso).</span>':''));
   }
@@ -1081,7 +1198,7 @@ function pintarDetalle(){
   estado.anular={id:v.id,txt:v.recorrido+' · '+v.empresa+' · '+cap(v.producto)+' · '+v.fecha+' · '+nombreCorto(v.chofer),trs:cb.transferencias.map(t=>dinero(t.monto)+' combustible').concat(vt.transferido?[dinero(vt.transferido)+' viáticos']:[])};
   Object.keys(prev).forEach(id=>{const i=$(id);if(i){i.value=prev[id];i.dataset.tocado=1;i.dispatchEvent(new Event('input'))}});
   C.querySelectorAll('input[id^="m-"]').forEach(i=>i.addEventListener('input',()=>i.dataset.tocado=1));
-  Object.keys(capturas).forEach(k=>{const im=$('cap-img-'+k);if(im){im.src=capturas[k];im.style.display='block'}});
+  C.querySelectorAll('.cap-slot').forEach(el=>{const k=el.id.replace(/^cap-s-/,'').replace(/-\d$/,'');pintarSlots(k)});
 }
 async function refrescarPendientes(){
   const r=await api('pendientesDueno',{token:estado.sesion.token});
@@ -1097,8 +1214,8 @@ async function enviarTransferencia(id,tipo,k){
   mostrarError('dv-err','');
   const monto=$('m-'+k).value;
   if(!(Number(String(monto).replace(',','.'))>0))return mostrarError('dv-err','Escribe el monto transferido.'),window.scrollTo(0,0);
-  if(!capturas[k])return mostrarError('dv-err','Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
-  const r=await api('transferir',{token:estado.sesion.token,id,tipo,monto,foto:capturas[k]});
+  if(!(capturas[k]||[]).length)return mostrarError('dv-err','Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
+  const r=await api('transferir',{token:estado.sesion.token,id,tipo,monto,fotos:capturas[k]});
   if(sesionVencida(r))return;
   if(!r.ok){mostrarError('dv-err',r.error);window.scrollTo(0,0);return}
   delete capturas[k];aviso('dv-ok','Transferencia registrada. El chofer ya la puede ver.');window.scrollTo(0,0);refrescarPendientes();
@@ -1334,7 +1451,7 @@ function pintarViajes(){
   $('vs-fac').textContent=dinero(vs.reduce((a,v)=>a+(v.tarifa||0),0));
   $('vs-gan').textContent=dinero(vs.reduce((a,v)=>a+(v.ganancia||0),0));
   const fila=v=>'<button class="vrow'+(v.estado==='COMPLETO'?' ok':'')+'" onclick="abrirViajeDueno(\''+v.id+'\')"><div class="fila" style="width:100%"><span style="font-family:\'Space Grotesk\',sans-serif;font-size:17px;font-weight:700">'+v.recorrido+'</span>'+(v.estado==='COMPLETO'?'<span class="chip verde">COMPLETO</span>':'<span class="chip rojo">REVISIÓN</span>')+'</div>'+
-    '<div class="fila" style="width:100%;font-size:13px"><b>'+v.empresa+' · '+v.producto+'</b><b style="color:'+(v.ganancia===null?'#9CA3AF':v.ganancia>=0?'var(--verde)':'#B91C1C')+'">'+(v.ganancia===null?'—':dinero(v.ganancia))+'</b></div>'+
+    '<div class="fila" style="width:100%;font-size:13px"><b>'+v.empresa+' · '+v.producto+'</b><b style="color:'+(v.tarifaPorRevisar?'#B91C1C':v.ganancia===null?'#9CA3AF':v.ganancia>=0?'var(--verde)':'#B91C1C')+'">'+(v.tarifaPorRevisar?'TARIFA POR REVISAR':v.ganancia===null?'—':dinero(v.ganancia))+'</b></div>'+
     '<span style="font-size:12px;color:#4B5563">'+nombreCorto(v.chofer)+' · '+v.fecha+(v.pago===null?' · <b style="color:#B91C1C">pago por asignar</b>':'')+'</span>'+
     (v.faltan.length?'<span style="font-size:12px;color:#B91C1C;font-weight:600">Le falta: '+v.faltan.join(' · ')+'</span>':'')+'</button>';
   const h=[];
@@ -1378,10 +1495,10 @@ function pintarVdet(r){
     (v.guiaCarga.length||v.guiaFirmada.length?'<div style="display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid #F3F4F6"><button class="btn" style="height:50px;font-size:16px" onclick="pdfViaje(\''+v.id+'\',false)">📄 Descargar guías de este viaje</button><button class="btn-borde claro" style="height:46px" onclick="pdfViaje(\''+v.id+'\',true,\''+(v.recorrido+' · '+v.empresa+' · '+v.fecha).replace(/'/g,'')+'\')">Compartir por WhatsApp</button></div>':'')+
     (v.comprobantes.length?v.comprobantes.map((c,i)=>'<div class="doc-f"><span>Comprobante '+(i+1)+' · '+c.fecha+'<br>'+marcasDe([c.factura,c.tablero].filter(Boolean))+'</span><button class="enlace" style="color:var(--verde);padding:0;font-size:13px;font-weight:700" onclick=\'verPaginas('+JSON.stringify([c.factura,c.tablero].filter(Boolean))+',"Factura y tablero","'+c.fecha+'")\'>✓ Factura y tablero · Ver</button></div>').join(''):'<div class="doc-f"><span>Comprobantes de combustible</span>'+(v.transferencias.some(t=>t.tipo==='COMBUSTIBLE')?'<b style="color:#B91C1C;font-size:13px">Falta</b>':'<span class="chip gris">NO APLICA</span>')+'</div>')+'</div>');
   h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Dinero del viaje</p>'+
-    (d.tarifa?fl('Tarifa '+v.empresa+' · '+v.producto,dinero(d.tarifa))+fl('− Gestión '+Math.round(v.gestionPct*100)+' %','−'+dinero(d.gestion)):'<span class="gris-txt" style="padding:4px 0">Tarifa sin cargar en Ajustes.</span>')+
+    (d.tarifa?fl('Tarifa '+v.empresa+' · '+v.producto,dinero(d.tarifa))+(d.tarifaTexto?'<span style="font-size:12px;color:#6B7280">Mayor de las entregas: '+esc(d.tarifaTexto)+'</span>':'')+fl('− Gestión '+Math.round(v.gestionPct*100)+' %','−'+dinero(d.gestion)):alertaTarifa(v.empresa,v.producto,v.recorrido,d.tarifaTexto))+
     fl('− Pago al chofer',d.pago===null?'<span style="color:#B91C1C">por asignar</span>':'−'+dinero(d.pago))+fl('− Viáticos transferidos','−'+dinero(d.viaticos))+fl('− Combustible transferido','−'+dinero(d.combustible))+
     (d.ganancia!==null?'<div style="border-top:1px solid #E5E7EB;margin-top:6px;padding-top:6px">'+fl('Ganancia',dinero(d.ganancia),'color:'+(d.ganancia>=0?'var(--verde)':'#B91C1C'))+'</div>':'')+'</div>');
-  h.push('<div class="tarjeta" style="gap:8px"><p class="tit" style="font-size:17px">Transferencias</p>'+(v.transferencias.length?v.transferencias.map(t=>filaTr(t,(t.tipo==='VIATICOS'?'Viáticos':'Combustible'))).join(''):'<span class="gris-txt">Sin transferencias todavía.</span>')+
+  h.push('<div class="tarjeta" style="gap:8px"><p class="tit" style="font-size:17px">Transferencias</p>'+(v.transferencias.length?v.transferencias.map(t=>filaTrDueno(t,(t.tipo==='VIATICOS'?'Viáticos':'Combustible'),v.recorrido+' · '+v.empresa,'vd')).join(''):'<span class="gris-txt">Sin transferencias todavía.</span>')+(v.anuladas||[]).map(filaTrAnulada).join('')+
     (v.viaticosPedidos?'<span class="gris-txt" style="font-size:12px">Viáticos pedidos por el chofer: '+dinero(v.viaticosPedidos)+'</span>':'')+'</div>');
   h.push(bloqueCombManual(v.id,'vd'));
   h.push(botonAnular(v.id));
@@ -1607,6 +1724,25 @@ function calcularCotizar(){
     '<span style="font-size:12px;color:#6B7280">Margen '+Math.round(gan/t.t*100)+' % de la tarifa'+(!vi||!cb?' · sin historial no se descuenta, la ganancia real será menor':'')+'</span></div>';
 }
 
+// ---- Tarifa por revisar (solo administrador) ----
+function alertaTarifa(emp,prod,rec,texto){
+  return '<div class="alerta-r" style="display:flex;flex-direction:column;gap:4px"><span>Tarifa '+emp+' · '+cap(prod)+': POR REVISAR</span>'+
+    '<span style="font-weight:500;font-size:13px">'+(texto?esc(texto):esc(rec)+' no está en tu tabla de tarifas')+'</span>'+
+    '<span style="font-weight:500;font-size:12px;color:#7F1D1D">Carga el precio en Ajustes > Tarifas, o usa “Cambiar destino” si la ciudad está mal escrita.</span></div>';
+}
+function tarifaLocal(emp,prod,ent){
+  const D=leerCache('cotizar');if(!D)return null;
+  const T=D.tarifas.filter(t=>t.e===emp&&t.p===prod),n=x=>sin(x).replace(/\s*\/\s*/g,'/');
+  const pr=r=>{const f=T.find(t=>n(t.r)===n(r));return f?f.t:0};
+  const partes=ent.map(n);
+  if(partes.length===1){const t=pr(partes[0]);return{t,rev:!t,txt:''}}
+  const clave=partes.slice().sort().join('/'),cb=T.find(t=>n(t.r).split('/').sort().join('/')===clave);
+  const det=partes.map(p=>({r:p,t:pr(p)})),faltan=det.some(x=>!x.t);
+  const txt=det.map(x=>x.r+(x.t?' '+dinero(x.t):' sin tarifa')).join(' · ')+(cb?' · ruta combinada '+(cb.t?dinero(cb.t):'sin precio'):'');
+  if(faltan&&!(cb&&cb.t))return{t:0,rev:true,txt};
+  return{t:Math.max(...det.map(x=>x.t),cb?cb.t:0),rev:false,txt};
+}
+
 // ---- Cambiar destino (solo administrador) ----
 function bloqueDestino(v,pref){
   estado.dest={id:v.id,empresa:v.empresa,producto:v.producto,actual:v.recorrido,pref};
@@ -1641,8 +1777,8 @@ function guardarDestino(){
   const E=estado.dest,ent=[...$('ds-entregas').querySelectorAll('input')].map(i=>i.value.trim().toUpperCase()).filter(Boolean);
   const err=E.pref+'-err';mostrarError(err,'');
   if(!ent.length)return mostrarError(err,'Escribe la ciudad de entrega.');
-  const nuevo=ent.join('/'),D=leerCache('cotizar'),t=D?D.tarifas.find(x=>x.e===E.empresa&&x.p===E.producto&&sin(x.r)===sin(nuevo)):null;
-  confirmar([E.actual+' → <b>'+nuevo+'</b>','Tarifa '+E.empresa+' · '+cap(E.producto)+': <b>'+(t&&t.t?dinero(t.t):'<span style="color:#B91C1C">sin tarifa</span>')+'</b>','<span class="gris-txt">Lo que escribió el chofer pasa al Detalle del viaje.</span>'],async()=>{
+  const nuevo=ent.join('/'),tl=tarifaLocal(E.empresa,E.producto,ent);
+  confirmar([E.actual+' → <b>'+nuevo+'</b>','Tarifa '+E.empresa+' · '+cap(E.producto)+': <b>'+(tl&&tl.t?dinero(tl.t):'<span style="color:#B91C1C">POR REVISAR</span>')+'</b>'+(tl&&tl.txt?'<br><span class="gris-txt" style="font-size:12px">'+esc(tl.txt)+'</span>':''),'<span class="gris-txt">Lo que escribió el chofer pasa al Detalle del viaje.</span>'],async()=>{
     const r=await api('cambiarDestino',{token:estado.sesion.token,id:E.id,entregas:ent});
     if(sesionVencida(r))return;if(!r.ok){mostrarError(err,r.error);window.scrollTo(0,0);return}
     try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0&&k!=='truckti_c_cotizar').forEach(k=>localStorage.removeItem(k))}catch(e){}
@@ -1664,12 +1800,25 @@ async function enviarCombManual(id,k,pref){
   const err=pref+'-err';mostrarError(err,'');
   const monto=$('m-'+k).value;
   if(!(Number(String(monto).replace(',','.'))>0))return mostrarError(err,'Escribe el monto transferido.'),window.scrollTo(0,0);
-  if(!capturas[k])return mostrarError(err,'Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
-  const r=await api('transferir',{token:estado.sesion.token,id,tipo:'COMBUSTIBLE',monto,foto:capturas[k]});
+  if(!(capturas[k]||[]).length)return mostrarError(err,'Sube la captura o toma la foto de la transferencia.'),window.scrollTo(0,0);
+  const r=await api('transferir',{token:estado.sesion.token,id,tipo:'COMBUSTIBLE',monto,fotos:capturas[k]});
   if(sesionVencida(r))return;if(!r.ok){mostrarError(err,r.error);window.scrollTo(0,0);return}
   delete capturas[k];try{Object.keys(localStorage).filter(x=>x.indexOf('truckti_c_')===0).forEach(x=>localStorage.removeItem(x))}catch(e){}
   toast('Transferencia de combustible registrada');
   if(pref==='vd')abrirViajeDueno(id);else refrescarPendientes();
+}
+
+// ---- Dar el combustible por completo (solo administrador) ----
+function completarComb(id,total,ref){
+  const v=(estado.pend&&estado.pend.viajes||[]).find(x=>x.id===id)||{};
+  setTimeout(()=>{$('conf-ok').textContent='Sí, completo';$('conf-ok').style.cssText='height:48px;background:#15803D;color:#fff'},0);
+  confirmar(['<b>¿Dar el combustible por completo?</b>','Transferido <b>'+dinero(total)+'</b>'+(ref?' · Referencia '+dinero(ref):'')+'<br>'+(v.recorrido||'')+(v.empresa?' · '+v.empresa:'')+(v.fecha?' · '+v.fecha:''),'<span class="gris-txt">El viaje sale de Pendientes por combustible y queda anotado en el historial. Si el chofer vuelve a avisar, se reabre solo.</span>'],async()=>{
+    const r=await api('completarCombustible',{token:estado.sesion.token,id,referencia:ref});
+    if(sesionVencida(r))return;
+    if(!r.ok){mostrarError('dv-err',r.error);window.scrollTo(0,0);return}
+    try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0&&k!=='truckti_c_cotizar').forEach(k=>localStorage.removeItem(k))}catch(e){}
+    toast('Combustible marcado como completo');refrescarPendientes();
+  });
 }
 
 // ---- Anular viaje (solo administrador) ----
