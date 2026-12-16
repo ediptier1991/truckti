@@ -600,7 +600,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.9.5 · Foto o archivo';
+const VERSION = 'v3.9.6 · Cambiar destino';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1026,7 +1026,7 @@ function pintarDetalle(){
   const prev={};C.querySelectorAll('input[id^="m-"]').forEach(i=>{if(i.dataset.tocado)prev[i.id]=i.value});
   const h=[];
   h.push('<div class="tarjeta" style="gap:12px"><div class="fila"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--oro-txt)">DETALLE DEL VIAJE</span><span class="chip rojo">PENDIENTE</span></div>'+
-    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
+    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+bloqueDestino(v,'dv')+
     '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b style="font-size:16px">'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b style="font-size:16px">'+v.producto+'</b></div></div>'+
     '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+'</span>'+(v.detalle?'<div style="background:var(--oro-claro);border-radius:10px;padding:8px 10px;font-size:14px"><b style="font-size:11px;color:var(--oro-txt)">DETALLE</b><br>'+esc(v.detalle)+'</div>':''));
   // Pago al chofer
@@ -1367,7 +1367,7 @@ function pintarVdet(r){
   const fl=(a,b,st)=>'<div class="fila" style="font-size:14px;padding:3px 0;'+(st||'')+'"><span>'+a+'</span><b>'+b+'</b></div>';
   const h=[];
   h.push('<div class="tarjeta" style="gap:10px"><div class="fila"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--oro-txt)">DETALLE DEL VIAJE</span>'+(ok?'<span class="chip verde">COMPLETO</span>':'<span class="chip rojo">REVISIÓN</span>')+'</div>'+
-    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
+    '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+bloqueDestino(v,'vd')+
     '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b>'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b>'+v.producto+'</b></div></div>'+
     '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+' · Pago: '+(d.pago===null?'<b style="color:#B91C1C">por asignar</b>':v.categoriaPago+' '+dinero(d.pago))+'</span>'+
     (v.detalle?'<div style="background:var(--oro-claro);border-radius:10px;padding:8px 10px;font-size:14px"><b style="font-size:11px;color:var(--oro-txt)">DETALLE</b><br>'+esc(v.detalle)+'</div>':'')+
@@ -1605,6 +1605,51 @@ function calcularCotizar(){
     fl('− Combustible '+(cb?(cb.n?'(promedio de '+cb.n+' viaje'+(cb.n>1?'s':'')+')':'(referencia)'):'<span style="color:#B91C1C;font-weight:500">(sin historial)</span>'),cb?'−'+dinero(comb):'—')+
     '<div style="border-top:1px solid #E0C88A;margin-top:4px;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ganancia estimada</b><span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;color:'+(gan>=0?'var(--verde)':'#B91C1C')+'">'+dinero(gan)+'</span></div>'+
     '<span style="font-size:12px;color:#6B7280">Margen '+Math.round(gan/t.t*100)+' % de la tarifa'+(!vi||!cb?' · sin historial no se descuenta, la ganancia real será menor':'')+'</span></div>';
+}
+
+// ---- Cambiar destino (solo administrador) ----
+function bloqueDestino(v,pref){
+  estado.dest={id:v.id,empresa:v.empresa,producto:v.producto,actual:v.recorrido,pref};
+  return '<button class="enlace" style="color:var(--oro-txt);padding:0;font-size:14px;text-align:left" onclick="abrirDestino()">✏️ Cambiar destino</button>'+
+    '<div id="ds-box" style="display:none;flex-direction:column;gap:8px;background:var(--oro-claro);border-radius:12px;padding:12px">'+
+    '<b style="font-size:14px">Ciudad de entrega</b><div id="ds-entregas" style="display:flex;flex-direction:column;gap:6px"></div>'+
+    '<div id="ds-sug" style="border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;display:none;background:#fff"></div>'+
+    '<button class="enlace" style="color:var(--oro-txt);padding:0;font-size:13px;text-align:left" id="ds-mas" onclick="agregarDestino()">+ Agregar otra ciudad (hasta 3)</button>'+
+    '<div class="btns2"><button class="btn-borde claro" style="height:44px" onclick="$(\'ds-box\').style.display=\'none\'">Cancelar</button><button class="btn" style="height:44px" onclick="guardarDestino()">Guardar</button></div></div>';
+}
+let dsInput=null;
+async function abrirDestino(){
+  $('ds-box').style.display='flex';$('ds-entregas').innerHTML='';agregarDestino();
+  if(!leerCache('cotizar')){const r=await api('cotizarDatos',{token:estado.sesion.token});if(r.ok)guardarCache('cotizar',r)}
+}
+function agregarDestino(){
+  const n=$('ds-entregas').children.length;if(n>=3)return;
+  $('ds-entregas').insertAdjacentHTML('beforeend','<input class="campo" style="height:46px;background:#fff" placeholder="'+(n?'Ciudad de entrega '+(n+1):'Ciudad de entrega (ej.: GUAYAQUIL)')+'" autocomplete="off" autocapitalize="characters">');
+  const inp=$('ds-entregas').lastElementChild;inp.addEventListener('input',()=>sugerirDestino(inp));inp.addEventListener('focus',()=>sugerirDestino(inp));
+  $('ds-mas').style.display=n+1>=3?'none':'';if(n)inp.focus();
+}
+function sugerirDestino(inp){
+  dsInput=inp;const q=sin(inp.value.trim()),S=$('ds-sug'),D=leerCache('cotizar'),E=estado.dest;
+  if(!q||!D){S.style.display='none';return}
+  const L=D.tarifas.filter(t=>t.e===E.empresa&&t.p===E.producto&&sin(t.r).includes(q)).sort((a,b)=>sin(a.r).indexOf(q)-sin(b.r).indexOf(q)).slice(0,6);
+  if(!L.length){S.style.display='none';return}
+  S.style.display='block';
+  S.innerHTML=L.map((t,i)=>'<button style="display:block;width:100%;text-align:left;border:none;border-top:'+(i?'1px solid #F3F4F6':'none')+';background:#fff;padding:9px 12px;font-size:14px;color:var(--gris)" onmousedown="event.preventDefault()" onclick="elegirDestino(\''+t.r.replace(/'/g,"\\'")+'\')"><b>'+t.r+'</b> · <span style="color:'+(t.t?'var(--gris)':'#B91C1C')+'">'+dinero(t.t)+'</span></button>').join('');
+}
+function elegirDestino(r){if(dsInput){dsInput.value=r}$('ds-sug').style.display='none'}
+function guardarDestino(){
+  const E=estado.dest,ent=[...$('ds-entregas').querySelectorAll('input')].map(i=>i.value.trim().toUpperCase()).filter(Boolean);
+  const err=E.pref+'-err';mostrarError(err,'');
+  if(!ent.length)return mostrarError(err,'Escribe la ciudad de entrega.');
+  const nuevo=ent.join('/'),D=leerCache('cotizar'),t=D?D.tarifas.find(x=>x.e===E.empresa&&x.p===E.producto&&sin(x.r)===sin(nuevo)):null;
+  confirmar([E.actual+' → <b>'+nuevo+'</b>','Tarifa '+E.empresa+' · '+cap(E.producto)+': <b>'+(t&&t.t?dinero(t.t):'<span style="color:#B91C1C">sin tarifa</span>')+'</b>','<span class="gris-txt">Lo que escribió el chofer pasa al Detalle del viaje.</span>'],async()=>{
+    const r=await api('cambiarDestino',{token:estado.sesion.token,id:E.id,entregas:ent});
+    if(sesionVencida(r))return;if(!r.ok){mostrarError(err,r.error);window.scrollTo(0,0);return}
+    try{Object.keys(localStorage).filter(k=>k.indexOf('truckti_c_')===0&&k!=='truckti_c_cotizar').forEach(k=>localStorage.removeItem(k))}catch(e){}
+    toast('Destino cambiado a '+r.recorrido);
+    if(E.pref==='vd')abrirViajeDueno(E.id);else refrescarPendientes();
+  });
+  setTimeout(()=>{$('conf-ok').textContent='Sí, cambiar'},0);
 }
 
 // ---- Registrar transferencia de combustible sin aviso (emergencias por llamada) ----
