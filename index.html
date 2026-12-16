@@ -304,6 +304,10 @@
       <input class="campo" id="nv-producto-otro" placeholder="¿Qué carga?" style="display:none;margin-top:8px">
     </div>
     <div style="display:flex;flex-direction:column;gap:8px">
+      <label for="nv-detalle" style="font-size:14px;font-weight:600;color:#374151">Detalle <span style="color:#6B7280;font-weight:500">(opcional)</span></label>
+      <textarea class="campo" id="nv-detalle" rows="2" maxlength="300" placeholder="Ej.: entregar en bodega Ferrisariato, preguntar por Juan" style="height:auto;min-height:64px;padding:12px 14px;resize:vertical;font-family:inherit"></textarea>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
       <span style="font-size:14px;font-weight:600;color:#374151">Lugar de entrega</span>
       <div id="entregas"></div>
       <div class="sugerencias" id="sug"></div>
@@ -325,6 +329,7 @@
   <div class="cuerpo" id="vj-cuerpo">
     <div class="ok-msg" id="vj-ok"></div>
     <div class="msg-error" id="err-viaje"></div>
+    <div id="vj-detalle" style="display:none;background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;border-left:4px solid var(--oro-borde)"></div>
     <!-- Viáticos -->
     <div class="tarjeta">
       <div class="fila"><p class="tit">1. Viáticos</p><span class="chip" id="vt-chip"></span></div>
@@ -576,7 +581,7 @@
 <script>
 // ====== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (termina en /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycby5t7fcAkvgRm9Rhz0k0Ty63MDapLYUZ-j_VweNAYGLLkI1lLjxyuHar0E2XgDxAkTrvQ/exec';
-const VERSION = 'v3.9.1 · Anular viaje';
+const VERSION = 'v3.9.2 · Detalle del viaje';
 // =======================================================================
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -718,6 +723,7 @@ const ECUADOR=['AZUAY','BOLÍVAR','CAÑAR','CARCHI','CHIMBORAZO','COTOPAXI','EL 
 const estado={sesion:null,viajeActual:null,viaje:null,semana:0,frecuentes:[],empresa:'',producto:'',guiaFoto:'',fac:'',tab:''};
 const sin=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const $=id=>document.getElementById(id);
+const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dinero=n=>{const x=Math.round((Number(n)||0)*100)/100,d=Number.isInteger(x)?0:2;return (x<0?'-':'')+'$'+Math.abs(x).toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d})};
 function aviso(id,t){const e=$(id);e.textContent=t;e.style.display=t?'block':'none';if(t)setTimeout(()=>{e.style.display='none'},4000)}
 function chip(id,txt,ok){const c=$(id);c.textContent=txt;c.className='chip '+(ok?'verde':'rojo')}
@@ -742,7 +748,7 @@ async function nuevoViaje(){
   document.querySelectorAll('#p-nuevo .op').forEach(b=>b.classList.remove('sel'));
   $('nv-empresa-otra').style.display='none';$('nv-producto-otro').style.display='none';
   $('nv-empresa-otra').value='';$('nv-producto-otro').value='';
-  paginas.carga=[];pintarPaginas('carga');
+  paginas.carga=[];pintarPaginas('carga');$('nv-detalle').value='';
   const hoy=new Date();$('nv-fecha').value=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   $('entregas').innerHTML='';agregarEntrega();mostrarError('err-nuevo','');
   ir('p-nuevo');
@@ -758,7 +764,7 @@ elegir('op-empresa','empresa','nv-empresa-otra');elegir('op-producto','producto'
 function agregarEntrega(){
   const n=$('entregas').children.length;if(n>=3)return;
   const d=document.createElement('div');d.className='entrega';d.style.marginBottom='8px';
-  d.innerHTML='<input class="campo" placeholder="Entrega '+(n+1)+': escribe el lugar…" autocomplete="off">'+(n?'<button class="quitar" aria-label="Quitar">✕</button>':'');
+  d.innerHTML='<input class="campo" placeholder="'+(n?'Ciudad de entrega '+(n+1):'Ciudad de entrega (ej.: CUENCA)')+'" autocomplete="off" autocapitalize="characters">'+(n?'<button class="quitar" aria-label="Quitar">✕</button>':'');
   const inp=d.querySelector('input');
   inp.addEventListener('input',()=>sugerir(inp));inp.addEventListener('focus',()=>sugerir(inp));
   inp.addEventListener('blur',()=>setTimeout(()=>{$('sug').style.display='none'},200));
@@ -784,7 +790,7 @@ async function guardarViaje(){
   if(!empresa)return mostrarError('err-nuevo','Elige la empresa.');
   if(!producto)return mostrarError('err-nuevo','Elige el tipo de carga.');
   if(!entregas.length)return mostrarError('err-nuevo','Escribe el lugar de entrega.');
-  const r=await api('nuevoViaje',{pin:estado.sesion.pin,empresa,producto,entregas,fecha:$('nv-fecha').value,guiaCargaFotos:paginas.carga});
+  const r=await api('nuevoViaje',{pin:estado.sesion.pin,empresa,producto,entregas,fecha:$('nv-fecha').value,guiaCargaFotos:paginas.carga,detalle:$('nv-detalle').value.trim()});
   if(!r.ok)return mostrarError('err-nuevo',r.error);
   abrirViaje(r.id);
 }
@@ -833,6 +839,7 @@ function pintarViaje(r){
   const v=estado.viaje=r.viaje;
   const prev=estado.editado?{p:$('vt-peajes').value,c:$('vt-comida').value,e:$('vt-estib').value,k:$('cb-com').value}:null;
   $('vj-sub').textContent=v.recorrido+' · '+v.empresa+' · '+v.fecha;
+  const dt=$('vj-detalle');if(v.detalle){dt.style.display='block';dt.innerHTML='<b style="font-size:12px;color:var(--oro-txt);letter-spacing:.5px">DETALLE</b><br>'+esc(v.detalle)}else dt.style.display='none';
   // Viáticos
   $('vt-peajes').value=v.peajes===''?'':v.peajes;$('vt-comida').value=v.comida===''?'':v.comida;$('vt-estib').value=v.estibadores===''?'':v.estibadores;sumar();
   const tv=v.transferencias.filter(t=>t.tipo==='VIATICOS');$('vt-trans').innerHTML='';
@@ -969,7 +976,7 @@ function pintarDetalle(){
   h.push('<div class="tarjeta" style="gap:12px"><div class="fila"><span style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--oro-txt)">DETALLE DEL VIAJE</span><span class="chip rojo">PENDIENTE</span></div>'+
     '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
     '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b style="font-size:16px">'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b style="font-size:16px">'+v.producto+'</b></div></div>'+
-    '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+'</span>');
+    '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+'</span>'+(v.detalle?'<div style="background:var(--oro-claro);border-radius:10px;padding:8px 10px;font-size:14px"><b style="font-size:11px;color:var(--oro-txt)">DETALLE</b><br>'+esc(v.detalle)+'</div>':''));
   // Pago al chofer
   const cats=r.categorias&&r.categorias.length?r.categorias:[{categoria:'Interno',pago:40},{categoria:'Provincia',pago:50},{categoria:'Provincia extendido',pago:60}];
   const asignada=v.pagoChofer!==null;
@@ -1309,6 +1316,7 @@ function pintarVdet(r){
     '<span style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;line-height:1.05">'+v.recorrido+'</span>'+
     '<div class="btns2"><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">EMPRESA</span><br><b>'+v.empresa+'</b></div><div style="background:#F3F4F6;border-radius:10px;padding:8px 10px"><span style="font-size:11px;color:#6B7280;font-weight:700">CARGA</span><br><b>'+v.producto+'</b></div></div>'+
     '<span class="gris-txt">Chofer: '+nombreCorto(v.chofer)+' · '+v.fecha+' · Pago: '+(d.pago===null?'<b style="color:#B91C1C">por asignar</b>':v.categoriaPago+' '+dinero(d.pago))+'</span>'+
+    (v.detalle?'<div style="background:var(--oro-claro);border-radius:10px;padding:8px 10px;font-size:14px"><b style="font-size:11px;color:var(--oro-txt)">DETALLE</b><br>'+esc(v.detalle)+'</div>':'')+
     (v.faltan.length?'<div class="alerta-r">Le falta al chofer: '+v.faltan.join(' · ')+'</div>':'')+'</div>');
   h.push('<div class="tarjeta" style="gap:0"><p class="tit" style="font-size:17px;margin-bottom:4px">Documentos</p>'+
     '<div class="doc-f"><span>Guía de carga</span>'+ver(v.guiaCarga,'Guía de carga')+'</div>'+
